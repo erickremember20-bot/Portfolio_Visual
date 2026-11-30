@@ -38,7 +38,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
   return (
     <div className="bg-[#fbf7f4] content-stretch flex flex-col items-start pb-[120px] px-[120px] relative size-full" data-node-id="2230:7392" data-name="Case · CT em Campo v3 · desktop 1400">
       <div className="border-[#e4e1de] border-b border-solid content-stretch flex items-center justify-between overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="2230:7393" data-name="topo">
-        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#232323] text-[16px] tracking-[0.32px] w-[271px]" data-node-id="2230:7394">{`Erick · product & design engineer`}</p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#232323] text-[16px] tracking-[0.32px] w-[271px]" data-node-id="2230:7394">Erick · senior product designer</p>
         <div className="content-stretch flex gap-[32px] items-center overflow-clip relative shrink-0" data-node-id="2264:1614" data-name="navegação">
           <div className="[word-break:break-word] content-stretch flex font-['Sofia_Sans:Regular'] font-normal gap-[24px] items-start leading-[1.5] overflow-clip relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px]" data-node-id="2230:7395" data-name="menu">
             <p className="relative shrink-0 w-[68px]" data-node-id="2230:7396">
@@ -105,10 +105,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
             <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#232323] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:7418">
               PAPEL
             </p>
-            <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:7419">
-              <p className="leading-[1.5] mb-0">Design system</p>
-              <p className="leading-[1.5]">e design engineer</p>
-            </div>
+            <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:7419"><p className="leading-[1.5] mb-0">Design system</p><p className="leading-[1.5]">e protótipo em código</p></div>
           </div>
           <div className="border-[rgba(103,93,84,0.25)] border-r border-solid content-stretch flex flex-col gap-[8px] items-start overflow-clip p-[20px] relative shrink-0 w-[232px]" data-node-id="2230:7420" data-name="item">
             <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#232323] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:7421">
@@ -494,7 +491,15 @@ export default function CaseCtEmCampoV3Desktop1400() {
           </p>
         </div>
         <div className="content-stretch flex gap-[18px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2230:7573" data-name="projetos">
-          <div className="border border-[#d0cdca] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="2230:7574" data-name="projeto · ThumbDrop">
+          <div className="border border-[#b2afad] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="V2230:7580" data-name="projeto · JOVI">
+            <div className="bg-[#e9e9ea] border-[#d0cdca] border-b border-solid content-stretch flex flex-col h-[321px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="V2230:7581" data-name="[imagem] capa · JOVI">
+              <div className="h-[321px] relative shrink-0 w-[571px]" data-node-id="V2230:7582" data-name="capa · JOVI" />
+            </div>
+            <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip pb-[22px] pt-[20px] px-[22px] relative shrink-0 w-full" data-node-id="V2230:7583" data-name="texto">
+              <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#232323] text-[20px] tracking-[0.4px] w-full" data-node-id="V2230:7584">JOVI Y21 · Skill de IA no Figma</p>
+              <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="V2230:7585">Uma skill de IA que desdobra campanhas inteiras dentro do Figma, via MCP e com o design system. 30 peças em 11 minutos, aprovadas sem ajuste.</p>
+            </div>
+          </div><div className="border border-[#d0cdca] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="2230:7574" data-name="projeto · ThumbDrop">
             <div className="bg-[#e9e9ea] border-[#d0cdca] border-b border-solid content-stretch flex flex-col h-[321px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2230:7575" data-name="[imagem] capa · ThumbDrop">
               <div className="h-[321px] relative shrink-0 w-[571px]" data-node-id="2230:7576" data-name="capa · ThumbDrop" />
             </div>
@@ -504,19 +509,6 @@ export default function CaseCtEmCampoV3Desktop1400() {
               </p>
               <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:7579">
                 Ferramenta interna que tirou a thumbnail da fila do time de design. Duas versões testadas com seis pessoas cada, IA dentro do editor, e o custo por thumb visível antes de cada clique.
-              </p>
-            </div>
-          </div>
-          <div className="border border-[#b2afad] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="2230:7580" data-name="projeto · Nega Nagô">
-            <div className="bg-[#e9e9ea] border-[#d0cdca] border-b border-solid content-stretch flex flex-col h-[321px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2230:7581" data-name="[imagem] capa · Nega Nagô">
-              <div className="h-[321px] relative shrink-0 w-[571px]" data-node-id="2230:7582" data-name="capa_nega_nago 4" />
-            </div>
-            <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip pb-[22px] pt-[20px] px-[22px] relative shrink-0 w-full" data-node-id="2230:7583" data-name="texto">
-              <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#232323] text-[20px] tracking-[0.4px] w-full" data-node-id="2230:7584">
-                Nega Nagô
-              </p>
-              <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:7585">
-                O catálogo de uma trancista virou agendamento sem sair do WhatsApp. Pesquisa, design system e front-end — no ar em neganago.com, com a disponibilidade saindo da agenda dela.
               </p>
             </div>
           </div>
@@ -531,12 +523,8 @@ export default function CaseCtEmCampoV3Desktop1400() {
             Disponível para trabalhar
           </p>
         </div>
-        <p className="[word-break:break-word] font-['Sofia_Sans:ExtraBold'] font-extrabold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[64px] tracking-[1.28px] w-[820px]" data-node-id="2230:7590">
-          Desenho, escrevo o código e digo o que não deu certo.
-        </p>
-        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#d0cdca] text-[20px] tracking-[0.4px] w-[700px]" data-node-id="2230:7591">
-          Treze anos de design, cinco deles no Canaltech entre design system, marketing e comercial. Se você tem uma superfície que precisa sair pronta e medida, e não especificada, me chama.
-        </p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:ExtraBold'] font-extrabold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[64px] tracking-[1.28px] w-[820px]" data-node-id="2230:7590">Desenho, prototipo com IA e digo o que não deu certo.</p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#d0cdca] text-[20px] tracking-[0.4px] w-[700px]" data-node-id="2230:7591">Treze anos de design, cinco deles no Canaltech entre design system, marketing e comercial. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.</p>
         <div className="content-stretch flex gap-[12px] items-start overflow-clip pt-[22px] relative shrink-0 w-full" data-node-id="2230:7592" data-name="ações">
           <div className="bg-[#fbf7f4] content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="2230:7593" data-name="botão">
             <div className="relative shrink-0 size-[24px]" data-node-id="2230:7594" data-name="Copy">

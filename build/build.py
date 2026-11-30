@@ -24,7 +24,8 @@ SRC = os.path.join(ROOT, 'build', 'src')
 OUT = os.path.join(ROOT, 'site')
 
 PAGES = {
-    'home': {'file': 'index.html', 'title': 'Erick Teixeira · Product & design engineer'},
+    'home': {'file': 'index.html', 'title': 'Erick Teixeira · Senior Product Designer'},
+    'jovi': {'file': 'jovi-ai-skill.html', 'title': 'JOVI Y21 · Skill de IA no Figma · Erick Teixeira'},
     'nega': {'file': 'nega-nago.html', 'title': 'Nega Nagô · Erick Teixeira'},
     'thumb': {'file': 'thumbdrop.html', 'title': 'ThumbDrop · Erick Teixeira'},
     'ct': {'file': 'ct-em-campo.html', 'title': 'CT em Campo · Erick Teixeira'},
@@ -32,7 +33,7 @@ PAGES = {
 }
 
 LINKS = {
-    'cv': 'https://drive.google.com/file/d/1nr8LdtL0E3MlBLMHd9YZ7yS_2fC10sUK/view?usp=sharing',
+    'cv': 'https://drive.google.com/file/d/1KgEcm0RY2Ekfstk4Qumjx5KX9i7ipHId/view?usp=sharing',
     'linkedin': 'https://www.linkedin.com/in/erick-teixeira-031b3a213/',
     'email': 'oerickteixeira@gmail.com',
     'figma': {
@@ -45,6 +46,8 @@ LINKS = {
 
 # Case card (Home "projeto 01" rows and case "Ver mais" cards) -> page key
 CASE_BY_TITLE = {
+    'JOVI Y21 · Skill de IA no Figma': 'jovi',
+    'JOVI': 'jovi',
     'Nega Nagô': 'nega',
     'ThumbDrop': 'thumb',
     'CT em Campo · Canaltech × Netshoes': 'ct',
@@ -89,6 +92,9 @@ IMAGES = {
     'card - componentes e estado': 'img/ct-em-campo/06-componentes-e-estado.webp',
     'social_media': 'img/ct-em-campo/08-social-media.webp',
     'card - ponto de entrada': 'img/ct-em-campo/09-ponto-de-entrada.webp',
+    'jovi · hero': 'img/jovi/01-hero.webp',
+    'jovi · na mão': 'img/jovi/02-antes.webp',
+    'jovi · 30 peças': 'img/jovi/09-30-pecas.webp',
     'card---hero---mockup': 'img/canaltech-link-hub/01-hero-mockup.webp',
     'card - antes · a página própria': 'img/canaltech-link-hub/02-antes.webp',
     'card - depois · a página própria': 'img/canaltech-link-hub/03-depois.webp',
@@ -117,6 +123,19 @@ VIDEOS = {
     'capa · ThumbDrop': 'video/capas/thumbdrop',
     'capa_ct_em_campo': 'video/capas/ct-em-campo',
     'capa_ct_links': 'video/capas/ct-links',
+    'capa_jovi': 'video/capas/jovi',
+    'capa · JOVI': 'video/capas/jovi',
+    'jovi-dois': 'video/jovi/03-depois',
+    'jovi-fluxo': 'video/jovi/04-fluxo',
+    'jovi-ds': 'video/jovi/05-design-system',
+    'jovi-google': 'video/jovi/06-google-ads',
+    'jovi-env': 'video/jovi/07-envelopamento',
+    'jovi-social': 'video/jovi/08-redes-sociais',
+    'jovi-m-fluxo': 'video/jovi/04-fluxo-mobile',
+    'jovi-m-ds': 'video/jovi/05-design-system-mobile',
+    'jovi-m-google': 'video/jovi/06-google-ads-mobile',
+    'jovi-m-social': 'video/jovi/08-redes-sociais-mobile',
+    'jovi-m-30': 'video/jovi/09-30-pecas-mobile',
 }
 
 # Frames whose strokes take layout space in Figma (strokesIncludedInLayout); the rest are drawn as overlays
@@ -127,6 +146,7 @@ STROKES_IN_LAYOUT = {
 
 # Multi-line texts that Chrome wraps one line earlier than Figma (sub-pixel glyph width differences)
 TEXT_SLACK = {'2247:1654': 4, '2230:7181': 4, '2230:6743': 4, '2247:1909': 4, '2247:2007': 4, '2247:1603': 4, '2247:2507': 4}
+STROKES_IN_LAYOUT |= {p + k for p in 'JHTV' for k in STROKES_IN_LAYOUT}
 
 
 def load_dims():
@@ -136,6 +156,14 @@ def load_dims():
 
 
 DIMS = load_dims()
+# v4: frames derived in build/v4_transform.py carry prefixed copies of the v3 node ids
+# (J = JOVI case, from CT em Campo; H = JOVI row on the Home; T = new trajectory step; V = JOVI 'Ver mais' card)
+for _p in 'JHTV':
+    DIMS.update({_p + k: v for k, v in list(DIMS.items()) if k[0].isdigit()})
+# JOVI mobile media that became vertical in Figma (V4 · handoff)
+DIMS.update({'J2247:2442': (336, 600), 'J2247:2441': (336, 600), 'J2247:2450': (336, 480), 'J2247:2449': (336, 480),
+             'J2247:2475': (336, 520), 'J2247:2474': (336, 520), 'J2247:2487': (336, 420), 'J2247:2486': (336, 420),
+             'J2247:2489': (336, 300), 'J2247:2488': (336, 300)})
 HEIGHTS = {k: v[1] for k, v in DIMS.items()}
 
 
@@ -572,12 +600,13 @@ class Renderer:
             IMAGES[bname] = IMAGES_EXACT[name]
         if bname in IMAGES and len(el) and el[0].tag == 'img':
             alt = self.alt_for(el)
+            src = self.localized(IMAGES[bname])
             zoom = ' data-zoom' if self.page != 'home' else ''
             badge = ZOOM_BADGE if zoom else ''
             return '<div%s%s><img src="%s" alt="%s" loading="lazy" decoding="async" class="fill"%s>%s</div>' % (
-                self.attrs(el), attrs, self.url(IMAGES[bname]), html.escape(alt), zoom, badge)
+                self.attrs(el), attrs, self.url(src), html.escape(alt), zoom, badge)
         if bname in VIDEOS and len(el) == 0:
-            v = VIDEOS[bname]
+            v = self.localized(VIDEOS[bname], '.mp4')
             if not os.path.exists(os.path.join(OUT, v + '.mp4')):
                 # no video uploaded yet: show the still frame from Figma
                 return '<div%s%s><img src="%s.jpg" alt="" loading="lazy" decoding="async" class="fill"></div>' % (
@@ -614,6 +643,15 @@ class Renderer:
         return '<%s%s%s>%s</%s>' % (out_tag, self.attrs(el, extra_decl, extra_cls), attrs,
                                     self.children(el), out_tag)
 
+    def localized(self, path, ext=''):
+        """English pages use the '-en' version of a media file when it exists (texts inside images and animations)."""
+        if self.lang == 'en':
+            root, e = os.path.splitext(path) if not ext else (path, ext)
+            cand = root + '-en' + (e if not ext else '')
+            if os.path.exists(os.path.join(OUT, cand + ext)):
+                return cand
+        return path
+
     # -- mobile additions
     def mobile_nav(self):
         # the Figma mobile frames keep the case menu as a hidden layer; on phones it becomes a
@@ -630,7 +668,7 @@ class Renderer:
         # Home: the tall header scrolls away and a compact bar slides in
         lang = next((c for c in topo.iter() if c.tag == 'langsel'), None)
         return ('<div class="mbar" aria-hidden="true"><a href="#" class="mbar-name" tabindex="-1">%s</a>%s</div>') % (
-            self.text('Erick · product & design engineer'), self.langsel(lang).replace('<a ', '<a tabindex="-1" ') if lang is not None else '')
+            self.text('Erick · senior product designer'), self.langsel(lang).replace('<a ', '<a tabindex="-1" ') if lang is not None else '')
 
     # -- pieces
     def alt_for(self, el):
@@ -918,7 +956,8 @@ DEBUG = os.environ.get('DEBUG') == '1'
 SITE_URL = os.environ.get('SITE_URL', 'https://erickteixeira.art/')  # e.g. https://yourdomain.com/ — absolute URLs for canonical/hreflang/og
 
 DESCRIPTIONS = {
-    'home': 'Treze anos de design. Marca, campanha, produto, design system e front-end na mesma entrega, com IA no meio do processo.',
+    'home': 'Senior Product Designer. Treze anos de design: produto, design system e campanha em escala, com skills de IA dentro do fluxo.',
+    'jovi': 'Uma skill de IA que desdobra campanhas inteiras dentro do Figma, via MCP e com o design system. 30 peças em 11 minutos.',
     'nega': 'O catálogo de uma trancista virou agendamento sem sair do WhatsApp. Pesquisa, design system e front-end.',
     'thumb': 'Ferramenta interna que tirou a thumbnail da fila do time de design, com IA dentro do editor.',
     'ct': 'Uma ativação de Copa que não cabia no template do portal. Superfície dedicada, brandbook, motion e código.',
@@ -933,7 +972,7 @@ class Translator:
         self.lang = lang
         self.missing = []
         self.en = {}
-        for part in ('home', 'nega', 'thumb', 'ct', 'links'):
+        for part in ('home', 'nega', 'thumb', 'ct', 'links', 'jovi'):
             ns = {}
             exec(open(os.path.join(SRC, 'i18n', 'en_%s.py' % part), encoding='utf-8').read(), ns)
             self.en.update(ns['T'])

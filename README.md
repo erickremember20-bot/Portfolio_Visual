@@ -23,6 +23,12 @@ Para que as tags de compartilhamento (og:image, canonical e hreflang) usem o seu
 SITE_URL=https://seudominio.com/ python3 build/build.py
 ```
 
+## V4 · handoff (case JOVI)
+
+- No Figma, a versão atual fica na página **V4 · handoff**: Home e 5 cases (JOVI, Nega Nagô, ThumbDrop, CT em Campo e Hub de links), desktop 1400 e mobile 360. A página **V3 · colors** guarda a versão anterior.
+- Os frames da V4 nasceram das cópias da V3. O script `build/v4_transform.py` aplica nos exports da V3 (`build/src/fig`) as mesmas mudanças feitas no Figma: o case novo `*_jovi.jsx` (a partir do CT em Campo), a linha da JOVI na Home, a JOVI no "Ver mais" e os textos novos. Ele já foi rodado e o resultado está no repositório.
+- Assets da JOVI em `assets/cases/jovi/`: imagens `NN-nome.png`, animações `NN-nome.mp4` (com `-mobile` para as versões verticais) e pôsteres. Arquivos com `-en` são as versões em inglês, usadas automaticamente nas páginas em inglês.
+
 ## Como gerar o site de novo
 
 ```

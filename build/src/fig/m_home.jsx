@@ -37,7 +37,7 @@ export default function HomeMobile360() {
     <div className="bg-[#fbf7f4] content-stretch flex flex-col items-start px-[12px] relative size-full" data-node-id="2246:1853" data-name="Home · mobile 360">
       <div className="border-[rgba(208,205,202,0.55)] border-b border-solid content-stretch flex h-[107px] items-start justify-between overflow-clip py-[18px] relative shrink-0 w-full" data-node-id="2246:1854" data-name="topo">
         <div className="[word-break:break-word] content-stretch flex flex-col font-['Sofia_Sans:Bold'] font-bold gap-[6px] items-start leading-[1.5] overflow-clip relative shrink-0 text-[14px] tracking-[0.28px]" data-node-id="2264:1626" data-name="identidade">
-          <p className="relative shrink-0 text-[#39332e] uppercase whitespace-nowrap" data-node-id="2246:1855">{`Product & design engineer`}</p>
+          <p className="relative shrink-0 text-[#39332e] uppercase whitespace-nowrap" data-node-id="2246:1855">Senior Product Designer · Growth & AI</p>
           <div className="content-stretch flex flex-col gap-[2px] items-start overflow-clip relative shrink-0" data-node-id="2246:1856" data-name="período">
             <p className="relative shrink-0 text-[#675d54] w-full" data-node-id="2246:1857">
               2013 — 2026
@@ -56,9 +56,7 @@ export default function HomeMobile360() {
               <p className="leading-[1.1] mb-0">ERICK</p>
               <p className="leading-[1.1]">TEIXEIRA</p>
             </div>
-            <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1863">
-              Desenho a campanha inteira e escrevo o código que a entrega — com IA dentro do fluxo, não ao lado dele.
-            </p>
+            <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1863">Desenho produto, campanha e design system em escala — e uso IA para prototipar em código e tirar o trabalho repetitivo do time.</p>
           </div>
           <div className="bg-[#d0cdca] content-stretch flex flex-col h-[252px] items-center justify-center overflow-clip py-[2px] relative rounded-[12px] shrink-0 w-full" data-node-id="2246:1864" data-name="[imagem] Retrato · 4:3">
             <div className="aspect-[336/252] relative shrink-0 w-full" data-node-id="2246:1865" data-name="23305bce-bac9-4b22-9ebb-dd6df0bc2acf 1">
@@ -93,61 +91,70 @@ export default function HomeMobile360() {
               </p>
             </div>
           </div>
-          <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1880">
-            Treze anos de design. Comecei em direção de arte, passei por marca, campanha, produto e design system — e hoje faço as cinco na mesma entrega, com IA no meio do processo e o código saindo junto. Os quatro cases abaixo estão documentados de ponta a ponta, inclusive onde a IA não decidiu nada.
-          </p>
+          <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1880">Treze anos de design. Comecei em direção de arte, passei por marca, campanha, produto e design system — e hoje faço tudo isso na mesma entrega. Também construo as ferramentas de IA do time: skills para agentes como o Claude Code, ligadas ao Figma via MCP e ao nosso design system. Os cinco cases abaixo estão documentados de ponta a ponta, inclusive onde a IA não decidiu nada.</p>
         </div>
       </div>
       <div className="[word-break:break-word] border border-[#99928c] border-solid content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2246:1888" data-name="disciplinas">
         <div className="border-[#99928c] border-r border-solid content-stretch flex flex-col gap-[8px] items-start overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2246:1889" data-name="item">
-          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1890">
-            Marca
-          </p>
-          <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#a39383] text-[14px] tracking-[0.28px] w-full whitespace-pre-wrap" data-node-id="2246:1891">
-            <p className="leading-[1.5] mb-0">{`Identidade, brandbook `}</p>
-            <p className="leading-[1.5]">e sistema visual</p>
-          </div>
+          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1890">Produto</p>
+          <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#a39383] text-[14px] tracking-[0.28px] w-full whitespace-pre-wrap" data-node-id="2246:1891"><p className="leading-[1.5]">UX, UI e fluxo até o handoff</p></div>
         </div>
         <div className="border-[#99928c] border-r border-solid content-stretch flex flex-col gap-[8px] items-start overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2246:1892" data-name="item">
-          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1893">
-            Campanha
-          </p>
-          <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#a39383] text-[14px] tracking-[0.28px] w-full whitespace-pre-wrap" data-node-id="2246:1894">
-            <p className="leading-[1.5] mb-0">{`Conceito, peças e `}</p>
-            <p className="leading-[1.5]">desdobramento por canal</p>
-          </div>
+          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1893">Design system</p>
+          <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#a39383] text-[14px] tracking-[0.28px] w-full whitespace-pre-wrap" data-node-id="2246:1894"><p className="leading-[1.5]">Tokens, variantes e estados documentados</p></div>
         </div>
         <div className="border-[#99928c] border-r border-solid content-stretch flex flex-col gap-[8px] items-start leading-[1.5] overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2246:1895" data-name="item">
-          <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1896">
-            Produto
-          </p>
-          <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#a39383] text-[14px] tracking-[0.28px] w-full" data-node-id="2246:1897">
-            UX, UI e fluxo até o handoff
-          </p>
+          <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1896">IA aplicada</p>
+          <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#a39383] text-[14px] tracking-[0.28px] w-full" data-node-id="2246:1897">Skills e agentes de IA ligados ao Figma via MCP</p>
         </div>
         <div className="border-[#99928c] border-r border-solid content-stretch flex flex-col gap-[8px] items-start overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2246:1898" data-name="item">
-          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1899">
-            Design system
-          </p>
-          <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#a39383] text-[14px] tracking-[0.28px] w-full whitespace-pre-wrap" data-node-id="2246:1900">
-            <p className="leading-[1.5] mb-0">{`Tokens, variantes e `}</p>
-            <p className="leading-[1.5]">estados documentados</p>
-          </div>
+          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1899">Marca e campanha</p>
+          <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#a39383] text-[14px] tracking-[0.28px] w-full whitespace-pre-wrap" data-node-id="2246:1900"><p className="leading-[1.5]">Identidade, conceito e desdobramento por canal</p></div>
         </div>
         <div className="content-stretch flex flex-col gap-[8px] items-start overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2246:1901" data-name="item">
-          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1902">
-            Front-end
-          </p>
-          <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#a39383] text-[14px] tracking-[0.28px] w-full whitespace-pre-wrap" data-node-id="2246:1903">
-            <p className="leading-[1.5] mb-0">{`HTML, CSS e JS escritos `}</p>
-            <p className="leading-[1.5]">com IA e testados</p>
-          </div>
+          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1902">Protótipo em código</p>
+          <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#a39383] text-[14px] tracking-[0.28px] w-full whitespace-pre-wrap" data-node-id="2246:1903"><p className="leading-[1.5]">HTML, CSS e JS com IA, testados</p></div>
         </div>
       </div>
       <div className="h-0 relative shrink-0 w-full" data-node-id="2246:1904" data-name="respiro" />
       <div className="content-stretch flex flex-col gap-[32px] items-center overflow-clip py-[32px] relative shrink-0 w-full" data-node-id="2246:1905" data-name="Projetos">
         <div className="border-[rgba(208,205,202,0.55)] border-b border-solid content-stretch flex flex-col items-start pb-[32px] relative shrink-0 w-full" data-node-id="2246:1906">
-          <div className="content-stretch flex flex-col gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1907" data-name="projeto 01">
+          <div className="content-stretch flex flex-col gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="H2246:1907" data-name="projeto 01">
+            <div className="content-stretch flex flex-col items-end relative shrink-0 w-full" data-node-id="H2246:1927" data-name="img">
+              <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="H2246:1928" data-name="image">
+                <div className="aspect-[1920/1080] relative shrink-0 w-full" data-node-id="H2246:1929" data-name="capa_jovi" />
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="H2246:1908" data-name="título + métrica">
+              <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start leading-[1.5] overflow-clip relative shrink-0 text-[#232323] w-full" data-node-id="H2246:1909" data-name="texto">
+                <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[18px] tracking-[0.36px] w-full" data-node-id="H2246:1910">JOVI Y21 · Skill de IA no Figma</p>
+                <p className="font-['Sofia_Sans:Light'] font-light relative shrink-0 text-[16px] tracking-[0.32px] w-full" data-node-id="H2246:1911">Escrevi o nosso time de design como uma skill de IA que desdobra campanhas inteiras dentro do Figma, via MCP e com o design system. Validada na Black Friday da JOVI: aprovada sem nenhum ajuste.</p>
+              </div>
+              <div className="[word-break:break-word] content-stretch flex flex-col gap-[6px] items-end justify-end overflow-clip relative shrink-0 text-[#232323] w-full" data-node-id="H2246:1912" data-name="métrica">
+                <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[24px] tracking-[0.48px] w-full" data-node-id="H2246:1913">11 min</p>
+                <p className="font-['Sofia_Sans:Light'] font-light leading-[1.5] relative shrink-0 text-[14px] tracking-[0.28px] w-full" data-node-id="H2246:1914">para 30 peças de ads, medido e gravado</p>
+              </div>
+              <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full" data-node-id="H2246:1915" data-name="chips + ação">
+                <div className="content-center flex flex-wrap gap-[12px_8px] items-center overflow-clip relative shrink-0 w-full" data-node-id="H2246:1916" data-name="chips">
+                  <div className="bg-[#99928c] content-stretch flex items-start overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="H2246:1917" data-name="chip">
+                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[48px]" data-node-id="H2246:1918">Skill de IA</p>
+                  </div>
+                  <div className="bg-[#99928c] content-stretch flex items-start overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="H2246:1919" data-name="chip">
+                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[12px]" data-node-id="H2246:1920">Claude Code</p>
+                  </div>
+                  <div className="bg-[#99928c] content-stretch flex items-start overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="H2246:1921" data-name="chip">
+                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[79px]" data-node-id="H2246:1922">Figma MCP</p>
+                  </div>
+                  <div className="bg-[#99928c] content-stretch flex items-start overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="H2246:1923" data-name="chip">
+                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[56px]" data-node-id="H2246:1924">Design system</p>
+                  </div>
+                  <div className="backdrop-blur-[12px] bg-[#99928c] content-stretch flex items-center overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="H2246:1925" data-name="pill · Bateria">
+                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[62px]" data-node-id="H2246:1926">Escala</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div><div className="content-stretch flex flex-col gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1907" data-name="projeto 01">
             <div className="content-stretch flex flex-col items-end relative shrink-0 w-full" data-node-id="2246:1927" data-name="img">
               <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2246:1928" data-name="image">
                 <div className="aspect-[1920/1080] relative shrink-0 w-full" data-node-id="2246:1929" data-name="capa_thumbdrop 1" />
@@ -163,12 +170,8 @@ export default function HomeMobile360() {
                 </p>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[6px] items-end justify-end overflow-clip relative shrink-0 text-[#232323] w-full" data-node-id="2246:1912" data-name="métrica">
-                <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[24px] tracking-[0.48px] w-full" data-node-id="2246:1913">
-                  3 min
-                </p>
-                <p className="font-['Sofia_Sans:Light'] font-light leading-[1.5] relative shrink-0 text-[14px] tracking-[0.28px] w-full" data-node-id="2246:1914">
-                  por thumb, contra 30 min no fluxo antigo
-                </p>
+                <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[24px] tracking-[0.48px] w-full" data-node-id="2246:1913">30 → 3 min</p>
+                <p className="font-['Sofia_Sans:Light'] font-light leading-[1.5] relative shrink-0 text-[14px] tracking-[0.28px] w-full" data-node-id="2246:1914">por thumb, contra a média do fluxo antigo</p>
               </div>
               <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1915" data-name="chips + ação">
                 <div className="content-center flex flex-wrap gap-[12px_8px] items-center overflow-clip relative shrink-0 w-full" data-node-id="2246:1916" data-name="chips">
@@ -497,9 +500,7 @@ export default function HomeMobile360() {
               <p className="leading-[1.5] mb-0">Comecei dominando a direção de arte e expandi para marca, campanhas, produtos digitais e design systems. Mas a grande virada da minha carreira foi aprender a alinhar a técnica ao impacto de negócio, trabalhando lado a lado com times multidisciplinares e lideranças estratégicas.</p>
               <p className="leading-[1.5]">​</p>
             </div>
-            <p className="leading-[1.5] relative shrink-0 w-full" data-node-id="2246:2058">
-              Hoje, entrego a visão completa: do conceito inicial ao código com IA, conectando estratégia, pessoas e eficiência operacional em cada projeto.
-            </p>
+            <p className="leading-[1.5] relative shrink-0 w-full" data-node-id="2246:2058">Hoje, entrego a visão completa: do conceito ao código, e construo skills de IA que tiram o trabalho repetitivo do time — conectando estratégia, pessoas e eficiência operacional em cada projeto.</p>
           </div>
         </div>
         <div className="content-stretch flex flex-col gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:2088" data-name="fotos">
@@ -530,12 +531,8 @@ export default function HomeMobile360() {
             Disponível para trabalhar
           </p>
         </div>
-        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[32px] tracking-[0.64px] w-full" data-node-id="2246:2100">
-          Desenho, escrevo o código e digo o que não deu certo.
-        </p>
-        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[18px] tracking-[0.36px] w-full" data-node-id="2246:2101">
-          Treze anos de design, cinco deles no Canaltech entre design system, marketing e comercial. Se você tem uma superfície que precisa sair pronta e medida, e não especificada, me chama.
-        </p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[32px] tracking-[0.64px] w-full" data-node-id="2246:2100">Desenho, prototipo com IA e digo o que não deu certo.</p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[18px] tracking-[0.36px] w-full" data-node-id="2246:2101">Treze anos de design, cinco deles no Canaltech entre design system, marketing e comercial. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.</p>
         <div className="content-start flex flex-wrap gap-[12px] items-start overflow-clip pt-[22px] relative shrink-0 w-full" data-node-id="2246:2102" data-name="ações">
           <div className="bg-[#fbf7f4] content-stretch flex gap-[8px] h-[48px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="2246:2103" data-name="botão">
             <div className="relative shrink-0 size-[24px]" data-node-id="2246:2104" data-name="Copy">

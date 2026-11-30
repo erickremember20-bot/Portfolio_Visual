@@ -37,7 +37,7 @@ export default function CaseThumbDropV3Desktop1400() {
   return (
     <div className="bg-[#fbf7f4] content-stretch flex flex-col items-start pb-[120px] px-[120px] relative size-full" data-node-id="2230:6626" data-name="Case · ThumbDrop v3 · desktop 1400">
       <div className="border-[#e4e1de] border-b border-solid content-stretch flex items-center justify-between overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="2230:6627" data-name="topo">
-        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#232323] text-[16px] tracking-[0.32px] w-[271px]" data-node-id="2230:6628">{`Erick · product & design engineer`}</p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#232323] text-[16px] tracking-[0.32px] w-[271px]" data-node-id="2230:6628">Erick · senior product designer</p>
         <div className="content-stretch flex gap-[32px] items-center overflow-clip relative shrink-0" data-node-id="2264:1596" data-name="navegação">
           <div className="[word-break:break-word] content-stretch flex font-['Sofia_Sans:Regular'] font-normal items-start justify-between leading-[1.5] overflow-clip relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-[611px]" data-node-id="2230:6629" data-name="menu">
             <p className="relative shrink-0 w-[68px]" data-node-id="2230:6630">
@@ -108,10 +108,7 @@ export default function CaseThumbDropV3Desktop1400() {
             <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#232323] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:6653">
               PAPEL
             </p>
-            <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:6654">
-              <p className="leading-[1.5] mb-0">Product design, UX</p>
-              <p className="leading-[1.5]">e design engineer</p>
-            </div>
+            <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:6654"><p className="leading-[1.5] mb-0">Product design, UX</p><p className="leading-[1.5]">e protótipo em código</p></div>
           </div>
           <div className="border-[rgba(103,93,84,0.25)] border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-start min-w-px overflow-clip p-[20px] relative self-stretch" data-node-id="2230:6655" data-name="item">
             <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#232323] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:6656">
@@ -180,12 +177,8 @@ export default function CaseThumbDropV3Desktop1400() {
             </p>
           </div>
           <div className="bg-[#eeeae2] content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px overflow-clip p-[24px] relative rounded-[12px] self-stretch" data-node-id="2230:6679" data-name="nbox">
-            <p className="font-['Sofia_Sans:Black'] font-black leading-[1.1] relative shrink-0 text-[#232323] text-[40px] tracking-[0.8px] w-full" data-node-id="2230:6680">
-              0
-            </p>
-            <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:6681">
-              conhecimento de Photoshop exigido — o critério do projeto
-            </p>
+            <p className="font-['Sofia_Sans:Black'] font-black leading-[1.1] relative shrink-0 text-[#232323] text-[40px] tracking-[0.8px] w-full" data-node-id="2230:6680">Sem Photoshop</p>
+            <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:6681">o critério do projeto: quem não é designer consegue fazer</p>
           </div>
         </div>
       </div>
@@ -478,20 +471,12 @@ export default function CaseThumbDropV3Desktop1400() {
             </p>
           </div>
           <div className="bg-[#eeeae2] content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px overflow-clip p-[24px] relative rounded-[12px] self-stretch" data-node-id="2230:6802" data-name="nbox">
-            <p className="font-['Sofia_Sans:Black'] font-black leading-[1.1] relative shrink-0 text-[#232323] text-[40px] tracking-[0.8px] w-full" data-node-id="2230:6803">
-              3 min
-            </p>
-            <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:6804">
-              numa produção registrada, contra a média histórica de 30 min no Photoshop
-            </p>
+            <p className="font-['Sofia_Sans:Black'] font-black leading-[1.1] relative shrink-0 text-[#232323] text-[40px] tracking-[0.8px] w-full" data-node-id="2230:6803">30 → 3 min</p>
+            <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:6804">por thumb, numa produção registrada, contra a média histórica no Photoshop</p>
           </div>
           <div className="bg-[#eeeae2] content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px overflow-clip p-[24px] relative rounded-[12px] self-stretch" data-node-id="2230:6805" data-name="nbox">
-            <p className="font-['Sofia_Sans:Black'] font-black leading-[1.1] relative shrink-0 text-[#232323] text-[40px] tracking-[0.8px] w-full" data-node-id="2230:6806">
-              R$ 0
-            </p>
-            <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:6807">
-              de custo incremental nos filtros de IA hoje, coberto por créditos Google disponíveis — o custo econômico existe
-            </p>
+            <p className="font-['Sofia_Sans:Black'] font-black leading-[1.1] relative shrink-0 text-[#232323] text-[40px] tracking-[0.8px] w-full" data-node-id="2230:6806">≈ R$ 0,91</p>
+            <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:6807">por thumb com IA, sem créditos (hoje coberto por créditos Google)</p>
           </div>
           <div className="bg-[#eeeae2] content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px overflow-clip p-[24px] relative rounded-[12px] self-stretch" data-node-id="2230:6808" data-name="nbox">
             <p className="font-['Sofia_Sans:Black'] font-black leading-[1.1] relative shrink-0 text-[#232323] text-[40px] tracking-[0.8px] w-full" data-node-id="2230:6809">
@@ -618,7 +603,15 @@ export default function CaseThumbDropV3Desktop1400() {
           </p>
         </div>
         <div className="content-stretch flex gap-[18px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2230:6861" data-name="projetos">
-          <div className="border border-[#b2afad] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="2230:6862" data-name="projeto · Nega Nagô">
+          <div className="border border-[#bbb] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="V2230:6868" data-name="projeto · JOVI">
+            <div className="bg-[#e9e9ea] border-[#d0cdca] border-b border-solid content-stretch flex flex-col h-[321px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="V2230:6869" data-name="[imagem] capa · JOVI">
+              <div className="h-[321px] relative shrink-0 w-[571px]" data-node-id="V2230:6870" data-name="capa · JOVI" />
+            </div>
+            <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip pb-[22px] pt-[20px] px-[22px] relative shrink-0 w-full" data-node-id="V2230:6871" data-name="texto">
+              <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#232323] text-[20px] tracking-[0.4px] w-full" data-node-id="V2230:6872">JOVI Y21 · Skill de IA no Figma</p>
+              <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="V2230:6873">Uma skill de IA que desdobra campanhas inteiras dentro do Figma, via MCP e com o design system. 30 peças em 11 minutos, aprovadas sem ajuste.</p>
+            </div>
+          </div><div className="border border-[#b2afad] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="2230:6862" data-name="projeto · Nega Nagô">
             <div className="bg-[#e9e9ea] border-[#d0cdca] border-b border-solid content-stretch flex flex-col h-[321px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2230:6863" data-name="[imagem] capa · Nega Nagô">
               <div className="h-[321px] relative shrink-0 w-[571px]" data-node-id="2230:6864" data-name="capa_nega_nago 4" />
             </div>
@@ -628,19 +621,6 @@ export default function CaseThumbDropV3Desktop1400() {
               </p>
               <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:6867">
                 O catálogo de uma trancista virou agendamento sem sair do WhatsApp. Pesquisa, design system e front-end — no ar em neganago.com, com a disponibilidade saindo da agenda dela.
-              </p>
-            </div>
-          </div>
-          <div className="border border-[#bbb] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="2230:6868" data-name="projeto · CT em Campo">
-            <div className="bg-[#e9e9ea] border-[#d0cdca] border-b border-solid content-stretch flex flex-col h-[321px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2230:6869" data-name="[imagem] capa · CT em Campo">
-              <div className="h-[321px] relative shrink-0 w-[571px]" data-node-id="2230:6870" data-name="capa_ct_em_campo 1" />
-            </div>
-            <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip pb-[22px] pt-[20px] px-[22px] relative shrink-0 w-full" data-node-id="2230:6871" data-name="texto">
-              <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#232323] text-[20px] tracking-[0.4px] w-full" data-node-id="2230:6872">
-                CT em Campo · Canaltech × Netshoes
-              </p>
-              <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:6873">
-                Uma ativação de Copa que não cabia no template do portal. Superfície dedicada, brandbook, motion e código — sem anúncio, recomendação ou concorrente dividindo a tela.
               </p>
             </div>
           </div>
@@ -655,12 +635,8 @@ export default function CaseThumbDropV3Desktop1400() {
             Disponível para trabalhar
           </p>
         </div>
-        <p className="[word-break:break-word] font-['Sofia_Sans:ExtraBold'] font-extrabold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[64px] tracking-[1.28px] w-[820px]" data-node-id="2230:6878">
-          Desenho, escrevo o código e digo o que não deu certo.
-        </p>
-        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#d0cdca] text-[20px] tracking-[0.4px] w-[700px]" data-node-id="2230:6879">
-          Treze anos de design, cinco deles no Canaltech entre design system, marketing e comercial. Se você tem uma superfície que precisa sair pronta e medida, e não especificada, me chama.
-        </p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:ExtraBold'] font-extrabold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[64px] tracking-[1.28px] w-[820px]" data-node-id="2230:6878">Desenho, prototipo com IA e digo o que não deu certo.</p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#d0cdca] text-[20px] tracking-[0.4px] w-[700px]" data-node-id="2230:6879">Treze anos de design, cinco deles no Canaltech entre design system, marketing e comercial. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.</p>
         <div className="content-stretch flex gap-[12px] items-start overflow-clip pt-[22px] relative shrink-0 w-full" data-node-id="2230:6880" data-name="ações">
           <div className="bg-[#fbf7f4] content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="2230:6881" data-name="botão">
             <div className="relative shrink-0 size-[24px]" data-node-id="2230:6882" data-name="Copy">

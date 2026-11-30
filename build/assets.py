@@ -18,7 +18,7 @@ try:
 except ImportError:
     FFMPEG = 'ffmpeg'
 
-CASES = ['nega-nago', 'thumbdrop', 'ct-em-campo', 'canaltech-link-hub']
+CASES = ['nega-nago', 'thumbdrop', 'ct-em-campo', 'canaltech-link-hub', 'jovi']
 FONTS = {
     'sofia-sans-latin.woff2': 'https://fonts.gstatic.com/s/sofiasans/v20/Yq6R-LCVXSLy9uPBwlATrOF6kg.woff2',
     'sofia-sans-latin-ext.woff2': 'https://fonts.gstatic.com/s/sofiasans/v20/Yq6R-LCVXSLy9uPBwlATrO96kigt.woff2',
@@ -45,7 +45,7 @@ def img(src, dst, fmt, quality, max_w=None):
     print('img', os.path.relpath(dst, OUT), im.size, os.path.getsize(dst) // 1024, 'KB')
 
 
-def video(src, dst_base, max_w, crf):
+def video(src, dst_base, max_w, crf, poster=None):
     mp4, jpg = dst_base + '.mp4', dst_base + '.jpg'
     if not need(src, mp4) and os.path.exists(jpg):
         return
@@ -54,7 +54,10 @@ def video(src, dst_base, max_w, crf):
     subprocess.run([FFMPEG, '-y', '-loglevel', 'error', '-i', src, '-an', '-vf', vf, '-c:v', 'libx264',
                     '-preset', 'slow', '-crf', str(crf), '-pix_fmt', 'yuv420p', '-profile:v', 'high',
                     '-movflags', '+faststart', mp4], check=True)
-    subprocess.run([FFMPEG, '-y', '-loglevel', 'error', '-i', mp4, '-frames:v', '1', '-q:v', '3', jpg], check=True)
+    if poster and os.path.exists(poster):
+        img(poster, jpg, 'jpg', 86, max_w)
+    else:
+        subprocess.run([FFMPEG, '-y', '-loglevel', 'error', '-i', mp4, '-frames:v', '1', '-q:v', '3', jpg], check=True)
     print('vid', os.path.relpath(mp4, OUT), os.path.getsize(mp4) // 1024, 'KB')
 
 
@@ -87,7 +90,7 @@ def main():
     for c in CASES:
         d = os.path.join(A, 'cases', c)
         for f in sorted(os.listdir(d)):
-            if f.endswith('.png'):
+            if f.endswith('.png') and f[:2].isdigit():
                 img(os.path.join(d, f), os.path.join(OUT, 'img', c, f[:-4].replace('-TEMP', '') + '.webp'), 'webp', 90, 2400)
 
     # videos
@@ -98,6 +101,16 @@ def main():
     video(os.path.join(A, 'cases/thumbdrop/video-v1.mp4'), os.path.join(OUT, 'video/thumbdrop/video-v1'), 1200, 24)
     video(os.path.join(A, 'cases/thumbdrop/video-v2.mp4'), os.path.join(OUT, 'video/thumbdrop/video-v2'), 1200, 24)
     video(os.path.join(A, 'cases/ct-em-campo/07-motion.mp4'), os.path.join(OUT, 'video/ct-em-campo/motion'), 1920, 23)
+    # JOVI: looping animations (desktop + vertical mobile versions), each with its own poster
+    j = os.path.join(A, 'cases/jovi')
+    for f in sorted(os.listdir(j)):
+        if f.endswith('.mp4') and f[:2].isdigit() and not f.startswith('00-'):
+            base = f[:-4]
+            mob = '-mobile' in base   # '-en' = English version (texts inside the animation)
+            poster = os.path.join(j, base + ('.jpg' if mob else '-poster.jpg'))
+            video(os.path.join(j, f), os.path.join(OUT, 'video/jovi', base), 672 if mob else 1920, 23, poster)
+    for sfx in ('', '-en'):
+        video(os.path.join(j, '00-capa%s.mp4' % sfx), os.path.join(OUT, 'video/capas/jovi' + sfx), 1300, 24, os.path.join(j, '00-capa%s.jpg' % sfx))
     capas = os.path.join(h, 'capas')
     if os.path.isdir(capas):
         for f in sorted(os.listdir(capas)):

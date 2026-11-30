@@ -37,7 +37,7 @@ export default function CaseCanaltechLinkHubV3Desktop1400() {
   return (
     <div className="bg-[#fbf7f4] content-stretch flex flex-col items-start pb-[120px] px-[120px] relative size-full" data-node-id="2230:6898" data-name="Case · Canaltech Link Hub v3 · desktop 1400">
       <div className="border-[#e4e1de] border-b border-solid content-stretch flex items-center justify-between overflow-clip py-[16px] relative shrink-0 w-full" data-node-id="2230:6899" data-name="topo">
-        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#232323] text-[16px] tracking-[0.32px] w-[271px]" data-node-id="2230:6900">{`Erick · product & design engineer`}</p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#232323] text-[16px] tracking-[0.32px] w-[271px]" data-node-id="2230:6900">Erick · senior product designer</p>
         <div className="content-stretch flex gap-[32px] items-center overflow-clip relative shrink-0" data-node-id="2264:1602" data-name="navegação">
           <div className="[word-break:break-word] content-stretch flex font-['Sofia_Sans:Regular'] font-normal gap-[24px] items-start leading-[1.5] overflow-clip relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px]" data-node-id="2230:6901" data-name="menu">
             <p className="relative shrink-0 w-[68px]" data-node-id="2230:6902">
@@ -104,10 +104,7 @@ export default function CaseCanaltechLinkHubV3Desktop1400() {
             <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#232323] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:6924">
               PAPEL
             </p>
-            <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:6925">
-              <p className="leading-[1.5] mb-0">Design system</p>
-              <p className="leading-[1.5]">e design engineer</p>
-            </div>
+            <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:6925"><p className="leading-[1.5] mb-0">Design system</p><p className="leading-[1.5]">e protótipo em código</p></div>
           </div>
           <div className="border-[rgba(103,93,84,0.25)] border-r border-solid content-stretch flex flex-col gap-[8px] items-start overflow-clip p-[20px] relative shrink-0 w-[232px]" data-node-id="2230:6926" data-name="item">
             <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#232323] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:6927">
@@ -509,20 +506,15 @@ export default function CaseCanaltechLinkHubV3Desktop1400() {
           </p>
         </div>
         <div className="content-stretch flex gap-[18px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2230:7085" data-name="projetos">
-          <div className="border border-[#b2afad] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="2230:7086" data-name="projeto · ThumbDrop">
-            <div className="bg-[#e9e9ea] border-[#d0cdca] border-b border-solid content-stretch flex flex-col h-[321px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2230:7087" data-name="[imagem] capa · ThumbDrop">
-              <div className="h-[321px] relative shrink-0 w-[571px]" data-node-id="2230:7088" data-name="capa · ThumbDrop" />
+          <div className="border border-[#b2afad] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="V2230:7086" data-name="projeto · JOVI">
+            <div className="bg-[#e9e9ea] border-[#d0cdca] border-b border-solid content-stretch flex flex-col h-[321px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="V2230:7087" data-name="[imagem] capa · JOVI">
+              <div className="h-[321px] relative shrink-0 w-[571px]" data-node-id="V2230:7088" data-name="capa · JOVI" />
             </div>
-            <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip pb-[22px] pt-[20px] px-[22px] relative shrink-0 w-full" data-node-id="2230:7089" data-name="texto">
-              <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#232323] text-[20px] tracking-[0.4px] w-full" data-node-id="2230:7090">
-                ThumbDrop
-              </p>
-              <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:7091">
-                Ferramenta interna que tirou a thumbnail da fila do time de design. Duas versões testadas com seis pessoas cada, IA dentro do editor, e o custo por thumb visível antes de cada clique.
-              </p>
+            <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip pb-[22px] pt-[20px] px-[22px] relative shrink-0 w-full" data-node-id="V2230:7089" data-name="texto">
+              <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#232323] text-[20px] tracking-[0.4px] w-full" data-node-id="V2230:7090">JOVI Y21 · Skill de IA no Figma</p>
+              <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="V2230:7091">Uma skill de IA que desdobra campanhas inteiras dentro do Figma, via MCP e com o design system. 30 peças em 11 minutos, aprovadas sem ajuste.</p>
             </div>
-          </div>
-          <div className="border border-[#b2afad] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="2230:7092" data-name="projeto · Nega Nagô">
+          </div><div className="border border-[#b2afad] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="2230:7092" data-name="projeto · Nega Nagô">
             <div className="bg-[#e9e9ea] border-[#d0cdca] border-b border-solid content-stretch flex flex-col h-[321px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2230:7093" data-name="[imagem] capa · Nega Nagô">
               <div className="h-[321px] relative shrink-0 w-[571px]" data-node-id="2230:7094" data-name="capa_nega_nago 4" />
             </div>
@@ -546,12 +538,8 @@ export default function CaseCanaltechLinkHubV3Desktop1400() {
             Disponível para trabalhar
           </p>
         </div>
-        <p className="[word-break:break-word] font-['Sofia_Sans:ExtraBold'] font-extrabold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[64px] tracking-[1.28px] w-[820px]" data-node-id="2230:7102">
-          Desenho, escrevo o código e digo o que não deu certo.
-        </p>
-        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#d0cdca] text-[20px] tracking-[0.4px] w-[700px]" data-node-id="2230:7103">
-          Treze anos de design, cinco deles no Canaltech entre design system, marketing e comercial. Se você tem uma superfície que precisa sair pronta e medida, e não especificada, me chama.
-        </p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:ExtraBold'] font-extrabold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[64px] tracking-[1.28px] w-[820px]" data-node-id="2230:7102">Desenho, prototipo com IA e digo o que não deu certo.</p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#d0cdca] text-[20px] tracking-[0.4px] w-[700px]" data-node-id="2230:7103">Treze anos de design, cinco deles no Canaltech entre design system, marketing e comercial. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.</p>
         <div className="content-stretch flex gap-[12px] items-start overflow-clip pt-[22px] relative shrink-0 w-full" data-node-id="2230:7104" data-name="ações">
           <div className="bg-[#fbf7f4] content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="2230:7105" data-name="botão">
             <div className="relative shrink-0 size-[24px]" data-node-id="2230:7106" data-name="Copy">
