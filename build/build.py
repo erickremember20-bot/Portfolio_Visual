@@ -124,6 +124,7 @@ VIDEOS = {
     'capa_ct_em_campo': 'video/capas/ct-em-campo',
     'capa_ct_links': 'video/capas/ct-links',
     'capa_jovi': 'video/capas/jovi',
+    'lu_magalu': 'video/playground/lu_magalu',
     'capa · JOVI': 'video/capas/jovi',
     'jovi-dois': 'video/jovi/03-depois',
     'jovi-fluxo': 'video/jovi/04-fluxo',

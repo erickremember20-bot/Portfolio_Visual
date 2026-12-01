@@ -267,6 +267,43 @@ def jovi():
         wr('%s_jovi.jsx' % v, s); print('ok %s_jovi.jsx' % v)
     return sizes
 
+
+# ---------------------------------------------------------------- Playground: Lu do Magalu first, Tyler out
+LU = ('Campanha com IA · Lu do Magalu',
+      'Vídeo feito com IA generativa para a Black Friday do Canaltech: a Lu do Magalu apresentando o Canaltech Ofertas no WhatsApp.')
+PLAY_ORDER = ['LU', 'illustration_home', 'rich_boy_home', 'avdc_home', 'gold_life_home', 'will_home']
+
+def children_blocks(s, a, b):
+    """direct child elements of the element spanning s[a:b]"""
+    out = []; k = s.index('>', a) + 1; end = b - len('</div>')
+    while True:
+        m = re.search(r'<(div|p)\b', s[k:end])
+        if not m: break
+        ca, cb = block(s, k + m.start()); out.append((ca, cb)); k = cb
+    return out
+
+def playground(s):
+    ga, gb = by_name(s, 'grade')
+    g = s[ga:gb]
+    rows = [m.start() for m in re.finditer(r'data-name="linha"', g)]
+    row_spans = [block(g, g.rfind('<', 0, r)) for r in rows]
+    tiles = {}
+    for ra, rb in row_spans:
+        for ca, cb in children_blocks(g, ra, rb):
+            t = g[ca:cb]; vid = re.search(r'data-name="(\w+_home) \d+"', t).group(1); tiles[vid] = t
+    lu = tiles['illustration_home']
+    nodes = list(text_nodes(lu))
+    lu = set_text(lu, nodes[1][0], LU[1]); lu = set_text(lu, nodes[0][0], LU[0])
+    lu = re.sub(r'data-name="illustration_home \d+"', 'data-name="lu_magalu 1"', lu)
+    tiles['LU'] = prefix_ids(lu, 'L')
+    order = [tiles[k] for k in PLAY_ORDER]
+    new = g
+    for i in range(len(row_spans) - 1, -1, -1):
+        ra, rb = row_spans[i]; kids = children_blocks(g, ra, rb)
+        inner = order[2 * i] + order[2 * i + 1]
+        new = new[:kids[0][0]] + inner + new[kids[-1][1]:]
+    return s[:ga] + new + s[gb:]
+
 # ---------------------------------------------------------------- Home
 HM = {
  'Desenho a campanha inteira e escrevo o código\nque a entrega — com IA dentro do fluxo, não ao lado dele.': 'Desenho produto, campanha e design system em escala — e uso IA para prototipar em código e tirar o trabalho repetitivo do time.',
@@ -327,6 +364,7 @@ def home():
         row = prefix_ids(row, 'H')
         pj = pj[:ra] + row + pj[ra:]
         s = s[:a] + pj + s[b:]
+        s = playground(s)
         wr(n, s); print('ok', n)
 
 if __name__ == '__main__':

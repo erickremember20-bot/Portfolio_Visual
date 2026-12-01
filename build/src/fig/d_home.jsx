@@ -435,7 +435,17 @@ export default function HomeDesktop1402() {
         <div className="relative shrink-0 w-full" data-node-id="2230:7765" data-name="grade">
           <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col gap-[24px] items-start overflow-clip relative rounded-[inherit] size-full">
             <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2230:7766" data-name="linha">
-              <div className="content-stretch flex flex-[1_0_0] flex-col h-[542px] items-start min-w-px overflow-clip relative" data-node-id="2230:7767" data-name="tile">
+              <div className="content-stretch flex flex-[1_0_0] flex-col h-[542px] items-start min-w-px overflow-clip relative" data-node-id="L2230:7767" data-name="tile">
+                <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-h-px overflow-clip relative rounded-[12px] w-full" data-node-id="L2230:7768" style={{ backgroundImage: "linear-gradient(117.79012003217778deg, rgb(22, 22, 22) 51.019%, rgb(50, 50, 50) 100%)" }} data-name="projeto 2">
+                  <div className="bg-[#d0cdca] content-stretch flex h-[390px] items-center justify-center overflow-clip relative shrink-0 w-full" data-node-id="L2230:7769" data-name="[imagem] capa do projeto 2">
+                    <div className="h-[390px] relative shrink-0 w-[488px]" data-node-id="L2230:7770" data-name="lu_magalu 1" />
+                  </div>
+                  <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip px-[24px] py-[16px] relative shrink-0 w-full" data-node-id="L2230:7771" data-name="texto">
+                    <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[20px] tracking-[0.4px] w-full" data-node-id="L2230:7772">Campanha com IA · Lu do Magalu</p>
+                    <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#a39383] text-[16px] tracking-[0.32px] w-full" data-node-id="L2230:7773">Vídeo feito com IA generativa para a Black Friday do Canaltech: a Lu do Magalu apresentando o Canaltech Ofertas no WhatsApp.</p>
+                  </div>
+                </div>
+              </div><div className="content-stretch flex flex-[1_0_0] flex-col h-[542px] items-start min-w-px overflow-clip relative" data-node-id="2230:7767" data-name="tile">
                 <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-h-px overflow-clip relative rounded-[12px] w-full" data-node-id="2230:7768" style={{ backgroundImage: "linear-gradient(117.79012003217778deg, rgb(22, 22, 22) 51.019%, rgb(50, 50, 50) 100%)" }} data-name="projeto 2">
                   <div className="bg-[#d0cdca] content-stretch flex h-[390px] items-center justify-center overflow-clip relative shrink-0 w-full" data-node-id="2230:7769" data-name="[imagem] capa do projeto 2">
                     <div className="h-[390px] relative shrink-0 w-[488px]" data-node-id="2230:7770" data-name="illustration_home 1" />
@@ -446,36 +456,8 @@ export default function HomeDesktop1402() {
                   </div>
                 </div>
               </div>
-              <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="2230:7774" style={{ backgroundImage: "linear-gradient(117.79012003217778deg, rgb(22, 22, 22) 51.019%, rgb(50, 50, 50) 100%)" }} data-name="projeto 2">
-                <div className="bg-[#232323] content-stretch flex flex-col h-[390px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2230:7775" data-name="[imagem] capa do projeto 2">
-                  <div className="h-[390px] relative shrink-0 w-[488px]" data-node-id="2230:7776" data-name="avdc_home 1" />
-                </div>
-                <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip px-[24px] py-[16px] relative shrink-0 w-full" data-node-id="2230:7777" data-name="texto">
-                  <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[20px] tracking-[0.4px] w-full" data-node-id="2230:7778">
-                    Short Film · IA Generativa
-                  </p>
-                  <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#a39383] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:7779">
-                    Short film experimental testando o pipeline completo de produção em IA. Geração de conceito com Nano Banana 2 e animação via Kling 3.0.
-                  </p>
-                </div>
-              </div>
             </div>
             <div className="content-stretch flex gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2230:7780" data-name="linha">
-              <div className="content-stretch flex flex-[1_0_0] flex-col h-[542px] items-start min-w-px overflow-clip relative" data-node-id="2230:7781" data-name="tile">
-                <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-h-px overflow-clip relative rounded-[12px] w-full" data-node-id="2230:7782" style={{ backgroundImage: "linear-gradient(117.79012003217778deg, rgb(22, 22, 22) 51.019%, rgb(50, 50, 50) 100%)" }} data-name="projeto 2">
-                  <div className="bg-[#d0cdca] content-stretch flex h-[390px] items-center justify-center overflow-clip relative shrink-0 w-full" data-node-id="2230:7783" data-name="[imagem] capa do projeto 2">
-                    <div className="h-[390px] relative shrink-0 w-[488px]" data-node-id="2230:7784" data-name="tyler_home 1" />
-                  </div>
-                  <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip px-[24px] py-[16px] relative shrink-0 w-full" data-node-id="2230:7785" data-name="texto">
-                    <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[20px] tracking-[0.4px] w-full" data-node-id="2230:7786">
-                      Animação 3D · Character Design
-                    </p>
-                    <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#a39383] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:7787">
-                      Estudo de estética e render 3D desenvolvido na Unreal Engine 5, inspirado na direção de arte do lançamento do álbum de Tyler, The Creator.
-                    </p>
-                  </div>
-                </div>
-              </div>
               <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="2230:7788" style={{ backgroundImage: "linear-gradient(117.79012003217778deg, rgb(22, 22, 22) 51.019%, rgb(50, 50, 50) 100%)" }} data-name="projeto 2">
                 <div className="bg-[#232323] content-stretch flex flex-col h-[390px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2230:7789" data-name="[imagem] capa do projeto 2">
                   <div className="h-[390px] relative shrink-0 w-[488px]" data-node-id="2230:7790" data-name="rich_boy_home 1" />
@@ -486,6 +468,18 @@ export default function HomeDesktop1402() {
                   </p>
                   <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#a39383] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:7793">
                     Animação 3D na Unreal Engine 5 para o lançamento da coleção Black Flag da Gold Life, destacando o vestir e o caimento do vestuário.
+                  </p>
+                </div>
+              </div><div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="2230:7774" style={{ backgroundImage: "linear-gradient(117.79012003217778deg, rgb(22, 22, 22) 51.019%, rgb(50, 50, 50) 100%)" }} data-name="projeto 2">
+                <div className="bg-[#232323] content-stretch flex flex-col h-[390px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2230:7775" data-name="[imagem] capa do projeto 2">
+                  <div className="h-[390px] relative shrink-0 w-[488px]" data-node-id="2230:7776" data-name="avdc_home 1" />
+                </div>
+                <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip px-[24px] py-[16px] relative shrink-0 w-full" data-node-id="2230:7777" data-name="texto">
+                  <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[20px] tracking-[0.4px] w-full" data-node-id="2230:7778">
+                    Short Film · IA Generativa
+                  </p>
+                  <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#a39383] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:7779">
+                    Short film experimental testando o pipeline completo de produção em IA. Geração de conceito com Nano Banana 2 e animação via Kling 3.0.
                   </p>
                 </div>
               </div>
@@ -505,8 +499,7 @@ export default function HomeDesktop1402() {
                     </p>
                   </div>
                 </div>
-              </div>
-              <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="2230:7802" style={{ backgroundImage: "linear-gradient(117.79012003217778deg, rgb(22, 22, 22) 51.019%, rgb(50, 50, 50) 100%)" }} data-name="projeto 2">
+              </div><div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[12px] self-stretch" data-node-id="2230:7802" style={{ backgroundImage: "linear-gradient(117.79012003217778deg, rgb(22, 22, 22) 51.019%, rgb(50, 50, 50) 100%)" }} data-name="projeto 2">
                 <div className="bg-[#232323] content-stretch flex flex-col h-[390px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2230:7803" data-name="[imagem] capa do projeto 2">
                   <div className="h-[390px] relative shrink-0 w-[488px]" data-node-id="2230:7804" data-name="will_home 1" />
                 </div>

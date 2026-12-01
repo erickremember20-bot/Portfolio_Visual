@@ -397,7 +397,17 @@ export default function HomeMobile360() {
         <div className="relative shrink-0 w-full" data-node-id="2246:2008" data-name="grade">
           <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col gap-[24px] items-start overflow-clip relative rounded-[inherit] size-full">
             <div className="content-stretch flex flex-col gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:2009" data-name="linha">
-              <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:2010" data-name="tile">
+              <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full" data-node-id="L2246:2010" data-name="tile">
+                <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="L2246:2011" style={{ backgroundImage: "linear-gradient(111.8539765948509deg, rgb(22, 22, 22) 51.019%, rgb(50, 50, 50) 100%)" }} data-name="projeto 2">
+                  <div className="bg-[#d0cdca] content-stretch flex flex-col h-[237px] items-start overflow-clip relative shrink-0 w-full" data-node-id="L2246:2012" data-name="[imagem] capa do projeto 2">
+                    <div className="aspect-[296/237] relative shrink-0 w-full" data-node-id="L2246:2013" data-name="lu_magalu 1" />
+                  </div>
+                  <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start leading-[1.5] overflow-clip px-[24px] py-[16px] relative shrink-0 w-full" data-node-id="L2246:2014" data-name="texto">
+                    <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[#fbf7f4] text-[18px] tracking-[0.36px] w-full" data-node-id="L2246:2015">Campanha com IA · Lu do Magalu</p>
+                    <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#a39383] text-[16px] tracking-[0.32px] w-full" data-node-id="L2246:2016">Vídeo feito com IA generativa para a Black Friday do Canaltech: a Lu do Magalu apresentando o Canaltech Ofertas no WhatsApp.</p>
+                  </div>
+                </div>
+              </div><div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:2010" data-name="tile">
                 <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2246:2011" style={{ backgroundImage: "linear-gradient(111.8539765948509deg, rgb(22, 22, 22) 51.019%, rgb(50, 50, 50) 100%)" }} data-name="projeto 2">
                   <div className="bg-[#d0cdca] content-stretch flex flex-col h-[237px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:2012" data-name="[imagem] capa do projeto 2">
                     <div className="aspect-[296/237] relative shrink-0 w-full" data-node-id="2246:2013" data-name="illustration_home 1" />
@@ -408,36 +418,8 @@ export default function HomeMobile360() {
                   </div>
                 </div>
               </div>
-              <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2246:2017" style={{ backgroundImage: "linear-gradient(111.8539765948509deg, rgb(22, 22, 22) 51.019%, rgb(50, 50, 50) 100%)" }} data-name="projeto 2">
-                <div className="bg-[#232323] content-stretch flex flex-col h-[237px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2246:2018" data-name="[imagem] capa do projeto 2">
-                  <div className="aspect-[256/205] relative shrink-0 w-full" data-node-id="2246:2019" data-name="avdc_home 1" />
-                </div>
-                <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start leading-[1.5] overflow-clip px-[24px] py-[16px] relative shrink-0 w-full" data-node-id="2246:2020" data-name="texto">
-                  <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[#fbf7f4] text-[18px] tracking-[0.36px] w-full" data-node-id="2246:2021">
-                    Short Film · IA Generativa
-                  </p>
-                  <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#a39383] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:2022">
-                    Short film experimental testando o pipeline completo de produção em IA. Geração de conceito com Nano Banana 2 e animação via Kling 3.0.
-                  </p>
-                </div>
-              </div>
             </div>
             <div className="content-stretch flex flex-col gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:2023" data-name="linha">
-              <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:2024" data-name="tile">
-                <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2246:2025" style={{ backgroundImage: "linear-gradient(110.68014841276702deg, rgb(22, 22, 22) 51.019%, rgb(50, 50, 50) 100%)" }} data-name="projeto 2">
-                  <div className="bg-[#d0cdca] content-stretch flex flex-col h-[237px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:2026" data-name="[imagem] capa do projeto 2">
-                    <div className="aspect-[296/237] relative shrink-0 w-full" data-node-id="2246:2027" data-name="tyler_home 1" />
-                  </div>
-                  <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start leading-[1.5] overflow-clip px-[24px] py-[16px] relative shrink-0 w-full" data-node-id="2246:2028" data-name="texto">
-                    <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[#fbf7f4] text-[18px] tracking-[0.36px] w-full" data-node-id="2246:2029">
-                      Animação 3D · Character Design
-                    </p>
-                    <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#a39383] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:2030">
-                      Estudo de estética e render 3D desenvolvido na Unreal Engine 5, inspirado na direção de arte do lançamento do álbum de Tyler, The Creator.
-                    </p>
-                  </div>
-                </div>
-              </div>
               <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2246:2031" style={{ backgroundImage: "linear-gradient(110.68014841276702deg, rgb(22, 22, 22) 51.019%, rgb(50, 50, 50) 100%)" }} data-name="projeto 2">
                 <div className="bg-[#232323] content-stretch flex flex-col h-[237px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2246:2032" data-name="[imagem] capa do projeto 2">
                   <div className="aspect-[256/205] relative shrink-0 w-full" data-node-id="2246:2033" data-name="rich_boy_home 1" />
@@ -448,6 +430,18 @@ export default function HomeMobile360() {
                   </p>
                   <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#a39383] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:2036">
                     Animação 3D na Unreal Engine 5 para o lançamento da coleção Black Flag da Gold Life, destacando o vestir e o caimento do vestuário.
+                  </p>
+                </div>
+              </div><div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2246:2017" style={{ backgroundImage: "linear-gradient(111.8539765948509deg, rgb(22, 22, 22) 51.019%, rgb(50, 50, 50) 100%)" }} data-name="projeto 2">
+                <div className="bg-[#232323] content-stretch flex flex-col h-[237px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2246:2018" data-name="[imagem] capa do projeto 2">
+                  <div className="aspect-[256/205] relative shrink-0 w-full" data-node-id="2246:2019" data-name="avdc_home 1" />
+                </div>
+                <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start leading-[1.5] overflow-clip px-[24px] py-[16px] relative shrink-0 w-full" data-node-id="2246:2020" data-name="texto">
+                  <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[#fbf7f4] text-[18px] tracking-[0.36px] w-full" data-node-id="2246:2021">
+                    Short Film · IA Generativa
+                  </p>
+                  <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#a39383] text-[16px] tracking-[0.32px] w-full" data-node-id="2246:2022">
+                    Short film experimental testando o pipeline completo de produção em IA. Geração de conceito com Nano Banana 2 e animação via Kling 3.0.
                   </p>
                 </div>
               </div>
@@ -467,8 +461,7 @@ export default function HomeMobile360() {
                     </p>
                   </div>
                 </div>
-              </div>
-              <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2246:2045" style={{ backgroundImage: "linear-gradient(111.71732766349766deg, rgb(22, 22, 22) 51.019%, rgb(50, 50, 50) 100%)" }} data-name="projeto 2">
+              </div><div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2246:2045" style={{ backgroundImage: "linear-gradient(111.71732766349766deg, rgb(22, 22, 22) 51.019%, rgb(50, 50, 50) 100%)" }} data-name="projeto 2">
                 <div className="bg-[#232323] content-stretch flex flex-col h-[237px] items-center justify-center overflow-clip p-[20px] relative shrink-0 w-full" data-node-id="2246:2046" data-name="[imagem] capa do projeto 2">
                   <div className="aspect-[256/205] relative shrink-0 w-full" data-node-id="2246:2047" data-name="will_home 1" />
                 </div>
