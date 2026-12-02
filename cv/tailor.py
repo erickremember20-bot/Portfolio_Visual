@@ -129,6 +129,58 @@ h['skills'] = [
  ('Tools', 'Figma (components, variants, variables, auto layout), Photoshop, Illustrator, After Effects, Premiere Pro')]
 VARIANTS['hotel'] = ('Erick_Teixeira_CV_UXUI_Web', h)
 
+# --------------------------------------------------------------- CGK · Senior Designer & Creative Strategist (e-commerce, Amazon/DTC, performance creative)
+e = copy.deepcopy(EN)
+e['headline'] = ('Senior Designer &amp; Creative Strategist · E-commerce, Performance Creative, Art Direction '
+                 '&amp; AI-Assisted Imagery · Figma, Photoshop')
+e['sum'] = ('Senior Designer and Creative Strategist with 13 years in art direction, brand, e-commerce and performance '
+            'creative, including 5 years designing for a B2C e-commerce brand. I take a business goal, turn product benefits '
+            'and customer insight into a creative approach and a clear brief, and own the work through to delivery while '
+            'staying hands-on: product pages, landing pages, campaign key visuals, paid social and display creative, '
+            'packaging-style product assets and image retouching and compositing in Photoshop. I build reusable Figma '
+            'components and templates to keep brands consistent across SKUs and channels, and I use AI daily for product '
+            'imagery, variations and new creative workflows; one of them rolls out a full campaign into 30 ad formats in '
+            '11 minutes, approved with zero change requests. Campaigns I designed and directed for Apple, Samsung, Huawei, '
+            'Motorola, Netshoes and JOVI have passed 50 million views.')
+j = e['jobs'][0]
+j[2] = 'Senior visual, e-commerce and performance creative across Marketing, Sales and Technology, in the Growth team.'
+j[3] = [
+ '<b>Performance creative at scale:</b> own campaign creative from the commercial goal to delivery for brands like Apple, '
+ 'Samsung, Huawei, Motorola and JOVI: key visuals, site takeovers, Meta (feed, stories, reels), Google Display and Performance '
+ 'Max. Built an AI workflow on reusable Figma components and templates that rolls out a key visual into 30 formats in 11 min '
+ '(vs an estimated 5–7.5 h by hand); the JOVI Y21 Black Friday campaign was approved with zero change requests.',
+ '<b>AI-assisted imagery:</b> designed the generative AI production workflow (Higgsfield) adopted by the design and video '
+ 'teams: product image manipulation and compositing that took hours in Photoshop now takes about 30 minutes; also produced '
+ 'an AI video campaign featuring Lu do Magalu for Canaltech Ofertas on WhatsApp.',
+ '<b>CT em Campo, Canaltech × Netshoes (e-commerce landing page):</b> concept, brand, key visual, 18 assets across 6 placements '
+ 'and a conversion-focused landing page: the purchase journey went from six steps to three, with clear hierarchy, a fixed CTA '
+ 'and a pre-applied coupon. Delivered solo in 15 days; adopted as the standard for sponsorship projects.',
+ '<b>Creative direction and QA:</b> write briefs and give day-to-day feedback and approvals; built a self-serve version of the '
+ 'rollout workflow so the sales team can produce on-brand pieces, with automated checks and my visual QA.',
+ '<b>Messaging into visual stories:</b> translate commercial rules, product benefits and sponsorship contracts into headlines, '
+ 'layouts and creative recommendations, working with marketing, sales, leadership and advertisers.',
+ '<b>Recognition:</b> Highlight of the Month (September 2026) for AI work that sped up my team and the teams around it.']
+o = e['jobs'][3]
+o[3] = ['<b>B2C e-commerce (5 years):</b> product pages, campaign and seasonal creative, product images and print-ready '
+        'artwork for a pop culture apparel store, plus a network of 5+ themed social pages that drove audience and traffic to the store.']
+t = e['jobs'][2]
+t[3] = ['<b>E-commerce and product:</b> Magento store (banners, seasonal campaigns, product page updates) and social media; '
+        'trophies and awards for Nike, Google and TOTVS, from 3D model to produced physical piece.']
+e['skills'] = [
+ ('E-commerce and performance creative', 'product pages, landing pages, conversion-focused layouts, campaign key visuals, '
+  'paid social (Meta feed, stories, reels), Google Display and Performance Max, creative variations and testing, '
+  'before-and-after performance measurement'),
+ ('Creative strategy and direction', 'translating business goals and customer insight into creative approaches, creative '
+  'briefs, messaging hierarchy and headline refinement, feedback and approvals, visual QA, guiding partners'),
+ ('Visual design', 'art direction, layout, typography, hierarchy, color, composition, visual storytelling, brand consistency '
+  'across brands, SKUs and channels'),
+ ('Image production', 'Photoshop retouching and compositing, AI-assisted product imagery and video (Higgsfield, Nano Banana, '
+  'Kling), print-ready artwork'),
+ ('Systems and AI workflows', 'reusable Figma components and templates, variables, auto layout, production-ready files; AI '
+  'agents (Claude Code) and Figma via MCP for creative rollout at scale'),
+ ('Tools', 'Figma, Photoshop, Illustrator, After Effects, Premiere Pro, Blender')]
+VARIANTS['ecom'] = ('Erick_Teixeira_CV_Ecommerce_Creative', e)
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
     for key in sys.argv[1:] or VARIANTS:
