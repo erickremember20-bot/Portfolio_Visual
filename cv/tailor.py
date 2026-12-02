@@ -181,6 +181,52 @@ e['skills'] = [
  ('Tools', 'Figma, Photoshop, Illustrator, After Effects, Premiere Pro, Blender')]
 VARIANTS['ecom'] = ('Erick_Teixeira_CV_Ecommerce_Creative', e)
 
+# --------------------------------------------------------------- Begun · Brand strategist (AI training: decks, briefs, guidelines)
+b = copy.deepcopy(EN)
+b['headline'] = ('Creative Director &amp; Brand Designer · Brand Strategy, Campaign Creative, Visual Identity Guidelines, '
+                 'Pitch Decks &amp; Creative Briefs')
+b['sum'] = ('Creative director and senior brand designer with 13 years in brand, campaigns and digital products, including '
+            '6 years leading creative direction at my own studio and 5 years directing brand campaigns in-house at '
+            'Canaltech (Magalu Group). I write creative briefs, build brand positioning and visual identity guidelines, '
+            'design sponsorship and leadership pitch decks, and ship the campaign creative myself. Work I directed for '
+            'Apple, Samsung, Huawei, Motorola, Netshoes and JOVI has passed 50 million views; a sponsorship activation I '
+            'led for Netshoes, with its own brand book, became the company standard for sponsored projects. I care about '
+            'narrative structure as much as craft: clear messaging hierarchy, one idea per slide, and documents that '
+            'stakeholders can act on. I also evaluate and refine AI-generated creative daily as part of my workflow.')
+j = b['jobs'][0]
+j[2] = 'In-house creative direction and brand design across Marketing, Sales and Technology (Growth team).'
+j[3] = [
+ '<b>Sponsorship and brand campaign (CT em Campo, Canaltech × Netshoes):</b> built the activation\'s brand and brand book, '
+ 'key visual, 18 assets across 6 placements and a 2-mode design system; delivered solo in 15 days and adopted as the '
+ 'standard for sponsored activations with any partner brand.',
+ '<b>Campaign creative direction:</b> creative concepts, key visuals and rollouts for Apple, Samsung, Huawei, Motorola and '
+ 'JOVI across site takeovers, social and display; storytelling and visual language for YouTube (3.7M), Instagram (500K+) and '
+ 'WhatsApp (400K+), with 50M+ views.',
+ '<b>Briefs, guidelines and decks:</b> turned the design team\'s specs and quality rules into written guidelines and a '
+ 'reusable creative brief (formats, copy, assets, brand rules); designed the leadership pitch deck and interview presentations '
+ 'for this workflow, and translated sponsorship contracts into creative requirements for advertisers and leadership.',
+ '<b>AI creative evaluation:</b> built and reviewed an AI workflow that rolls out a campaign into 30 formats in 11 minutes, '
+ 'with automated checks and my creative review; every review finding becomes a written rule. Campaign approved with zero '
+ 'change requests.',
+ '<b>Recognition:</b> Highlight of the Month (September 2026) for AI work that changed how my team and the teams around it work.']
+pp = b['jobs'][1]
+pp[3] = [
+ '<b>Studio founder and creative director (6 years):</b> brand identity, positioning and creative direction for clients, from '
+ 'brief to delivery.',
+ '<b>Nega Nagô:</b> brand and product for a braiding studio in São Paulo: visual language, art-directed imagery (13 images with '
+ 'a written visual contract for colour, light and angle), documented design system and website; bookings rose from 16 to 40 per month.',
+ '<b>Vitrine do Artesanato:</b> weekly campaign landing pages for the client\'s TV campaigns on RedeTV.']
+b['skills'] = [
+ ('Brand strategy and identity', 'brand positioning, visual identity systems, brand books and guidelines, multi-brand and '
+  'sponsor modes, messaging hierarchy'),
+ ('Creative direction', 'campaign concepts, key visuals, creative briefs, art direction, imagery direction, feedback and '
+  'approvals, rollout across channels'),
+ ('Decks and documents', 'pitch and sponsorship decks, leadership presentations, one-pagers, guideline documents, campaign '
+  'plans and trackers, narrative structure and data visualization'),
+ ('AI', 'evaluating and refining AI-generated creative, generative AI for images and video, AI workflows in Figma (Claude Code, MCP)'),
+ ('Tools', 'Figma, Photoshop, Illustrator, After Effects, Premiere Pro, Google Slides, Keynote, Excel / Google Sheets')]
+VARIANTS['brand'] = ('Erick_Teixeira_CV_Brand_Creative_Direction', b)
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
     for key in sys.argv[1:] or VARIANTS:
