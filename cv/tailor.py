@@ -279,6 +279,50 @@ a['skills'] = [
  ('Tools', 'Figma, Claude Code, Playwright, Photoshop, Illustrator, After Effects, Premiere Pro')]
 VARIANTS['aios'] = ('Erick_Teixeira_CV_Growth_Web_Designer', a)
 
+# --------------------------------------------------------------- Creative Specialist · AI video, paid social ads, consumer brands
+v = copy.deepcopy(VARIANTS['ecom'][1])
+v['headline'] = ('Creative Specialist · AI Video Generation (Kling, Higgsfield), Video Editing, Paid Social Ads (Meta) '
+                 '&amp; Static Ad Creative for Consumer Brands')
+v['sum'] = ('Hands-on creative and graphic designer with 13 years in campaign creative for consumer and tech brands, including '
+            '5 years designing for a B2C e-commerce brand. I turn a brief into ready-to-publish assets on my own, from concept '
+            'and hook to final delivery: AI-generated video, edited video, static ads and social content. I produce AI video '
+            'with Higgsfield, Nano Banana and Kling, including a Black Friday campaign video for Canaltech (Magalu Group), and I '
+            'designed the generative AI workflow now used by the design and video teams. I create paid social and display '
+            'creative for brands like Apple, Samsung, Motorola, Netshoes and JOVI, and produce variations at scale: one AI '
+            'workflow I built rolls out a campaign into 30 ad formats in 11 minutes, approved with zero change requests. '
+            'Content I directed has passed 50 million views.')
+j = v['jobs'][0]
+j[2] = 'Campaign creative, AI video and paid social assets for consumer and tech brands, in the Growth team.'
+j[3] = [
+ '<b>AI video:</b> produced a generative AI campaign video for Canaltech\'s Black Friday, featuring Lu do Magalu introducing '
+ 'Canaltech Ofertas on WhatsApp; designed the generative AI production workflow (Higgsfield) adopted by the design and video '
+ 'teams, so the video team now produces supporting videos and scenes on its own, and image work that took hours takes about 30 minutes.',
+ '<b>Paid social and display creative:</b> key visuals and ads for Apple, Samsung, Huawei, Motorola and JOVI across Meta (feed, '
+ 'stories, reels), Google Display, Performance Max and site takeovers, adapting style and messaging to each brand.',
+ '<b>Variations at scale:</b> built an AI workflow that rolls out a key visual into every ad format with brand and safe-area '
+ 'rules: 30 pieces in 11 min (vs an estimated 5–7.5 h by hand); the JOVI Black Friday campaign was approved with zero change requests.',
+ '<b>From brief to delivery, independently:</b> CT em Campo (Canaltech × Netshoes): concept, brand, key visual, 18 assets across '
+ '6 placements, motion for Reels and a landing page, delivered solo in 15 days and adopted as the standard for sponsored campaigns.',
+ '<b>Content:</b> visual language for YouTube (3.7M), Instagram (500K+) and WhatsApp (400K+) content with 50M+ views; thumbnails '
+ 'and an AI thumbnail tool for the video team.',
+ '<b>Recognition:</b> Highlight of the Month (September 2026) for AI work that changed how my team and the teams around it produce.']
+pp = v['jobs'][1]
+pp[3] = [
+ '<b>AI video projects:</b> experimental short film testing a complete AI production pipeline (concept in Nano Banana 2, '
+ 'animation in Kling 3.0) and AI brand storytelling and logo animation pieces.',
+ '<b>Nega Nagô:</b> brand, 13 art-directed images (with a written visual contract for colour, light and angle) and website for a '
+ 'braiding studio; bookings rose from 16 to 40 per month.',
+ '<b>Vitrine do Artesanato:</b> weekly campaign creative and landing pages for the client\'s TV campaigns on RedeTV.']
+v['skills'] = [
+ ('AI video and image generation', 'Higgsfield, Kling 3.0, Nano Banana 2, prompt writing for image and video, AI production '
+  'pipelines from concept to animation, QA of AI output'),
+ ('Video', 'editing and motion in Premiere Pro and After Effects, short-form video for Reels and social'),
+ ('Performance and social creative', 'Meta ads (feed, stories, reels), Google Display and Performance Max, static ads, hooks and '
+  'concepts, creative variations, safe areas and specs per platform'),
+ ('Graphic design', 'layout, typography, hierarchy, color, art direction, key visuals, brand consistency across multiple brands'),
+ ('Tools', 'Higgsfield, Kling, Premiere Pro, After Effects, Photoshop, Illustrator, Figma')]
+VARIANTS['aivideo'] = ('Erick_Teixeira_CV_Creative_Specialist_AI_Video', v)
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
     for key in sys.argv[1:] or VARIANTS:
