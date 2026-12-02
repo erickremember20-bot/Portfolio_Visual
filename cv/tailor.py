@@ -76,6 +76,59 @@ k['skills'] = [
  ('Tools', 'Figma, Claude Code, Playwright, Photoshop, Illustrator, After Effects, Premiere Pro')]
 VARIANTS['kraken'] = ('Erick_Teixeira_CV_Kraken', k)
 
+# --------------------------------------------------------------- Pragmatike · UX/UI Designer, boutique hotel / wellness website redesign
+h = copy.deepcopy(EN)
+h['headline'] = ('Senior UX/UI &amp; Web Designer · Website Redesign, Premium Visual Design, Booking Journeys '
+                 '&amp; Brand-to-Digital · Figma')
+h['sum'] = ('Senior UX/UI and Web Designer with 13 years across brand, art direction and digital products. I lead website '
+            'projects end to end: research, site structure and navigation, wireframes, interactive prototypes, high-fidelity '
+            'UI and developer handoff, then quality review through delivery. My background in art direction and brand shows '
+            'in typography, spacing, imagery and visual storytelling, and I translate brand guidelines and photography '
+            'direction into consistent, conversion-focused web experiences. I have designed and launched booking journeys '
+            '(a beauty and wellness booking site where bookings rose 2.5× after launch), premium campaign landing pages for '
+            'brands like Netshoes, Apple and Samsung, and my own portfolio site, built from Figma to code. I work closely '
+            'with brand and marketing stakeholders and developers, and I use AI tools to speed up exploration and prototyping.')
+c = h['jobs'][0]
+c[2] = 'Web, UX/UI and visual design across Marketing, Sales and Technology, from brand concept to launched pages.'
+c[3] = [
+ '<b>CT em Campo, Canaltech × Netshoes (website redesign, end to end):</b> replaced a generic portal template with a dedicated, '
+ 'premium landing experience: campaign brand and key visual, site structure, layouts, UI, a 2-mode design system and the '
+ 'launched page. Cut the purchase journey from six steps to three with clear hierarchy, a fixed CTA and a pre-applied coupon. '
+ 'Delivered solo in 15 days; adopted as the standard for sponsorship projects.',
+ '<b>Canaltech Link Hub (web redesign):</b> redesigned the brand\'s link page into an owned site with clear navigation, '
+ 'refined typography and layout, every interaction state, an accessible consent dialog (WCAG, LGPD) and analytics events; '
+ 'handed off as a single 55 KB HTML file validated by 176 automated tests.',
+ '<b>Site takeovers and campaign pages:</b> designed premium campaign experiences for Apple, Samsung, Huawei, Motorola and '
+ 'JOVI, translating brand guidelines and key visuals into consistent web, social and display layouts; built an AI workflow in '
+ 'Figma that rolls out a full campaign in minutes, approved with zero change requests.',
+ '<b>ThumbDrop (internal web product):</b> research, user flows, prototypes and UI for a non-designer audience; two iterations '
+ 'tested with 6 users each; production time from a 30-minute average to 3 minutes.',
+ '<b>Art direction and storytelling:</b> visual language and imagery direction for content across YouTube (3.7M), Instagram '
+ '(500K+) and WhatsApp (400K+), with more than 50 million views.',
+ '<b>Stakeholders:</b> worked directly with marketing, sales leadership, advertisers and developers to keep brand and delivery consistent.',
+ '<b>Recognition:</b> Highlight of the Month (September 2026) at Canaltech.']
+pp = h['jobs'][1]
+pp[3] = [
+ '<b>Nega Nagô, beauty and wellness booking website (live at neganago.com):</b> led the full redesign of how clients discover '
+ 'services and book: research with 4 user profiles in 2 rounds (wireframes, then high-fidelity prototype), service discovery '
+ 'with art-directed imagery, a booking journey with live price and deposit, real availability from the owner\'s calendar, and '
+ 'enquiries sent straight to WhatsApp. Built the design system (9 sets, 36 variants) and the published website.',
+ '<b>Result:</b> the booking journey went from 6 steps with waiting to 3 without, and bookings rose from 16 to 40 per month '
+ '(2.5×; 95% CI 1.37–4.78; p = 0.002).',
+ '<b>Vitrine do Artesanato:</b> weekly landing pages for TV campaigns, turning audience into qualified traffic.']
+h['skills'] = [
+ ('Web and UX/UI design', 'website redesign, information architecture, site structure and navigation, user journeys (discovery, '
+  'exploration, enquiry, booking), wireframes, interactive prototypes, high-fidelity UI, responsive and mobile-first design, '
+  'conversion-focused design, accessibility (WCAG)'),
+ ('Visual design', 'typography, layout and spacing, art direction, photography and imagery direction, visual storytelling, '
+  'premium brand expression, translating brand guidelines into digital experiences'),
+ ('Delivery', 'developer handoff, design systems and documentation, design QA through implementation, collaboration with brand, '
+  'marketing and development partners; HTML, CSS and JavaScript prototypes'),
+ ('Research', 'user research, usability testing, user flows, before-and-after impact measurement'),
+ ('AI', 'AI-assisted exploration and prototyping (Claude Code, Figma via MCP), generative AI for imagery and motion'),
+ ('Tools', 'Figma (components, variants, variables, auto layout), Photoshop, Illustrator, After Effects, Premiere Pro')]
+VARIANTS['hotel'] = ('Erick_Teixeira_CV_UXUI_Web', h)
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
     for key in sys.argv[1:] or VARIANTS:
