@@ -227,6 +227,58 @@ b['skills'] = [
  ('Tools', 'Figma, Photoshop, Illustrator, After Effects, Premiere Pro, Google Slides, Keynote, Excel / Google Sheets')]
 VARIANTS['brand'] = ('Erick_Teixeira_CV_Brand_Creative_Direction', b)
 
+# --------------------------------------------------------------- AIOS · Web Designer (growth, conversion, AI-native, design to code)
+a = copy.deepcopy(EN)
+a['headline'] = ('Growth &amp; Web Designer · Conversion-Focused Landing Pages, Funnels and Booking Flows · '
+                 'AI-Native Design to Code (Claude Code, Figma MCP)')
+a['sum'] = ('Growth and web designer with 13 years in design and digital products, on the Growth team at Canaltech (Magalu Group). '
+            'I own pages end to end: find what blocks the user, shape the offer and value proposition, design, build the front-end '
+            'and measure the result. My booking flow for a beauty studio (neganago.com) cut the journey from 6 steps to 3 and took '
+            'bookings from 16 to 40 per month (2.5×; p = 0.002). I design with hierarchy, copy flow, proof and friction in mind, '
+            'not decoration. I am AI-native: I built an AI skill in Claude Code that generates full campaign rollouts inside Figma '
+            'via MCP (30 pieces in 11 minutes, approved with zero change requests), and I ship my own designs as code with AI '
+            '(HTML, CSS, JavaScript), responsive, accessible and tested with Playwright. Highlight of the Month (September 2026) '
+            'for AI work that changed how my team works.')
+c = a['jobs'][0]
+c[2] = 'Growth team. Landing pages, sponsored pages, campaign creative and internal products, from insight to live page.'
+c[3] = [
+ '<b>CT em Campo, sponsored deal page (Canaltech × Netshoes):</b> removed everything that led readers away from the purchase '
+ '(network ads, recommendations, competing brands) and cut the journey from six steps to three, with a single-column layout, '
+ 'sticky CTA, pre-applied coupon and live countdown. Brand, 2-mode design system, 18 assets across 6 placements and the coded '
+ 'landing page, delivered solo in 15 days and adopted as the standard for sponsored projects.',
+ '<b>AI rollout skill (Claude Code + Figma MCP):</b> turned the design team\'s specs, quality rules and review history into a '
+ 'reusable AI skill that rolls out a key visual into every format (site takeover, Meta, Google Display, Performance Max) inside '
+ 'Figma with real components and variables, plus automated checks. 30 pieces in 11 min 9 s vs an estimated 5–7.5 h by hand; '
+ 'JOVI Black Friday site takeover in 27 min, approved with zero change requests.',
+ '<b>Canaltech Link Hub, owned page replacing Linktree:</b> design system, clear hierarchy across eight destinations, LGPD '
+ 'consent and first-party click events, shipped as a single 55 KB HTML file with no build step, validated by 176 automated tests.',
+ '<b>ThumbDrop, AI thumbnail editor (internal product):</b> research, prototyping and front-end in HTML, CSS and JavaScript with '
+ 'the Gemini and PhotoRoom APIs; usability tests with 6 people per round; a thumbnail in 3 minutes vs a 30-minute average.',
+ '<b>AI in the team workflow:</b> designed the generative AI production workflow (Higgsfield) adopted by the design and video '
+ 'teams; image work that took hours now takes about 30 minutes.',
+ '<b>Recognition:</b> Highlight of the Month (September 2026) for this AI work.']
+pp = a['jobs'][1]
+pp[3] = [
+ '<b>Nega Nagô, booking flow (live at neganago.com):</b> replaced an image catalog sent in DMs (13 categories, 40+ price '
+ 'combinations) with a booking flow: clear service and price discovery, the 30% deposit shown upfront on every price screen, '
+ 'only free days from the owner\'s Google Calendar, and the client arrives in WhatsApp with everything decided. Research with 4 '
+ 'user profiles in 2 rounds, design system (9 sets, 36 variants) and the published front-end.',
+ '<b>Result:</b> 6 steps with waiting became 3 without, and bookings rose from 16 to 40 per month (2.5×; 95% CI 1.37–4.78; '
+ 'p = 0.002), measured before and after launch.',
+ '<b>Vitrine do Artesanato:</b> weekly landing pages for the client\'s TV campaigns on RedeTV.']
+a['skills'] = [
+ ('Conversion and growth design', 'landing pages, funnels, booking and onboarding flows, value propositions and offer hierarchy, '
+  'copy flow, social proof, friction reduction, before-and-after impact measurement, first-party click tracking'),
+ ('AI-native workflow', 'Claude Code, AI agents and reusable agent skills, MCP with Figma (design to code and code to design), '
+  'LLM workflows (Claude, Gemini), generative AI for imagery and video, QA of AI output'),
+ ('Design to code', 'HTML, CSS, JavaScript, responsive and mobile-first front-end, page weight and image optimization (WebP), '
+  'accessibility (WCAG), automated testing with Playwright'),
+ ('Design systems', 'Figma components, variants, variables and auto layout, design tokens mapped to CSS, templates for scale, '
+  'multi-brand modes, documentation'),
+ ('Research', 'usability testing, user flows, qualitative research, behavior and motivation analysis'),
+ ('Tools', 'Figma, Claude Code, Playwright, Photoshop, Illustrator, After Effects, Premiere Pro')]
+VARIANTS['aios'] = ('Erick_Teixeira_CV_Growth_Web_Designer', a)
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
     for key in sys.argv[1:] or VARIANTS:
