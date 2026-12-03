@@ -111,11 +111,19 @@ def main():
             video(os.path.join(j, f), os.path.join(OUT, 'video/jovi', base), 672 if mob else 1920, 23, poster)
     for sfx in ('', '-en'):
         video(os.path.join(j, '00-capa%s.mp4' % sfx), os.path.join(OUT, 'video/capas/jovi' + sfx), 1300, 24, os.path.join(j, '00-capa%s.jpg' % sfx))
+    # Nega Nagô: animated versions of case images (same name as the PNG; '-en' = English texts)
+    n = os.path.join(A, 'cases/nega-nago')
+    for f in sorted(os.listdir(n)):
+        if f.endswith('.mp4') and f[:2].isdigit():
+            base = f[:-4]
+            w = 1920 if base.startswith(('04-', '05-')) else 1600
+            video(os.path.join(n, f), os.path.join(OUT, 'video/nega-nago', base), w, 23, os.path.join(n, base + '-poster.jpg'))
     capas = os.path.join(h, 'capas')
     if os.path.isdir(capas):
         for f in sorted(os.listdir(capas)):
             if f.endswith('.mp4'):
-                video(os.path.join(capas, f), os.path.join(OUT, 'video/capas', f[:-4]), 1300, 24)
+                poster = os.path.join(capas, f[:-4] + '-poster.jpg')
+                video(os.path.join(capas, f), os.path.join(OUT, 'video/capas', f[:-4]), 1300, 24, poster)
             elif f.endswith(('-poster.png', '-poster.jpg')) and not os.path.exists(os.path.join(capas, f.rsplit('-poster', 1)[0] + '.mp4')):
                 img(os.path.join(capas, f), os.path.join(OUT, 'video/capas', f.rsplit('-poster', 1)[0] + '.jpg'), 'jpg', 88, 1300)
 

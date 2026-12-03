@@ -118,7 +118,7 @@ export default function HomeMobile360() {
       </div>
       <div className="h-0 relative shrink-0 w-full" data-node-id="2246:1904" data-name="respiro" />
       <div className="content-stretch flex flex-col gap-[32px] items-center overflow-clip py-[32px] relative shrink-0 w-full" data-node-id="2246:1905" data-name="Projetos">
-        <div className="border-[rgba(208,205,202,0.55)] border-b border-solid content-stretch flex flex-col items-start pb-[32px] relative shrink-0 w-full" data-node-id="2246:1906">
+        <div className="border-[rgba(208,205,202,0.55)] border-b border-solid content-stretch flex flex-col items-start pb-[32px] relative shrink-0 w-full" data-node-id="H2246:1906">
           <div className="content-stretch flex flex-col gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="H2246:1907" data-name="projeto 01">
             <div className="content-stretch flex flex-col items-end relative shrink-0 w-full" data-node-id="H2246:1927" data-name="img">
               <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="H2246:1928" data-name="image">
@@ -154,7 +154,10 @@ export default function HomeMobile360() {
                 </div>
               </div>
             </div>
-          </div><div className="content-stretch flex flex-col gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1907" data-name="projeto 01">
+          </div>
+        </div>
+        <div className="border-[rgba(208,205,202,0.55)] border-b border-solid content-stretch flex flex-col items-start pb-[32px] relative shrink-0 w-full" data-node-id="2246:1906">
+          <div className="content-stretch flex flex-col gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1907" data-name="projeto 01">
             <div className="content-stretch flex flex-col items-end relative shrink-0 w-full" data-node-id="2246:1927" data-name="img">
               <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2246:1928" data-name="image">
                 <div className="aspect-[1920/1080] relative shrink-0 w-full" data-node-id="2246:1929" data-name="capa_thumbdrop 1" />

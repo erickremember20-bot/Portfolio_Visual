@@ -508,7 +508,10 @@ class Renderer:
                 if hug and HEIGHTS[nid] < line * 1.5 and 'whitespace-' not in (el.get('class') or ''):
                     # hug the text so a longer translation grows the chip instead of being clipped
                     decl.append(('white-space', 'nowrap'))
-                    decl = [x for k, v in decl for x in ([('width', 'max-content'), ('min-width', v)] if k == 'width' and v.endswith('px') else [(k, v)])]
+                    # inside a chip/pill the label just hugs its text (Figma widths there are stale)
+                    pn = (self.parent.get(el).get('data-name') or '') if self.parent.get(el) is not None else ''
+                    keep = [] if pn.startswith(('chip', 'pill')) else None
+                    decl = [x for k, v in decl for x in (([('width', 'max-content')] + ([('min-width', v)] if keep is None else [])) if k == 'width' and v.endswith('px') else [(k, v)])]
         if self.view == 'm' and el.tag == 'p' and len(text_of(el)) > 24:
             # long single-line labels may wrap on narrow phones
             decl = [(k, 'normal') if k == 'white-space' and v == 'nowrap' else (k, v) for k, v in decl]
@@ -600,6 +603,13 @@ class Renderer:
             bname = name
             IMAGES[bname] = IMAGES_EXACT[name]
         if bname in IMAGES and len(el) and el[0].tag == 'img':
+            # case images that also have an animated version (video/<case>/<same name>.mp4) play the video
+            vid = os.path.splitext(IMAGES[bname].replace('img/', 'video/', 1))[0]
+            if os.path.exists(os.path.join(OUT, vid + '.mp4')):
+                v = self.localized(vid, '.mp4')
+                return ('<div%s%s><video class="fill" muted loop playsinline autoplay preload="none" '
+                        'data-src="%s.mp4" poster="%s.jpg" aria-label="%s"></video></div>') % (
+                    self.attrs(el), attrs, self.url(v), self.url(v), html.escape(self.alt_for(el)))
             alt = self.alt_for(el)
             src = self.localized(IMAGES[bname])
             zoom = ' data-zoom' if self.page != 'home' else ''
