@@ -375,6 +375,63 @@ t['skills'] = [
  ('Tools', 'Figma, Photoshop, Illustrator, After Effects, Premiere Pro, Claude Code, Higgsfield, Kling')]
 VARIANTS['teachable'] = ('Erick_Teixeira_CV_Senior_Performance_Designer', t)
 
+# --------------------------------------------------------------- Sr Product Designer · B2C & AI Prototyping (US company, rental search, LatAm remote)
+b = copy.deepcopy(EN)
+b['headline'] = ('Senior Product Designer · B2C &amp; AI Prototyping · Consumer flows, Design Systems, '
+                 'Claude Code and Figma MCP')
+b['loc'] = 'São Paulo, Brazil · Remote across Latin America'
+b['sum'] = ('Senior Product Designer with 13 years in design and digital products, owning consumer experiences from problem '
+            'framing to a shipped flow. My most recent B2C launch is a search-to-booking product: a 40+ price list sent as an '
+            'image became a three-step flow where the customer picks a style, sees price and deposit upfront, chooses a free day '
+            'from the owner\'s real calendar and books, live at neganago.com. Bookings rose from 16 to 40 per month (2.5×; 95% CI '
+            '1.37–4.78; p = 0.002). I use Claude, Claude Code and Figma via MCP to go from idea to a working, code-backed '
+            'prototype, test it with users, and refine it into production-quality design and front-end. I build design systems '
+            'from the ground up in Figma (components, variants, variables with modes) mapped to CSS tokens, and I take on problems '
+            'nobody handed me, like the generative AI workflow I proposed and the design and video teams adopted.')
+canal = b['jobs'][0]
+canal[2] = ('Product and visual design in the Growth team of a high-traffic tech portal (3.7M YouTube subscribers, 400K+ WhatsApp '
+            'members), working across Marketing, Sales and Technology.')
+canal[3] = [
+ '<b>ThumbDrop, AI-powered product (owner, end to end):</b> framed the problem (every thumbnail queued for the design team), '
+ 'prototyped V1 in Claude Design, tested it with 6 people, then went back to paper, built V2 with Claude Code ⇄ Figma via MCP '
+ 'and redesigned it for non-designers, tested again with 6 people. Integrated the Gemini and PhotoRoom APIs with cost shown '
+ 'before every action. A published thumbnail in 3 minutes in a recorded production vs a 30-minute average before.',
+ '<b>CT em Campo, consumer sponsorship surface (Canaltech × Netshoes):</b> replaced the portal template with a dedicated surface: '
+ 'the purchase journey went from six steps to three, with the coupon pre-applied and a fixed CTA on mobile. Built the brand, a '
+ '2-mode design system mapped to CSS, 18 assets across 6 placements and the coded front-end, solo in 15 days; adopted as the '
+ 'standard for sponsorship projects.',
+ '<b>AI rollout skill (Claude Code + Figma MCP):</b> wrote our design team\'s specs, quality rules and review history as an AI '
+ 'skill that works inside the real Figma file with components, variables and text styles: 30 pieces in 11 min 9 s, '
+ 'screen-recorded; JOVI Y21 Black Friday campaign approved with zero change requests.',
+ '<b>Canaltech Link Hub:</b> design system, accessible consent dialog (LGPD), every interaction state and first-party click '
+ 'telemetry in a single 55 KB HTML file, validated by 176 automated Playwright assertions.',
+ '<b>Recognition:</b> Highlight of the Month (September 2026) for AI work that changed how my team and the teams around it produce design.']
+peti = b['jobs'][1]
+peti[3] = [
+ '<b>Nega Nagô, consumer booking product (owner, end to end, live at neganago.com, 2026):</b> framed the problem (13 categories '
+ 'and 40+ price combinations in an image sent by DM, every question a round trip), ran usability research with 4 user profiles '
+ 'in 2 rounds (grey wireframe, then high-fidelity prototype) and redesigned the journey from 6 steps with waiting to 3 without. '
+ 'Mobile-first UI, copy in the customer\'s own vocabulary, live price and deposit, instant postal-code address lookup and '
+ 'availability pulled from the owner\'s Google Calendar.',
+ '<b>Design system from the ground up:</b> documented in Figma (9 sets, 36 variants) and shipped as the published front-end, '
+ 'prototyped with Claude Code ⇄ Figma via MCP; Figma-to-code fidelity verified with Playwright at both breakpoints.',
+ '<b>Measured outcome:</b> bookings rose from 16 to 40 per month (2.5×; 95% CI 1.37–4.78; p = 0.002) in a before-and-after analysis.',
+ '<b>Vitrine do Artesanato:</b> weekly campaign landing pages turning TV audience into qualified traffic.']
+b['skills'] = [
+ ('B2C product design', 'end-to-end consumer flows (search, selection, booking, checkout-style journeys), multi-step '
+  'flows, problem framing, information architecture, UX writing, system states (empty, loading, error), mobile-first and '
+  'responsive web, accessibility (WCAG)'),
+ ('AI prototyping', 'Claude, Claude Code and Figma via MCP: idea to working, code-backed prototype (HTML, CSS, '
+  'JavaScript, API integration), refined into production design; reusable agent skills; generative AI APIs (Gemini, PhotoRoom); '
+  'automated UI tests with Playwright'),
+ ('Visual and interaction design', 'UI craft, typography, hierarchy, motion, interaction details and states'),
+ ('Figma and design systems', 'components, variants, variables with modes, auto layout, interactive prototypes, design tokens '
+  'mapped to CSS, documentation'),
+ ('Product thinking', 'usability testing, qualitative research, success metrics, before-and-after measurement, first-party event '
+  'tracking, explaining decisions, alternatives and trade-offs, cross-functional work with product, engineering and sales'),
+ ('Tools', 'Figma, Claude Code, Claude, Playwright, Photoshop, Illustrator, After Effects')]
+VARIANTS['b2c_ai'] = ('Erick_Teixeira_CV_Senior_Product_Designer_B2C_AI', b)
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
     for key in sys.argv[1:] or VARIANTS:
