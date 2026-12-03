@@ -41,4 +41,5 @@ Principles:
 ## Approved covers (use in every HTML update)
 - ThumbDrop: `assets/home/capas/thumbdrop.mp4` (+ `-en`, same video): AI version with the feed at the end, 11 s.
 - Nega Nagô: `assets/home/capas/nega-nago.mp4` (+ `-en`, same video): frontal phone with lifted components, 9 s.
+- JOVI: `assets/cases/jovi/00-capa.mp4` (+ `-en`, same video; poster `00-capa*.jpg` from 8.3 s): agent → design system → Story / takeover edges / Display → wall of the 30 pieces → "30 peças em 11 min 9 s", 10 s. Script `build/motion/capa_jovi.py`.
 - Nega Nagô case videos: `assets/cases/nega-nago/02…07` (frontal mockups, PT and EN versions).
