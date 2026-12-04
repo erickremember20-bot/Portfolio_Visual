@@ -51,6 +51,8 @@ Approved by Erick on the episode pieces (feed, story, takeover); applied to the 
 - Episode photo dissolving into the brand LED grid (cells take the photo's colours), contrast on the photo, bloom on the LEDs.
 - Midnight #0A1033 background with blue and violet ambient light.
 - Headline in Big Shoulders Display Black, white→blue gradient with a glow; kicker with a cyan LED VU. Body text in Barlow.
+- Deck (presentation) titles, divider titles and big numbers: soft white #FFFFFF → ice #D9EEFD gradient, **no glow** (option V2, chosen by Erick). The glow stays only on social and takeover pieces.
+- Deck slides live on their own Figma page "Apresentação · PDF", 01 at the top of the layers panel, so File > Export frames to PDF gives the whole deck.
 - Desktop takeover with a 100% flat border in #0A1033 (the same colour as in the site code); both side panels; mobile 426×100.
 - The 16:9 cover is for the Canaltech site (not YouTube). Credit "Identidade visual por Erick Teixeira" on every deck slide.
 - Lean deck: don't add slides that only repeat what a mockup already shows.
