@@ -432,6 +432,53 @@ b['skills'] = [
  ('Tools', 'Figma, Claude Code, Claude, Playwright, Photoshop, Illustrator, After Effects')]
 VARIANTS['b2c_ai'] = ('Erick_Teixeira_CV_Senior_Product_Designer_B2C_AI', b)
 
+# --------------------------------------------------------------- Magnific · AI Forward Deployed Creative (Enterprise demos and PoCs, LatAm remote)
+m = copy.deepcopy(VARIANTS['aivideo'][1])
+m['headline'] = ('AI Creative · Generative Image and Video (Higgsfield, Kling, Nano Banana), AI Workflows, '
+                 'Proofs of Concept &amp; Client-Ready Creative')
+m['loc'] = 'São Paulo, Brazil · Remote across Latin America'
+m['sum'] = ('Creative and designer with 13 years in audiovisual content, graphic design and digital products for consumer and tech '
+            'brands, now focused on generative AI for image and video. I turn a business need into a working AI solution and get '
+            'people to adopt it: on my own initiative I designed the generative AI production workflow (Higgsfield) that the design '
+            'and video teams at Canaltech (Magalu Group) now use, so image work that took hours takes about 30 minutes; and I built an '
+            'AI skill that rolls out a key visual into 30 ad formats in 11 minutes inside Figma, proven in a screen-recorded scale '
+            'test and used on the JOVI Y21 Black Friday campaign, approved with zero change requests. I produce AI video with '
+            'Higgsfield, Nano Banana and Kling, including a Black Friday campaign video for Canaltech, and I explain AI to '
+            'non-specialists: I taught an AI tools workshop for designers and translate commercial requirements for advertisers, '
+            'leadership and engineering. Native Portuguese.')
+j = m['jobs'][0]
+j[2] = ('Campaign creative, AI image and video, and AI workflows for consumer and tech brands, in the Growth team, working across '
+        'Marketing, Sales and Technology.')
+j[3] = [
+ '<b>AI workflow adopted by other teams:</b> designed the generative AI production workflow (Higgsfield) now used by the design and '
+ 'video teams: image manipulations that took hours in Photoshop take about 30 minutes, and the video team produces supporting videos '
+ 'and scenes on its own.',
+ '<b>Proof of concept to production:</b> wrote the design team\'s specs, quality rules and review history as an AI skill (Claude Code + '
+ 'Figma via MCP) that rolls out a key visual into every format (site takeover, Meta, Google Display, Performance Max): 30 pieces in '
+ '11 min 9 s, screen-recorded, vs an estimated 5–7.5 h by hand; the JOVI Y21 Black Friday campaign was approved with zero change requests.',
+ '<b>AI video:</b> produced a generative AI campaign video for Canaltech\'s Black Friday, featuring Lu do Magalu introducing Canaltech '
+ 'Ofertas on WhatsApp.',
+ '<b>AI product, end to end:</b> ThumbDrop, an AI thumbnail editor for the video team: prototyped, tested with 6 people per round across '
+ 'two versions, integrated the Gemini and PhotoRoom APIs with cost shown before every action; a thumbnail in 3 minutes in a recorded '
+ 'production vs a 30-minute average before.',
+ '<b>Client needs into creative:</b> translated sponsorship contracts and commercial rules into requirements and creative, aligning '
+ 'advertisers, leadership and engineering; key visuals and ads for Apple, Samsung, Huawei, Motorola and JOVI.',
+ '<b>From brief to delivery, independently:</b> CT em Campo (Canaltech × Netshoes): concept, brand, key visual, 18 assets across 6 '
+ 'placements, motion for Reels and a landing page, delivered solo in 15 days and adopted as the standard for sponsored campaigns.',
+ '<b>Audiovisual content:</b> visual language for YouTube (3.7M), Instagram (500K+) and WhatsApp (400K+) with 50M+ views.',
+ '<b>Recognition:</b> Highlight of the Month (September 2026) for AI work that changed how my team and the teams around it produce.']
+m['skills'] = [
+ ('Generative AI for image and video', 'Higgsfield, Kling 3.0, Nano Banana 2, prompt writing for image and video, AI production '
+  'pipelines from concept to animation, QA of AI output, generative AI APIs (Gemini, PhotoRoom)'),
+ ('AI workflows and LLMs', 'Claude, Claude Code, Gemini, reusable agent skills, MCP with Figma, turning a team\'s process into an AI workflow'),
+ ('Use cases and communication', 'translating client and business needs into creative solutions, structured briefs, storytelling, '
+  'teaching AI tools to designers, cross-functional work with Marketing, Sales and Technology'),
+ ('Video', 'editing and motion in Premiere Pro and After Effects, short-form video for Reels and social'),
+ ('Graphic design and presentation', 'layout, typography, hierarchy, color, art direction, key visuals, brand consistency across '
+  'multiple brands, e-commerce creative'),
+ ('Tools', 'Higgsfield, Kling, Claude Code, Figma, Premiere Pro, After Effects, Photoshop, Illustrator')]
+VARIANTS['magnific'] = ('Erick_Teixeira_CV_AI_Forward_Deployed_Creative', m)
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
     for key in sys.argv[1:] or VARIANTS:
