@@ -527,6 +527,57 @@ u['skills'] = [
  ('Tools', 'Figma, After Effects, Premiere Pro, Claude Code, Photoshop, Illustrator, Playwright')]
 VARIANTS['uber'] = ('Erick_Teixeira_CV_Senior_Product_Designer_Uber', u)
 
+# --------------------------------------------------------------- TikTok · AI Deployment Strategist, Ads Vertical (ByteDance Brazil)
+tk = copy.deepcopy(VARIANTS['magnific'][1])
+tk['headline'] = ('AI Creative Technologist · Generative AI Workflows for Advertising (Claude Code, MCP, APIs, Agent Skills), '
+                  'Generative Video (Higgsfield, Kling) &amp; Ad Creative at Scale')
+tk['loc'] = 'São Paulo, Brazil · Open to remote, hybrid or on-site'
+tk['sum'] = ('Designer and builder with 13 years in advertising creative, audiovisual content and digital products, now focused on '
+             'deploying generative AI into real ad production. I don\'t just recommend AI, I build it and get teams to adopt it. '
+             'At Canaltech (Magalu Group) I turned our design team\'s specs, quality rules and review history into an AI agent skill '
+             '(Claude Code + Figma via MCP) that rolls out a key visual into every ad format (Meta, Google Display, Performance Max, '
+             'site takeovers): 30 pieces in 11 min 9 s, screen-recorded, vs an estimated 5–7.5 h by hand, and a JOVI Y21 Black '
+             'Friday campaign approved by the client with zero change requests. On my own initiative I designed the generative AI '
+             'production workflow (Higgsfield) now used by the design and video teams, and I built ThumbDrop, an AI creative tool '
+             'integrating the Gemini and PhotoRoom APIs: a thumbnail in 3 minutes vs a 30-minute average before. I produce AI video '
+             'with Higgsfield, Kling and Nano Banana, work with advertisers such as Apple, Samsung, Motorola, Netshoes and JOVI, and '
+             'translate commercial requirements for advertisers, leadership and engineering.')
+j = tk['jobs'][0]
+j[2] = ('Ad creative, generative AI workflows and AI tools for a high-traffic tech publisher, in the Growth team, working across '
+        'Marketing, Sales (advertisers and sponsorships) and Technology.')
+j[3] = [
+ '<b>AI deployment, prototype to production:</b> scoped and built an AI agent skill (Claude Code + Figma via MCP) that encodes the '
+ 'design team\'s specs, brand rules, safe areas and review history, and rolls out a key visual into every ad format inside the real '
+ 'Figma file with components, variables and text styles. Measured: 30 pieces in 11 min 9 s (screen-recorded) vs an estimated 5–7.5 h by '
+ 'hand; full site takeover in 27 min; JOVI Y21 Black Friday campaign approved with zero change requests.',
+ '<b>Reusable playbook:</b> every review finding becomes a new rule in the skill, so each campaign informs the next '
+ 'iteration instead of the rules living only in people\'s heads.',
+ '<b>Adoption across teams:</b> designed the generative AI production workflow (Higgsfield) now used by the design and video teams: '
+ 'image manipulations that took hours in Photoshop take about 30 minutes, and the video team produces supporting videos and scenes on its own.',
+ '<b>AI creative tool, end to end:</b> ThumbDrop, an AI thumbnail editor: framed the problem, prototyped, ran usability tests with 6 people '
+ 'per round across two versions and built the front-end with AI tools, integrating the Gemini and PhotoRoom APIs with cost shown before '
+ 'every call. A published thumbnail in 3 minutes in a recorded production vs a 30-minute average before; six thumbnails live, including a '
+ 'BYD sponsored editorial.',
+ '<b>Generative video for a campaign:</b> produced a generative AI video for Canaltech\'s Black Friday, featuring Lu do Magalu introducing '
+ 'Canaltech Ofertas on WhatsApp.',
+ '<b>Advertiser-facing work:</b> translated sponsorship contracts and commercial rules into requirements and creative, aligning '
+ 'advertisers, leadership and engineering; ads and key visuals for Apple, Samsung, Huawei, Motorola and JOVI.',
+ '<b>Brief to launch, solo:</b> CT em Campo (Canaltech × Netshoes): brand, key visual, 18 assets across 6 placements, motion for Reels '
+ 'and a coded landing page in 15 days, adopted as the standard for sponsorship projects.',
+ '<b>Recognition:</b> Highlight of the Month (September 2026) for AI work that changed how my team and the teams around it produce.']
+tk['skills'] = [
+ ('Building with AI', 'Claude Code, agentic workflows, reusable agent skills, MCP (Model Context Protocol) with Figma, prompt and context '
+  'design, generative AI APIs (Gemini, PhotoRoom), automated QA of AI output (Playwright) plus human review'),
+ ('Generative video and image', 'Higgsfield, Kling 3.0, Nano Banana 2, prompting for image and video, AI production pipelines from '
+  'concept to animation'),
+ ('Advertising creative', 'Meta (feed, stories, reels), Google Display, Performance Max, site takeovers, creative variations at scale, '
+  'platform specs and safe areas, brand consistency across advertisers'),
+ ('Deployment and impact', 'turning a team\'s process into an AI workflow, before-and-after measurement (time, approvals, adoption), '
+  'playbooks and rules that improve with each campaign, teaching AI tools to designers'),
+ ('Prototyping', 'HTML, CSS, JavaScript, API integration, Figma, usability testing'),
+ ('Tools', 'Claude Code, Figma, Higgsfield, Kling, Premiere Pro, After Effects, Photoshop, Illustrator')]
+VARIANTS['tiktok'] = ('Erick_Teixeira_CV_AI_Deployment_Strategist_TikTok', tk)
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
     for key in sys.argv[1:] or VARIANTS:
