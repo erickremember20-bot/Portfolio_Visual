@@ -47,6 +47,12 @@ Principles:
    different idea.
 10. **QA before delivery:** contact sheet of the whole video, a full-resolution frame of every critical
     moment, and a check for edges, mirroring and ghosting.
+11. **Visual narrative: the animation explains what happened.** Every case shows the transformation visibly,
+    so the visitor understands what was done without reading. Validated in an observational test (Dec 2026) and
+    approved by Erick as the standard: on JOVI the "running dots" (the AI working, pieces taking shape) stopped the
+    scroll; on Nega Nagô the grayscale/wireframe vs original comparison was the most praised moment. Each case
+    finds its own transformation (e.g. Podcast Canaltech: the episode photo dissolving into the brand LEDs),
+    keeping principle 9.
 
 ## Approved covers (use in every HTML update)
 - ThumbDrop: `assets/home/capas/thumbdrop.mp4` (+ `-en`, same video): AI version with the feed at the end, 11 s.
