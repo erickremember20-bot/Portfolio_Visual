@@ -479,6 +479,54 @@ m['skills'] = [
  ('Tools', 'Higgsfield, Kling, Claude Code, Figma, Premiere Pro, After Effects, Photoshop, Illustrator')]
 VARIANTS['magnific'] = ('Erick_Teixeira_CV_AI_Forward_Deployed_Creative', m)
 
+# --------------------------------------------------------------- Uber · Senior Product Designer, Financial Products (São Paulo, hybrid)
+u = copy.deepcopy(VARIANTS['b2c_ai'][1])
+u['headline'] = ('Senior Product Designer · Mobile-first Commerce &amp; Consumer Products · Motion, Interaction Design, '
+                 'Design Systems and AI in the Design Workflow')
+u['loc'] = 'São Paulo, Brazil · Hybrid or on-site'
+u['sum'] = ('Senior Product Designer with 13 years in design, including consumer e-commerce since 2013, shaping mobile-first '
+            'experiences where clarity drives conversion. I simplify complex offers into flows people trust: on a booking product, '
+            'a 40+ price list sent as an image became a three-step mobile flow with price and deposit shown upfront and a real '
+            'calendar, and bookings rose from 16 to 40 per month (2.5×; 95% CI 1.37–4.78; p = 0.002). On a sponsorship surface, '
+            'the purchase journey went from six steps to three, with the coupon pre-applied. I bring an audiovisual background to '
+            'product: motion, transitions and storytelling that make interfaces expressive, alongside design systems, accessibility '
+            'and responsive web. I use AI in my workflow with judgement (Claude Code and Figma via MCP, generative AI APIs) and '
+            'built a skill and a workflow my teams adopted. I explain design rationale to engineering, sales and leadership in '
+            'Portuguese and English.')
+canal = u['jobs'][0]
+canal[2] = ('Product and visual design in the Growth team of a high-traffic tech portal (3.7M YouTube subscribers, 400K+ WhatsApp '
+            'members), working across Marketing, Sales and Technology.')
+canal[3] = [
+ '<b>CT em Campo, commerce surface (Canaltech × Netshoes):</b> replaced the portal template with a dedicated sponsorship surface: '
+ 'the purchase journey went from six steps to three, with the coupon pre-applied and a fixed CTA on mobile. Built the brand, a '
+ '2-mode design system mapped to CSS, 18 assets across 6 placements, motion for Reels and the coded front-end, solo in 15 days; '
+ 'adopted as the standard for sponsorship projects.',
+ '<b>ThumbDrop, AI-powered product (owner, end to end):</b> framed the problem (every thumbnail queued for the design team), '
+ 'prototyped and tested with 6 people per round across two versions, redesigned it for non-designers, and integrated the Gemini and '
+ 'PhotoRoom APIs with cost shown before every action. A published thumbnail in 3 minutes in a recorded production vs a 30-minute average before.',
+ '<b>AI in the design workflow:</b> wrote our design team\'s specs, quality rules and review history as an AI skill (Claude Code + '
+ 'Figma via MCP) working with real components, variables and text styles: 30 pieces in 11 min 9 s, screen-recorded; JOVI Y21 Black '
+ 'Friday campaign approved with zero change requests. Also designed the generative AI workflow adopted by the design and video teams.',
+ '<b>Business requirements into product:</b> translated commercial rules and sponsorship contracts into requirements and interfaces, '
+ 'aligning advertisers, leadership and engineering.',
+ '<b>Canaltech Link Hub:</b> design system, accessible consent dialog (LGPD), every interaction state and first-party click telemetry '
+ 'in a single 55 KB HTML file, validated by 176 automated Playwright assertions.',
+ '<b>Storytelling at scale:</b> visual language for YouTube (3.7M), Instagram (500K+) and WhatsApp (400K+) content with 50M+ views, '
+ 'with campaigns for Apple, Samsung, Huawei and Motorola.',
+ '<b>Recognition:</b> Highlight of the Month (September 2026) for AI work that changed how my team and the teams around it produce design.']
+u['skills'] = [
+ ('Mobile-first product design', 'end-to-end consumer flows (selection, pricing, booking, checkout-style journeys), simplifying '
+  'complex offers, information architecture, UX writing, system states (empty, loading, error), responsive web, accessibility (WCAG)'),
+ ('Motion and interaction', 'micro-interactions, transitions and product animation, interactive prototypes, motion and video in '
+  'After Effects and Premiere Pro, storytelling through design'),
+ ('Figma and design systems', 'components, variants, variables with modes, auto layout, design tokens mapped to CSS, documentation'),
+ ('AI in the design workflow', 'Claude, Claude Code and Figma via MCP, reusable agent skills, generative AI APIs (Gemini, PhotoRoom), '
+  'judgement and QA of AI output, code-backed prototypes (HTML, CSS, JavaScript), Playwright'),
+ ('Product thinking', 'usability testing, qualitative research, success metrics, before-and-after measurement, first-party event '
+  'tracking, explaining design rationale to engineering, sales and leadership'),
+ ('Tools', 'Figma, After Effects, Premiere Pro, Claude Code, Photoshop, Illustrator, Playwright')]
+VARIANTS['uber'] = ('Erick_Teixeira_CV_Senior_Product_Designer_Uber', u)
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
     for key in sys.argv[1:] or VARIANTS:
