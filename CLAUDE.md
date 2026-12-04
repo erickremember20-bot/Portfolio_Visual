@@ -14,6 +14,14 @@ then `python3 build/build.py` (HTML). Developed on branch `claude/tender-fermi-w
 - Canaltech envelopamento (site takeover) sizes: top desktop 768×250, side panels 140×350 (left and right), **top mobile 426×100** (never 320×100). Solid flat background, nothing touching the edges.
 - Social media and takeover pieces are AAA level: light, glow, gradients and contrast in the Canaltech social style; never a simple, plain piece.
 
+## Analytics (apply on the next HTML build, not before)
+GA4 is already on the site (`G-TM34J12CLE`), but there are no custom events yet. On the next build that generates
+or changes case or portfolio HTML, add GA4 events with no extra libraries: a click on the LinkedIn link
+(`click_linkedin`), a click on contact/e-mail (`click_contato`), a click on the CV download button if one exists
+(`download_curriculo`), and on cases a cover video play (`video_capa_play`) and 50%/90% scroll depth. Each event
+includes `page_path` and, on cases, `case` (thumbdrop, nega-nago, jovi…). Erick's request (Dec 2026): know
+how many engaged visitors try to get in touch.
+
 ## Motion standard: AAA ("padrão FIFA do motion design")
 Every animation (case covers, case videos, mockups) is made at the highest possible level. Reference:
 the Home covers for **ThumbDrop** (`assets/home/capas/thumbdrop.mp4`) and **Nega Nagô**
