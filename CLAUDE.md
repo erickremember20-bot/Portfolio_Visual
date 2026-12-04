@@ -11,6 +11,8 @@ then `python3 build/build.py` (HTML). Developed on branch `claude/tender-fermi-w
 - No pull request unless asked.
 - On neganago.com, never click or trigger "Finalizar e enviar no Zap" / `enviarZap()`; build the message from the template in the site's code.
 - No third-party brands as decoration (e.g. the YouTube logo): use generic interfaces.
+- Canaltech envelopamento (site takeover) sizes: top desktop 768×250, side panels 140×350 (left and right), **top mobile 426×100** (never 320×100). Solid flat background, nothing touching the edges.
+- Social media and takeover pieces are AAA level: light, glow, gradients and contrast in the Canaltech social style; never a simple, plain piece.
 
 ## Motion standard: AAA ("padrão FIFA do motion design")
 Every animation (case covers, case videos, mockups) is made at the highest possible level. Reference:
@@ -43,3 +45,13 @@ Principles:
 - Nega Nagô: `assets/home/capas/nega-nago.mp4` (+ `-en`, same video): frontal phone with lifted components, 9 s.
 - JOVI: `assets/cases/jovi/00-capa.mp4` (+ `-en`, same video; poster `00-capa*.jpg` from 8.3 s): agent → design system → Story / takeover edges / Display → wall of the 30 pieces → "30 peças em 11 min 9 s", 10 s. Script `build/motion/capa_jovi.py`.
 - Nega Nagô case videos: `assets/cases/nega-nago/02…07` (frontal mockups, PT and EN versions).
+
+## Podcast Canaltech: approved visual standard (Figma page 7:2)
+Approved by Erick on the episode pieces (feed, story, takeover); applied to the whole project and deck.
+- Episode photo dissolving into the brand LED grid (cells take the photo's colours), contrast on the photo, bloom on the LEDs.
+- Midnight #0A1033 background with blue and violet ambient light.
+- Headline in Big Shoulders Display Black, white→blue gradient with a glow; kicker with a cyan LED VU. Body text in Barlow.
+- Desktop takeover with a 100% flat border in #0A1033 (the same colour as in the site code); both side panels; mobile 426×100.
+- The 16:9 cover is for the Canaltech site (not YouTube). Credit "Identidade visual por Erick Teixeira" on every deck slide.
+- Lean deck: don't add slides that only repeat what a mockup already shows.
+
