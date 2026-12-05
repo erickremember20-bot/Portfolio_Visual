@@ -11,7 +11,8 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 HERE=os.path.dirname(os.path.abspath(__file__)); LD=HERE+'/L/'
 OUT=sys.argv[1] if len(sys.argv)>1 else HERE+'/capa_ct_em_campo.mp4'
-W,H,FPS,T=1920,1080,30,12.0
+W,H,FPS,T=1920,1080,30,13.0
+OFF=1.2   # the partnership opening runs before the play (story time = t - OFF)
 def clamp(x,a=0.,b=1.): return max(a,min(b,x))
 def sm(u): u=clamp(u); return u*u*u*(u*(u*6-15)+10)
 def seg(t,a,b): return clamp((t-a)/(b-a))
@@ -54,8 +55,9 @@ def build_pitch():
 PITCH=build_pitch(); PITCH_H=cv2.pyrDown(PITCH); PITCH_Q=cv2.pyrDown(PITCH_H)
 GOAL=(5640,CY)
 # ---------------- camera (world -> screen)
-CAM=[(0.0,800,CY,1.0),(0.75,800,CY,1.0),(1.6,1850,CY+20,1.12),(2.45,1850,CY+20,1.12),(3.1,2890,CY,.68),(4.35,2890,CY,.70),
-     (5.3,4230,CY,.82),(6.9,4230,CY,.83),(8.4,4230,CY+10,.85),(9.25,4900,CY,.62),(10.05,2890,CY,.327),(10.4,2890,CY,.327),(12.0,800,CY,1.0)]
+_CS=[(0.75,800,CY+40,1.0),(1.6,1850,CY+20,1.12),(2.45,1850,CY+20,1.12),(3.1,2890,CY,.68),(4.35,2890,CY,.70),
+     (5.3,4230,CY,.82),(6.9,4230,CY,.83),(8.4,4230,CY+10,.85),(9.25,4900,CY,.62),(10.05,2890,CY,.327),(10.4,2890,CY,.327)]
+CAM=[(0.0,800,CY,1.0),(0.9,800,CY,1.0),(1.75,800,CY+40,1.0)]+[(a+OFF,b,c,d) for a,b,c,d in _CS]+[(13.0,800,CY,1.0)]
 def cam(t):
     for a,b in zip(CAM,CAM[1:]):
         if a[0]<=t<=b[0]:
@@ -137,6 +139,15 @@ def ball_tex(R=200):
     b=ldi('ball').resize((2*R,2*R),Image.LANCZOS); c=Image.new('RGBA',(2*R,2*R),(0,0,0,0))
     ImageDraw.Draw(c).ellipse([3,3,2*R-4,2*R-4],fill=(24,26,24,255)); c.alpha_composite(b); return c
 BALLIM=ball_tex(); BR=56
+CTL=pil2(fith(ldi('canaltech'),120)); NSL=pil2(fith(ldi('netshoes'),92))
+def x_tex(S=200):
+    c=Image.new('RGBA',(S,S),(0,0,0,0)); d=ImageDraw.Draw(c); w=int(S*.17); p=int(S*.1)
+    d.line([(p,p),(S-p,S-p)],fill=(255,238,0,255),width=w); d.line([(S-p,p),(p,S-p)],fill=(255,238,0,255),width=w); return pil2(c)
+XT=x_tex()
+_cw=CTL[1].shape[1]; _nw=NSL[1].shape[1]; _xw=90; _g=74
+_tot=_cw+_g+_xw+_g+_nw; _l=-_tot/2
+LOCK=[(CTL,_l+_cw/2,1.),(XT,_l+_cw+_g+_xw/2,_xw/200),(NSL,_l+_cw+_g+_xw+_g+_nw/2,1.)]   # (tex, x offset, scale)
+CREDIT_Y=CY+262; CREDIT_S=.40
 # --- design-system station: CTA button before/after + contrast chip + tokens
 DS_C=(1850,CY)
 def ds_card(after):
@@ -285,7 +296,8 @@ def phone_screen(t):
     sh=Image.new('RGBA',(40,SCR_H),(0,0,0,0)); a=np.zeros((SCR_H,40,4),np.uint8); a[...,3]=(np.linspace(0,90,40)[None,:]).astype(np.uint8); sh=Image.fromarray(a)
     x=int(SCR_W*(1-push)); c.alpha_composite(sh,(max(0,x-40),0)) if x>40 else None
     c.alpha_composite(pg,(x,0)); return c
-def scene(t, C):
+def scene(tr, C):
+    t=tr-OFF
     img=bg(C.cx,C.cy,C.z); z=C.z
     dash=(26*z+6,16*z+4)
     # chalk trail of the play (dashed tactical arrow), drawn up to the ball; erased by the reset from its start
@@ -295,8 +307,15 @@ def scene(t, C):
     if t>SHOT[0][0]:
         u=seg(t,SHOT[0][0],SHOT[1][0]); n=max(2,int(90*u)); r2=rs(t,5000)
         pts=[C.p(*p) for p in PATH2[int(r2*n):n]]; poly(img,pts,YEL,max(2,4*z),.9*(1-r2),dash=dash)
-    # --- S0 logo (the ball leaves the mark)
-    wblit(img,C,LOGOT,*LOGO_C,1.,shadow=.25,sh_off=10*z,sh_blur=14*z)
+    # --- S0 Canaltech x Netshoes -> CT em Campo is born; the lockup settles under the mark as its signature
+    u=sm(seg(tr,0.7,1.15))*(1-sm(seg(tr,12.45,12.97)))          # lockup: big (0) -> credit line (1)
+    pop=ob(seg(tr,1.05,1.55),1.4)*(1-sm(seg(tr,12.05,12.5)))       # the CT em Campo mark
+    cxL=LOGO_C[0]; cyL=lerp(CY,CREDIT_Y,u); sL=lerp(1.,CREDIT_S,u)
+    for k,(tex,ox,sc) in enumerate(LOCK):
+        wblit(img,C,tex,cxL+ox*sL,cyL,sc*sL,shadow=.25*(1-u),sh_off=10*z,sh_blur=14*z)
+    fl=seg(tr,1.05,1.6)
+    if 0<fl<1: X,Y=C.p(cxL,CY); ring(img,X,Y,(80+520*eout(fl))*z,YEL,4,(1-fl)*.85)
+    if pop>0.01: wblit(img,C,LOGOT,*LOGO_C,.86+.14*pop,alpha=min(1,pop*1.6),shadow=.25,sh_off=10*z,sh_blur=14*z)
     # --- S1 design system: the token fix (3,84:1 -> 4,55:1)
     r1=rs(t,DS_C[0]); u_in=ob(seg(t,1.15,1.6))*(1-sm(r1)); fix=seg(t,1.95,2.2)
     if u_in>0:
@@ -371,7 +390,7 @@ def scene(t, C):
             blit(img,pil2(BALLIM.rotate(spin(t),resample=Image.BICUBIC)),X,Y,(r/200)*z,alpha=alpha)
     return img
 def frame(t):
-    t=t%T; return scene(t,Cam(*cam(t)))
+    t=t%T; return scene(t,Cam(*cam(t)))  # scene takes real time
 def render(t):   # camera motion blur: shutter 0.3 frame, done in screen space from the rendered frame
     t=t%T; o=frame(t); c0=cam(t); acc=np.zeros_like(o); N=9; moved=0.
     for k in range(N):
