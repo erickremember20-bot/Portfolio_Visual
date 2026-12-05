@@ -64,6 +64,17 @@ Principles:
 - JOVI: `assets/cases/jovi/00-capa.mp4` (+ `-en`, same video; poster `00-capa*.jpg` from 8.3 s): agent → design system → Story / takeover edges / Display → wall of the 30 pieces → "30 peças em 11 min 9 s", 10 s. Script `build/motion/capa_jovi.py`.
 - Canaltech Branding (Podcast + CT News): `assets/cases/canaltech-branding/00-capa.mp4` (+ `-en`; poster from 4.5 s): a dot comes out of the Canaltech balloon and draws its own path → hand-made core (logo, colours, fonts) gives it the brand colour → the AI sparkle catches it, turns 90° and throws it → one dot becomes many and each blooms into a real piece; 8 s loop. Script `build/motion/branding/capa_branding.py` (layers exported from Figma frame "Motion · Origem", portfolio file).
 - Nega Nagô case videos: `assets/cases/nega-nago/02…07` (frontal mockups, PT and EN versions).
+- Canaltech Branding, section 06 · Motion (mobile takeover 426×100, made **natively in Figma Motion** via MCP; approved Dec 2026):
+  - Podcast `06-motion-podcast.mp4` (+ `-en`, poster `.jpg`), 10 s loop, Podcast file frame `84:25183` ("v2"): LEDs → episode photo, headline letter by letter **with no glow** (white→ice gradient), horizontal push to the logo screen, PODCAST/CANALTECH letter by letter, the symbol's VU acting as an equalizer. (v1 with glow, `77:25183`, was rejected.)
+  - CT News `06-motion-ctnews.mp4` (+ `-en`, poster `.jpg`), 7.2 s loop, CT News file frame `91:54`: seal stamped, balloon types, NEWS box opens, letters stamped one by one, headline letter by letter.
+  - In the portfolio Figma file the slots `4139:115/116` hold the poster (the Figma canvas doesn't render GIF fills); the site uses the MP4.
+
+## Figma Motion via MCP (what we learned)
+- Load the `figma-use-motion` skill. Render with `export_video` (top-level frame) and download from `blobs.figma.com` (already allowed in the environment).
+- TextStagger: `timelineOffset` is ignored; the start goes in `props.delay`. One application for "in" and another for "out" on the same text works.
+- Instance sublayers can't be animated: detach **only in the motion copy**, never the component.
+- Vectors with a white base (e.g. the CT News NEWS letters) show a grey block at partial opacity: use opacity with `HOLD` + scale.
+- QA: contact sheet + crops of the critical moments + a first-vs-last-frame diff (the loop must be ≈0).
 
 ## Podcast Canaltech: approved visual standard (Figma page 7:2)
 Approved by Erick on the episode pieces (feed, story, takeover); applied to the whole project and deck.
