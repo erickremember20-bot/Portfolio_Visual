@@ -18,7 +18,7 @@ try:
 except ImportError:
     FFMPEG = 'ffmpeg'
 
-CASES = ['nega-nago', 'thumbdrop', 'ct-em-campo', 'canaltech-link-hub', 'jovi']
+CASES = ['nega-nago', 'thumbdrop', 'ct-em-campo', 'canaltech-link-hub', 'jovi', 'canaltech-branding']
 FONTS = {
     'sofia-sans-latin.woff2': 'https://fonts.gstatic.com/s/sofiasans/v20/Yq6R-LCVXSLy9uPBwlATrOF6kg.woff2',
     'sofia-sans-latin-ext.woff2': 'https://fonts.gstatic.com/s/sofiasans/v20/Yq6R-LCVXSLy9uPBwlATrO96kigt.woff2',
@@ -107,6 +107,10 @@ def main():
         if f.endswith('.mp4') and f[:2].isdigit() and f != '07-motion.mp4':
             base = f[:-4]
             video(os.path.join(c, f), os.path.join(OUT, 'video/ct-em-campo', base), 1920, 23, os.path.join(c, base + '-poster.jpg'))
+    # Canaltech Branding: Figma Motion loops (06, mobile takeover) and the two patterns side by side (07)
+    c = os.path.join(A, 'cases/canaltech-branding')
+    for base in ('06-motion-podcast', '06-motion-ctnews', '07-patterns'):
+        video(os.path.join(c, base + '.mp4'), os.path.join(OUT, 'video/canaltech-branding', base), 1920, 23, os.path.join(c, base + '.png'))
     # JOVI: looping animations (desktop + vertical mobile versions), each with its own poster
     j = os.path.join(A, 'cases/jovi')
     for f in sorted(os.listdir(j)):

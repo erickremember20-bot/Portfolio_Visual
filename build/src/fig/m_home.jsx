@@ -385,7 +385,7 @@ export default function HomeMobile360() {
                   </div>
                   <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start leading-[1.5] overflow-clip px-[24px] py-[16px] relative shrink-0 w-full" data-node-id="L2246:2014" data-name="texto">
                     <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[#fbf7f4] text-[18px] tracking-[0.36px] w-full" data-node-id="L2246:2015">Campanha com IA · Lu do Magalu</p>
-                    <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#a39383] text-[16px] tracking-[0.32px] w-full" data-node-id="L2246:2016">Vídeo feito com IA generativa para a Black Friday do Canaltech: a Lu do Magalu apresentando o Canaltech Ofertas no WhatsApp.</p>
+                    <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#a39383] text-[16px] tracking-[0.32px] w-full" data-node-id="L2246:2016">Vídeo feito com IA generativa para a Black Friday do Canaltech: a Lu do Magalu apresentando o Canaltech Ofertas no WhatsApp. Animação com Seedance, no Higgsfield.</p>
                   </div>
                 </div>
               </div><div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:2010" data-name="tile">

@@ -420,7 +420,7 @@ export default function HomeDesktop1402() {
                   </div>
                   <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip px-[24px] py-[16px] relative shrink-0 w-full" data-node-id="L2230:7771" data-name="texto">
                     <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[20px] tracking-[0.4px] w-full" data-node-id="L2230:7772">Campanha com IA · Lu do Magalu</p>
-                    <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#a39383] text-[16px] tracking-[0.32px] w-full" data-node-id="L2230:7773">Vídeo feito com IA generativa para a Black Friday do Canaltech: a Lu do Magalu apresentando o Canaltech Ofertas no WhatsApp.</p>
+                    <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#a39383] text-[16px] tracking-[0.32px] w-full" data-node-id="L2230:7773">Vídeo feito com IA generativa para a Black Friday do Canaltech: a Lu do Magalu apresentando o Canaltech Ofertas no WhatsApp. Animação com Seedance, no Higgsfield.</p>
                   </div>
                 </div>
               </div><div className="content-stretch flex flex-[1_0_0] flex-col h-[542px] items-start min-w-px overflow-clip relative" data-node-id="2230:7767" data-name="tile">

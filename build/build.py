@@ -30,9 +30,10 @@ PAGES = {
     'thumb': {'file': 'thumbdrop.html', 'title': 'ThumbDrop · Erick Teixeira'},
     'ct': {'file': 'ct-em-campo.html', 'title': 'CT em Campo · Erick Teixeira'},
     'links': {'file': 'canaltech-link-hub.html', 'title': 'Canaltech · Hub de links · Erick Teixeira'},
+    'brand': {'file': 'canaltech-branding.html', 'title': 'Podcast Canaltech e CT News · Identidade visual · Erick Teixeira'},
 }
 
-CASE_SLUG = {'jovi': 'jovi', 'nega': 'nega-nago', 'thumb': 'thumbdrop', 'ct': 'ct-em-campo', 'links': 'canaltech-link-hub'}
+CASE_SLUG = {'jovi': 'jovi', 'nega': 'nega-nago', 'thumb': 'thumbdrop', 'ct': 'ct-em-campo', 'links': 'canaltech-link-hub', 'brand': 'canaltech-branding'}
 
 LINKS = {
     'cv': 'https://drive.google.com/file/d/1KgEcm0RY2Ekfstk4Qumjx5KX9i7ipHId/view?usp=sharing',
@@ -55,6 +56,7 @@ CASE_BY_TITLE = {
     'CT em Campo · Canaltech × Netshoes': 'ct',
     'CT em Campo': 'ct',
     'Canaltech · Hub de links': 'links',
+    'Podcast Canaltech e CT News · Identidade visual': 'brand',
 }
 
 # Figma layer name (without the trailing copy number) -> site asset
@@ -104,6 +106,19 @@ IMAGES = {
     'card - Foundations': 'img/canaltech-link-hub/05-foundations.webp',
     'card - Components': 'img/canaltech-link-hub/06-components.webp',
     'card · a página nas duas densidades': 'img/canaltech-link-hub/07-duas-densidades.webp',
+    # Canaltech Branding (Podcast + CT News); 06 and 07 also have a looping video with the same name
+    'branding · hero': 'img/canaltech-branding/01-hero.webp',
+    'branding · origem (frame Motion · Origem)': 'img/canaltech-branding/02-origem.webp',
+    'branding · podcast': 'img/canaltech-branding/03-podcast.webp',
+    'branding · ct news': 'img/canaltech-branding/04-ctnews.webp',
+    'branding · dna': 'img/canaltech-branding/05-dna.webp',
+    'branding · sistema': 'img/canaltech-branding/06-sistema.webp',
+    '[motion] Podcast · topo mobile 426×100 → assets/cases/canaltech-branding/06-motion-podcast.mp4 (Figma Motion, arquivo Podcast 84:25183)': 'img/canaltech-branding/06-motion-podcast.webp',
+    '[motion] CT News · topo mobile 426×100 → assets/cases/canaltech-branding/06-motion-ctnews.mp4 (Figma Motion, arquivo CT News 91:54)': 'img/canaltech-branding/06-motion-ctnews.webp',
+    '[motion] patterns · poster → assets/cases/canaltech-branding/07-pattern-podcast.mp4 + 07-pattern-ctnews.mp4 (Figma Motion: Podcast 90:25183, CT News 100:86)': 'img/canaltech-branding/07-patterns.webp',
+    'branding · env podcast': 'img/canaltech-branding/08-env-podcast.webp',
+    'branding · env ct news': 'img/canaltech-branding/09-env-ctnews.webp',
+    'branding · social': 'img/canaltech-branding/10-social.webp',
 }
 
 # Layers that share a base name but use a different picture
@@ -1007,6 +1022,7 @@ DESCRIPTIONS = {
     'thumb': 'Ferramenta interna que tirou a thumbnail da fila do time de design, com IA dentro do editor.',
     'ct': 'Uma ativação de Copa que não cabia no template do portal. Superfície dedicada, brandbook, motion e código.',
     'links': 'A página de links deixou de ser alugada e passou a medir a si mesma. Design system, acessibilidade e telemetria.',
+    'brand': 'Duas marcas do Canaltech nascidas do mesmo balão: núcleo desenhado à mão, identidade desdobrada com IA no Figma via MCP.',
 }
 
 
@@ -1017,7 +1033,7 @@ class Translator:
         self.lang = lang
         self.missing = []
         self.en = {}
-        for part in ('home', 'nega', 'thumb', 'ct', 'links', 'jovi'):
+        for part in ('home', 'nega', 'thumb', 'ct', 'links', 'jovi', 'brand'):
             ns = {}
             exec(open(os.path.join(SRC, 'i18n', 'en_%s.py' % part), encoding='utf-8').read(), ns)
             self.en.update(ns['T'])

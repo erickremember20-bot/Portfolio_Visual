@@ -26,7 +26,12 @@ also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
 
 ## Site v5 (Dec 2026)
 - Home order: JOVI, Nega Nagô, ThumbDrop, CT em Campo, Branding (Podcast Canaltech + CT News, cover
-  `video/capas/canaltech-branding`, no case page yet so the row has no link). Hub de links page still builds but is off the Home.
+  `video/capas/canaltech-branding`). Hub de links page still builds but is off the Home.
+- Branding case page `canaltech-branding.html` (page key `brand`): desktop = Figma draft `4133:91`, mobile = `4183:114`
+  (built from the desktop with the mobile rules; the old `4133:301` is an unadapted JOVI copy, ignore it), both in section
+  "07 · Case Canaltech Branding v4". Media in `assets/cases/canaltech-branding/` (01–10 PNG from Figma at 2×; 06 Figma Motion
+  loops; `07-patterns.mp4` = both pattern loops side by side, 60 s seamless). EN in `build/src/i18n/en_brand.py`.
+- Lab & Experimentos, Lu do Magalu card: "Animação com Seedance, no Higgsfield" (version not confirmed yet).
 - CT em Campo case v5 mirrors Figma section 4171:98 via `build/v5_transform.py`: media 01-hero, 04-design-system,
   05-cta-correcao, 07-fluxo-ia, 07-motion, 08-funil (videos in `assets/cases/ct-em-campo/`, posters `-poster.jpg`)
   and the results static `09-resultado(-en).png` (`build/motion/ct_em_campo/resultado/resultado.py`).

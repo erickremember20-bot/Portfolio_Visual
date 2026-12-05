@@ -39,8 +39,8 @@ T = {
         'An AI skill that rolls out full campaigns inside Figma, via MCP and with the design system. 30 pieces in 11 minutes.',
     'JOVI Y21 · Skill de IA no Figma · Erick Teixeira': 'JOVI Y21 · AI skill in Figma · Erick Teixeira',
     'Campanha com IA · Lu do Magalu': 'AI campaign · Lu do Magalu',
-    'Vídeo feito com IA generativa para a Black Friday do Canaltech: a Lu do Magalu apresentando o Canaltech Ofertas no WhatsApp.':
-        'A generative AI video for Canaltech’s Black Friday: Lu do Magalu introducing Canaltech Ofertas on WhatsApp.',
+    'Vídeo feito com IA generativa para a Black Friday do Canaltech: a Lu do Magalu apresentando o Canaltech Ofertas no WhatsApp. Animação com Seedance, no Higgsfield.':
+        'A generative AI video for Canaltech’s Black Friday: Lu do Magalu introducing Canaltech Ofertas on WhatsApp. Animated with Seedance, in Higgsfield.',
     # ThumbDrop
     'Sem Photoshop': 'No Photoshop',
     'o critério do projeto: quem não é designer consegue fazer': 'the project’s criterion: people who aren’t designers can do it',
