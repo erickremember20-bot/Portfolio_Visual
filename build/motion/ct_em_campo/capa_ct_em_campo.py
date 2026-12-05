@@ -47,7 +47,10 @@ def build_pitch():
         cv2.rectangle(m,(int((gx-sx*660)*s),int((CY-620)*s)),(gx*s,int((CY+620)*s)),255,6,cv2.LINE_AA)
         cv2.rectangle(m,(int((gx-sx*220)*s),int((CY-290)*s)),(gx*s,int((CY+290)*s)),255,6,cv2.LINE_AA)
         cv2.circle(m,(int((gx-sx*440)*s),CY*s),9*s,255,-1,cv2.LINE_AA)
-        cv2.ellipse(m,(int((gx-sx*440)*s),CY*s),(340*s,340*s),0,(127 if sx==1 else -53),(233 if sx==1 else 53),255,6,cv2.LINE_AA)
+        # penalty arc: only the part outside the box, ending exactly on the box line
+        px=gx-sx*440; th=math.acos(220/340); ang=np.linspace(-th,th,400)
+        arc=np.stack([px-sx*340*np.cos(ang),CY+340*np.sin(ang)],1)*s
+        cv2.polylines(m,[np.int32(np.round(arc*16))],False,255,6,cv2.LINE_AA,shift=4)
     m=cv2.resize(m,(WW,WH),interpolation=cv2.INTER_AREA).astype(np.float32)/255
     m=np.clip(m*.62*(.85+.15*np.random.default_rng(5).random((WH,WW)).astype(np.float32)),0,1)
     img=img*(1-m[...,None])+np.float32([235,240,236])*m[...,None]
