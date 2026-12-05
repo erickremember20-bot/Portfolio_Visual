@@ -32,6 +32,8 @@ PAGES = {
     'links': {'file': 'canaltech-link-hub.html', 'title': 'Canaltech · Hub de links · Erick Teixeira'},
 }
 
+CASE_SLUG = {'jovi': 'jovi', 'nega': 'nega-nago', 'thumb': 'thumbdrop', 'ct': 'ct-em-campo', 'links': 'canaltech-link-hub'}
+
 LINKS = {
     'cv': 'https://drive.google.com/file/d/1KgEcm0RY2Ekfstk4Qumjx5KX9i7ipHId/view?usp=sharing',
     'linkedin': 'https://www.linkedin.com/in/erick-teixeira-031b3a213/',
@@ -87,11 +89,11 @@ IMAGES = {
     'card - hero - ct em campo': 'img/ct-em-campo/01-hero.webp',
     'card - antes': 'img/ct-em-campo/02-antes.webp',
     'card - depois': 'img/ct-em-campo/03-depois.webp',
-    'card - key visual': 'img/ct-em-campo/04-key-visual.webp',
+    'card - design system ct': 'img/ct-em-campo/04-design-system.webp',
     'card - CTA correção': 'img/ct-em-campo/05-cta-correcao.webp',
-    'card - componentes e estado': 'img/ct-em-campo/06-componentes-e-estado.webp',
-    'social_media': 'img/ct-em-campo/08-social-media.webp',
-    'card - ponto de entrada': 'img/ct-em-campo/09-ponto-de-entrada.webp',
+    'card - fluxo de ia': 'img/ct-em-campo/07-fluxo-ia.webp',
+    'card - funil': 'img/ct-em-campo/08-funil.webp',
+    'card - resultado': 'img/ct-em-campo/09-resultado.webp',
     'jovi · hero': 'img/jovi/01-hero.webp',
     'jovi · na mão': 'img/jovi/02-antes.webp',
     'jovi · 30 peças': 'img/jovi/09-30-pecas.webp',
@@ -123,6 +125,7 @@ VIDEOS = {
     'capa · ThumbDrop': 'video/capas/thumbdrop',
     'capa_ct_em_campo': 'video/capas/ct-em-campo',
     'capa_ct_links': 'video/capas/ct-links',
+    'capa_branding': 'video/capas/canaltech-branding',
     'capa_jovi': 'video/capas/jovi',
     'lu_magalu': 'video/playground/lu_magalu',
     'capa · JOVI': 'video/capas/jovi',
@@ -147,7 +150,7 @@ STROKES_IN_LAYOUT = {
 
 # Multi-line texts that Chrome wraps one line earlier than Figma (sub-pixel glyph width differences)
 TEXT_SLACK = {'2247:1654': 4, '2230:7181': 4, '2230:6743': 4, '2247:1909': 4, '2247:2007': 4, '2247:1603': 4, '2247:2507': 4}
-STROKES_IN_LAYOUT |= {p + k for p in 'JHTV' for k in STROKES_IN_LAYOUT}
+STROKES_IN_LAYOUT |= {p + k for p in 'JHTVADIR' for k in STROKES_IN_LAYOUT}
 
 
 def load_dims():
@@ -159,12 +162,21 @@ def load_dims():
 DIMS = load_dims()
 # v4: frames derived in build/v4_transform.py carry prefixed copies of the v3 node ids
 # (J = JOVI case, from CT em Campo; H = JOVI row on the Home; T = new trajectory step; V = JOVI 'Ver mais' card)
-for _p in 'JHTV':
+for _p in 'JHTVADIR':
     DIMS.update({_p + k: v for k, v in list(DIMS.items()) if k[0].isdigit()})
 # JOVI mobile media that became vertical in Figma (V4 · handoff)
 DIMS.update({'J2247:2442': (336, 600), 'J2247:2441': (336, 600), 'J2247:2450': (336, 480), 'J2247:2449': (336, 480),
              'J2247:2475': (336, 520), 'J2247:2474': (336, 520), 'J2247:2487': (336, 420), 'J2247:2486': (336, 420),
              'J2247:2489': (336, 300), 'J2247:2488': (336, 300)})
+# v5 (build/v5_transform.py): CT em Campo media became 16:9 videos; A = 05 · IA header and menu item,
+# D = design system video, I = AI flow video, R = results static (copies of the old components block)
+for _ids, _wh in ((('2230:7406', '2230:7407', '2230:7490', '2230:7491', '2230:7529', '2230:7530',
+                    'D2230:7515', 'D2230:7516', 'I2230:7515', 'I2230:7516'), (1160, 653)),
+                  (('R2230:7515', 'R2230:7516'), (1160, 550)),
+                  (('2247:2365', '2247:2366', '2247:2449', '2247:2450', '2247:2488', '2247:2489',
+                    'D2247:2474', 'D2247:2475', 'I2247:2474', 'I2247:2475'), (336, 189)),
+                  (('R2247:2474', 'R2247:2475'), (336, 159))):
+    DIMS.update({k: _wh for k in _ids})
 HEIGHTS = {k: v[1] for k, v in DIMS.items()}
 
 
@@ -685,7 +697,7 @@ class Renderer:
     def alt_for(self, el):
         for a in [el] + list(self.ancestors(el)):
             n = a.get('data-name') or ''
-            m = re.match(r'\[(?:mockup|mockup anotado|imagem)\] (.+)', n)
+            m = re.match(r'\[(?:mockup|mockup anotado|imagem|vídeo)\] (.+)', n)
             if m:
                 return self.t(m.group(1))
         return ''
@@ -719,7 +731,8 @@ class Renderer:
         txt = text_of(el)
         if name in ('projeto 01',):
             title = text_of(el.find('.//p'))
-            return ('page', self.page_url(CASE_BY_TITLE[title]))
+            # a row whose case page isn't on the site yet (Branding) shows without a link
+            return ('page', self.page_url(CASE_BY_TITLE[title])) if title in CASE_BY_TITLE else None
         m = re.fullmatch(r'projeto · (.+)', name)
         if m:
             return ('page', self.page_url(CASE_BY_TITLE[m.group(1)]))
@@ -908,6 +921,26 @@ SITE_JS = r"""
     if(mbar&&mhead){mbar.classList.toggle('on',scrollY>mhead.offsetTop+mhead.offsetHeight)}
   }
   window.addEventListener('scroll',onScroll2,{passive:true});onScroll2();
+
+  // GA4 events: contact intent and engagement (page_path on all; case on case pages)
+  var CASE=document.body.getAttribute('data-case')||'';
+  function track(n){if(typeof gtag!=='function')return;var p={page_path:location.pathname};if(CASE)p.case=CASE;gtag('event',n,p)}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf('linkedin.com')>-1)track('click_linkedin');
+    else if(a.hasAttribute('data-copy')||h.indexOf('mailto:')===0)track('click_contato');
+    else if(h.indexOf('drive.google.com')>-1)track('download_curriculo');
+  },true);
+  if(CASE){
+    // the cover video is the first video of each layout (desktop / mobile); count its first play once
+    var played=false;
+    document.querySelectorAll('.view').forEach(function(view){var v=view.querySelector('video');
+      v&&v.addEventListener('play',function(){if(!played){played=true;track('video_capa_play')}})});
+    var marks={50:false,90:false};
+    function depth(){var h=document.documentElement.scrollHeight-innerHeight;if(h<=0)return;var r=scrollY/h*100;
+      [50,90].forEach(function(m){if(!marks[m]&&r>=m){marks[m]=true;track('scroll_'+m)}})}
+    window.addEventListener('scroll',depth,{passive:true});
+  }
 })();
 """
 
@@ -947,7 +980,7 @@ def page_html(key, lang, desk, mob, reg, icons, prefix, tr):
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TM34J12CLE"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TM34J12CLE');</script>
 </head>
-<body>
+<body%(case)s>
 <div class="view view-d">%(desk)s</div>
 <div class="view view-m">%(mob)s</div>
 <button type="button" class="totop" aria-label="%(totop)s"><span class="ico">%(caret)s</span></button>
@@ -959,6 +992,7 @@ def page_html(key, lang, desk, mob, reg, icons, prefix, tr):
 """ % dict(htmllang='en' if lang == 'en' else 'pt-BR', title=html.escape(title), desc=html.escape(desc),
            canon=purl(key, lang), en=purl(key, 'en'), pt=purl(key, 'pt'), og=(SITE_URL or prefix) + 'og-image.jpg',
            oglocale='en_US' if lang == 'en' else 'pt_BR', p=prefix, desk=desk, mob=mob,
+           case=CASE_SLUG.get(key) and ' data-case="%s"' % CASE_SLUG[key] or '',
            totop=tr('Voltar ao topo'), copied=tr('E-mail copiado'), caret=caret,
            zoomlabel=tr('Imagem ampliada'), close=tr('Fechar'), hint=tr('Arraste para ver a imagem inteira'))
 

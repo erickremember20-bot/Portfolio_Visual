@@ -142,4 +142,19 @@ T = {
     'Foto 1 · trabalhando': 'Photo · at work',
     'Treze anos de design. Marca, campanha, produto, design system e front-end na mesma entrega, com IA no meio do processo.':
         'Thirteen years in design. Brand, campaign, product, design system and front-end in the same delivery, with AI in the middle of the process.',
+    # v5 (Dec 2026)
+    'de engajamento na página da campanha':
+        'more engagement on the campaign page',
+    'Podcast Canaltech e CT News · Identidade visual':
+        'Podcast Canaltech and CT News · Visual identity',
+    'Duas marcas do Canaltech nascidas do mesmo balão. Desenhei à mão o núcleo de cada uma, e a IA, o Claude dentro do Figma via MCP, desdobrou em patterns, social, envelopamento e motion.':
+        'Two Canaltech brands born from the same speech balloon. I drew the core of each by hand, and AI, Claude inside Figma via MCP, unfolded it into patterns, social, site takeover and motion.',
+    'identidades aprovadas, no ar em 2027':
+        'identities approved, going live in 2027',
+    'Identidade visual':
+        'Visual identity',
+    'Patterns':
+        'Patterns',
+    'IA':
+        'AI',
 }

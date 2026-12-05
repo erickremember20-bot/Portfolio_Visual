@@ -101,6 +101,12 @@ def main():
     video(os.path.join(A, 'cases/thumbdrop/video-v1.mp4'), os.path.join(OUT, 'video/thumbdrop/video-v1'), 1200, 24)
     video(os.path.join(A, 'cases/thumbdrop/video-v2.mp4'), os.path.join(OUT, 'video/thumbdrop/video-v2'), 1200, 24)
     video(os.path.join(A, 'cases/ct-em-campo/07-motion.mp4'), os.path.join(OUT, 'video/ct-em-campo/motion'), 1920, 23)
+    # CT em Campo: case animations (same name as the image layer they replace; poster = <name>-poster.jpg)
+    c = os.path.join(A, 'cases/ct-em-campo')
+    for f in sorted(os.listdir(c)):
+        if f.endswith('.mp4') and f[:2].isdigit() and f != '07-motion.mp4':
+            base = f[:-4]
+            video(os.path.join(c, f), os.path.join(OUT, 'video/ct-em-campo', base), 1920, 23, os.path.join(c, base + '-poster.jpg'))
     # JOVI: looping animations (desktop + vertical mobile versions), each with its own poster
     j = os.path.join(A, 'cases/jovi')
     for f in sorted(os.listdir(j)):

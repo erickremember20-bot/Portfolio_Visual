@@ -47,18 +47,16 @@ export default function CaseCtEmCampoV3Desktop1400() {
             <p className="relative shrink-0 w-[74px]" data-node-id="2230:7397">
               Superfície
             </p>
-            <p className="relative shrink-0 w-[76px]" data-node-id="2230:7398">
-              Restrições
-            </p>
+            <p className="relative shrink-0 w-[76px]" data-node-id="2230:7398">Pesquisa</p>
             <p className="relative shrink-0 w-[58px]" data-node-id="2230:7399">
               Sistema
+            </p><p className="relative shrink-0 w-[16px]" data-node-id="A2230:7399">
+              IA
             </p>
             <p className="relative shrink-0 w-[58px]" data-node-id="2230:7400">
               Alcance
             </p>
-            <p className="relative shrink-0 w-[66px]" data-node-id="2230:7401">
-              Números
-            </p>
+            <p className="relative shrink-0 w-[66px]" data-node-id="2230:7401">Resultado</p>
             <p className="relative shrink-0 w-[59px]" data-node-id="2230:7402">
               Contato
             </p>
@@ -67,14 +65,12 @@ export default function CaseCtEmCampoV3Desktop1400() {
         </div>
       </div>
       <div className="content-stretch flex flex-col gap-[48px] items-start overflow-clip pt-[48px] relative shrink-0 w-full" data-node-id="2230:7403" data-name="Hero">
-        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] min-w-full relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] uppercase w-[min-content]" data-node-id="2230:7404">
-          PROJETO REAL · DESIGN SYSTEM, MOTION E CÓDIGO · 15 DIAS, SOLO
-        </p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] min-w-full relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] uppercase w-[min-content]" data-node-id="2230:7404">PROJETO REAL · DESIGN SYSTEM, IA E MOTION · 15 DIAS, SOLO</p>
         <p className="[word-break:break-word] font-['Sofia_Sans:ExtraBold'] font-extrabold leading-[1.1] relative shrink-0 text-[#232323] text-[48px] tracking-[0.96px] w-[1160px]" data-node-id="2230:7405">
           Um patrocinador compra atenção. O portal compartilhado entrega ela de graça.
         </p>
-        <div className="bg-[#675d54] content-stretch flex flex-col h-[523px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7406" data-name="[mockup] a página da campanha · desktop e celular">
-          <div className="h-[523px] relative shrink-0 w-[1160px]" data-node-id="2230:7407" data-name="card - hero - ct em campo 1">
+        <div className="bg-[#675d54] content-stretch flex flex-col h-[653px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7406" data-name="[vídeo] a página da campanha · notebook e celular">
+          <div className="h-[653px] relative shrink-0 w-[1160px]" data-node-id="2230:7407" data-name="card - hero - ct em campo 1">
             <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardHeroCtEmCampo1} />
           </div>
         </div>
@@ -86,9 +82,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
             <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[#675d54] w-full" data-node-id="2230:7411">
               Sobre os números.
             </p>
-            <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#232323] w-full" data-node-id="2230:7412">
-              Campanha entregue e publicada. O que está medido aqui é o produto — contraste, tokens, escopo, prazo. Não tenho dado de conversão da Netshoes, e a seção 06 diz isso explicitamente em vez de estimar.
-            </p>
+            <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#232323] w-full" data-node-id="2230:7412">Campanha entregue e publicada. Os números de resultado, +63% de engajamento e +27% nos cliques para concluir a compra, vêm da página da campanha e estão na seção 07. O resto é medido no produto: contraste, tokens, escopo e prazo.</p>
           </div>
         </div>
         <div className="[word-break:break-word] bg-[#f3f0eb] border border-[#d0cdca] border-solid content-stretch flex items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7413" data-name="disciplinas">
@@ -120,10 +114,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
             <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#232323] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:7424">
               FEITO COM
             </p>
-            <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:7425">
-              <p className="leading-[1.5] mb-0">Claude Code ⇄ Figma via MCP</p>
-              <p className="leading-[1.5]">After Effects · Higgsfield</p>
-            </div>
+            <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:7425"><p className="leading-[1.5] mb-0">Claude Code ⇄ Figma via MCP</p><p className="leading-[1.5] mb-0">Claude ⇄ Higgsfield via MCP</p><p className="leading-[1.5]">Photoshop · After Effects</p></div>
           </div>
           <div className="border-0 border-[rgba(103,93,84,0.25)] border-solid content-stretch flex flex-col gap-[8px] items-start overflow-clip p-[20px] relative shrink-0 w-[232px]" data-node-id="2230:7426" data-name="item">
             <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#232323] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:7427">
@@ -234,17 +225,11 @@ export default function CaseCtEmCampoV3Desktop1400() {
           </div>
         </div>
       </div>
-      <div className="content-stretch flex flex-col gap-[48px] items-start overflow-clip pt-[48px] relative shrink-0 w-full" data-node-id="2230:7467" data-name="03 · Restrições">
+      <div className="content-stretch flex flex-col gap-[48px] items-start overflow-clip pt-[48px] relative shrink-0 w-full" data-node-id="2230:7467" data-name="03 · Pesquisa">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2230:7468" data-name="cabeçalho">
-          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] min-w-full relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] uppercase w-[min-content]" data-node-id="2230:7469">
-            03 · RESTRIÇÕES
-          </p>
-          <p className="font-['Sofia_Sans:Black'] font-black leading-[1.1] relative shrink-0 text-[#232323] text-[40px] tracking-[0.8px] w-[900px]" data-node-id="2230:7470">
-            As decisões de tela vieram do contrato, não do gosto.
-          </p>
-          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[18px] tracking-[0.36px] w-[820px]" data-node-id="2230:7471">
-            Três restrições comerciais definiram a superfície antes de existir qualquer pixel. Elas explicam por que a página tem a forma que tem.
-          </p>
+          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] min-w-full relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] uppercase w-[min-content]" data-node-id="2230:7469">03 · PESQUISA E RESTRIÇÕES</p>
+          <p className="font-['Sofia_Sans:Black'] font-black leading-[1.1] relative shrink-0 text-[#232323] text-[40px] tracking-[0.8px] w-[900px]" data-node-id="2230:7470">Antes do primeiro pixel, ouvi comercial, marketing e tecnologia.</p>
+          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[18px] tracking-[0.36px] w-[820px]" data-node-id="2230:7471">Conversei com uma pessoa de cada área, e dessas conversas saíram três restrições que explicam a forma da página. O PM do Canaltech revisou e aprovou a proposta, e o designer líder da época também. Hoje sou eu quem lidera o design de growth.</p>
         </div>
         <div className="[word-break:break-word] content-stretch flex gap-[48px] items-start leading-[1.5] overflow-clip relative shrink-0 text-[16px] tracking-[0.32px] w-full" data-node-id="2230:7472" data-name="restrições">
           <div className="bg-[#eeeae2] content-stretch flex flex-col gap-[16px] items-start overflow-clip px-[24px] py-[36px] relative rounded-[12px] self-stretch shrink-0 w-[354.667px]" data-node-id="2230:7473" data-name="dbox">
@@ -272,11 +257,6 @@ export default function CaseCtEmCampoV3Desktop1400() {
             </p>
           </div>
         </div>
-        <div className="bg-[#675d54] content-stretch flex flex-col h-[480px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7482" data-name="[mockup] o key visual da campanha">
-          <div className="h-[480px] relative shrink-0 w-[1160px]" data-node-id="2230:7483" data-name="card - key visual 2">
-            <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardKeyVisual2} />
-          </div>
-        </div>
       </div>
       <div className="content-stretch flex flex-col gap-[48px] items-start overflow-clip pt-[48px] relative shrink-0 w-full" data-node-id="2230:7484" data-name="04 · Sistema">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2230:7485" data-name="cabeçalho">
@@ -290,9 +270,14 @@ export default function CaseCtEmCampoV3Desktop1400() {
             Tipografia e cor definidas como escala, não peça a peça — é o que mantém dezoito touchpoints parecendo a mesma campanha sem eu revisar um por um.
           </p>
         </div>
+<div className="bg-[#675d54] content-stretch flex flex-col h-[653px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="D2230:7515" data-name="[vídeo] o design system da campanha · estilos e componentes reais">
+          <div className="h-[653px] relative shrink-0 w-[1160px]" data-node-id="D2230:7516" data-name="card - design system ct 1">
+            <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardComponentesEEstado1} />
+          </div>
+        </div>
         <div className="content-stretch flex flex-col gap-[48px] items-start overflow-clip relative shrink-0 w-[1160px]" data-node-id="2230:7489" data-name="[mockup anotado] o CTA antes e depois da correção no token">
-          <div className="bg-[#675d54] content-stretch flex flex-col h-[360px] items-center justify-center overflow-clip px-[80px] relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7490" data-name="[mockup] o CTA antes e depois da correção no token">
-            <div className="h-[360px] relative shrink-0 w-[1160px]" data-node-id="2230:7491" data-name="card - CTA correção 1">
+          <div className="bg-[#675d54] content-stretch flex flex-col h-[653px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7490" data-name="[vídeo] o CTA falha 3,84:1, o token sobe um degrau e passa 4,55:1">
+            <div className="h-[653px] relative shrink-0 w-[1160px]" data-node-id="2230:7491" data-name="card - CTA correção 1">
               <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardCtaCorrecao1} />
             </div>
           </div>
@@ -357,12 +342,20 @@ export default function CaseCtEmCampoV3Desktop1400() {
             </p>
           </div>
         </div>
-        <div className="bg-[#675d54] content-stretch flex flex-col h-[500px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7515" data-name="[mockup] componentes e estados · mobile e desktop">
-          <div className="h-[500px] relative shrink-0 w-[1160px]" data-node-id="2230:7516" data-name="card - componentes e estado 1">
+        
+      </div>
+<div className="content-stretch flex flex-col gap-[48px] items-start overflow-clip pt-[48px] relative shrink-0 w-full" data-node-id="A2230:7467" data-name="05 · IA">
+<div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-full" data-node-id="A2230:7468" data-name="cabeçalho">
+          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] min-w-full relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] uppercase w-[min-content]" data-node-id="A2230:7469">05 · FLUXO DE IA</p>
+          <p className="font-['Sofia_Sans:Black'] font-black leading-[1.1] relative shrink-0 text-[#232323] text-[40px] tracking-[0.8px] w-[900px]" data-node-id="A2230:7470">As seis imagens da campanha saíram de uma conversa com o Claude.</p>
+          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[18px] tracking-[0.36px] w-[820px]" data-node-id="A2230:7471">Escrevi os prompts com o Claude já entendendo a campanha inteira e mandei os assets: o logo e as referências. Conectado ao Higgsfield via MCP, o Claude gerou as seis imagens. Os ajustes finais eu fiz no Photoshop, antes de cada imagem entrar nas peças.</p>
+        </div>
+<div className="bg-[#675d54] content-stretch flex flex-col h-[653px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="I2230:7515" data-name="[vídeo] o fluxo de IA · prompt real, Higgsfield via MCP, as 6 imagens nas peças">
+          <div className="h-[653px] relative shrink-0 w-[1160px]" data-node-id="I2230:7516" data-name="card - fluxo de ia 1">
             <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardComponentesEEstado1} />
           </div>
         </div>
-        <div className="[word-break:break-word] bg-[#232323] content-stretch flex flex-col gap-[16px] items-start overflow-clip px-[40px] py-[36px] relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7517" data-name="card">
+<div className="[word-break:break-word] bg-[#232323] content-stretch flex flex-col gap-[16px] items-start overflow-clip px-[40px] py-[36px] relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7517" data-name="card">
           <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#a39383] text-[20px] tracking-[0.4px] w-full" data-node-id="2230:7518">
             Cinco etapas. As duas primeiras não se delegam.
           </p>
@@ -370,29 +363,20 @@ export default function CaseCtEmCampoV3Desktop1400() {
             Contrato de mídia e direção de arte são julgamento e ficam comigo — definem a superfície e as restrições que todas as etapas seguintes herdam. Sistema, geração e handoff são vazão, e são a razão de uma ativação inteira sair em quinze dias em vez de seis semanas. O MCP liga o Claude Code e o Figma nas duas direções, então o design system é a única fonte de verdade dos dois lados: nenhum valor é redigitado, e o que chega na outra ponta é uma página funcionando — com contagem regressiva, carrossel, cupom e barra fixa vivos — não um documento a interpretar.
           </p>
         </div>
-      </div>
-      <div className="content-stretch flex flex-col gap-[48px] items-start overflow-clip pt-[48px] relative shrink-0 w-full" data-node-id="2230:7520" data-name="05 · Alcance">
+</div>
+      <div className="content-stretch flex flex-col gap-[48px] items-start overflow-clip pt-[48px] relative shrink-0 w-full" data-node-id="2230:7520" data-name="06 · Alcance">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2230:7521" data-name="cabeçalho">
-          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] min-w-full relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] uppercase w-[min-content]" data-node-id="2230:7522">
-            05 · ALCANCE
-          </p>
+          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] min-w-full relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] uppercase w-[min-content]" data-node-id="2230:7522">06 · ALCANCE</p>
           <p className="font-['Sofia_Sans:Black'] font-black leading-[1.1] relative shrink-0 text-[#232323] text-[40px] tracking-[0.8px] w-[900px]" data-node-id="2230:7523">
             A página é o destino. Chegar nela era a outra metade do trabalho.
           </p>
-          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[18px] tracking-[0.36px] w-[820px]" data-node-id="2230:7524">
-            Sem verba de mídia, o que leva alguém até o produto é o reconhecimento. Todo formato saiu dos mesmos tokens e da mesma linguagem de movimento.
-          </p>
+          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[18px] tracking-[0.36px] w-[820px]" data-node-id="2230:7524">Sem verba de mídia, o que leva alguém até o produto é o reconhecimento. O caminho real foi do story para a comunidade de 400 mil+ membros no WhatsApp, e dela para a página exclusiva.</p>
         </div>
         <div className="bg-[#eeeae2] content-stretch flex h-[653px] items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7525" data-name="Motion">
           <div className="h-[653px] relative shrink-0 w-[1160px]" data-node-id="2230:7526" data-name="motion_ct_em_campo 1" />
         </div>
-        <div className="bg-[#eeeae2] content-stretch flex h-[653px] items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7527" data-name="Social Media">
-          <div className="h-[653px] relative shrink-0 w-[1160px]" data-node-id="2230:7528" data-name="social_media 1">
-            <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgSocialMedia1} />
-          </div>
-        </div>
-        <div className="bg-[#675d54] content-stretch flex flex-col h-[360px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7529" data-name="[mockup] o ponto de entrada real · a comunidade no WhatsApp">
-          <div className="h-[360px] relative shrink-0 w-[1160px]" data-node-id="2230:7530" data-name="card - ponto de entrada 3">
+        <div className="bg-[#675d54] content-stretch flex flex-col h-[653px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7529" data-name="[vídeo] o caminho real · story, comunidade no WhatsApp, página exclusiva">
+          <div className="h-[653px] relative shrink-0 w-[1160px]" data-node-id="2230:7530" data-name="card - funil 1">
             <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardPontoDeEntrada3} />
           </div>
         </div>
@@ -405,17 +389,16 @@ export default function CaseCtEmCampoV3Desktop1400() {
           </p>
         </div>
       </div>
-      <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-start overflow-clip pt-[48px] relative shrink-0 w-full" data-node-id="2230:7534" data-name="06 · Números">
+      <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-start overflow-clip pt-[48px] relative shrink-0 w-full" data-node-id="2230:7534" data-name="07 · Resultado">
         <div className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2230:7535" data-name="cabeçalho">
-          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] min-w-full relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] uppercase w-[min-content]" data-node-id="2230:7536">
-            06 · NÚMEROS
-          </p>
-          <p className="font-['Sofia_Sans:Black'] font-black leading-[1.1] relative shrink-0 text-[#232323] text-[40px] tracking-[0.8px] w-[900px]" data-node-id="2230:7537">
-            O que dá para medir, e o que eu não tenho.
-          </p>
-          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[18px] tracking-[0.36px] w-[820px]" data-node-id="2230:7538">
-            Os do produto qualquer pessoa confere abrindo o arquivo ou o inspetor. Os de negócio eu não tenho, e prefiro dizer isso a estimar.
-          </p>
+          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] min-w-full relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] uppercase w-[min-content]" data-node-id="2230:7536">07 · RESULTADO</p>
+          <p className="font-['Sofia_Sans:Black'] font-black leading-[1.1] relative shrink-0 text-[#232323] text-[40px] tracking-[0.8px] w-[900px]" data-node-id="2230:7537">Mais engajamento, mais cliques na compra, e um esqueleto que ficou.</p>
+          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[18px] tracking-[0.36px] w-[820px]" data-node-id="2230:7538">Os dois primeiros números vêm da página da campanha. O terceiro resultado não é número: o wireframe da página virou o template de outras campanhas especiais do Canaltech.</p>
+        </div>
+<div className="bg-[#675d54] content-stretch flex flex-col h-[550px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="R2230:7515" data-name="[mockup] o resultado · números e o wireframe reaproveitado">
+          <div className="h-[550px] relative shrink-0 w-[1160px]" data-node-id="R2230:7516" data-name="card - resultado 1">
+            <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardComponentesEEstado1} />
+          </div>
         </div>
         <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2230:7539" data-name="medido no produto">
           <div className="bg-[#eeeae2] content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px overflow-clip p-[24px] relative rounded-[12px] self-stretch" data-node-id="2230:7540" data-name="nbox">
@@ -452,23 +435,17 @@ export default function CaseCtEmCampoV3Desktop1400() {
           </div>
         </div>
         <div className="bg-[#232323] content-stretch flex flex-col gap-[16px] items-start overflow-clip px-[40px] py-[36px] relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7552" data-name="card">
-          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#a39383] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:7553">
-            ALCANCE, NÃO RESULTADO
-          </p>
+          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#a39383] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:7553">ALCANCE</p>
           <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#a39383] text-[20px] tracking-[0.4px] w-full" data-node-id="2230:7554">
             570 mil+ seguidores · 400 mil+ membros · R$ 0 em mídia paga.
           </p>
-          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:7555">
-            São audiências, não conversões — o tamanho dos canais onde a campanha circulou, não quantas pessoas compraram. Não tenho acesso ao lado do e-commerce da Netshoes, então não há taxa de conversão nesta página. O resultado que eu consigo afirmar é interno: depois desta campanha, o formato foi adotado pelo Canaltech como modelo de referência para ativações patrocinadas com qualquer marca parceira. Deixou de ser peça pontual e virou produto.
-          </p>
+          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:7555">São audiências: o tamanho dos canais onde a campanha circulou, não quantas pessoas compraram. O que a página mediu está acima, +63% de engajamento e +27% nos cliques para concluir a compra. E o resultado interno: o esqueleto da página passou a ser reaproveitado em outras campanhas especiais do Canaltech. Deixou de ser peça pontual e virou produto.</p>
         </div>
         <div className="bg-[#232323] content-stretch flex flex-col gap-[16px] items-start overflow-clip px-[40px] py-[36px] relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7556" data-name="card">
           <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#a39383] text-[20px] tracking-[0.4px] w-full" data-node-id="2230:7557">
             O que eu não resolvi.
           </p>
-          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:7558">
-            O formato foi aprovado como padrão e está preparado para dois modos de marca, mas rodou com um patrocinador só — a prova de que é reaproveitável só existe quando a segunda marca entrar sem eu mexer no sistema. Entreguei a página sem instrumentar conversão do meu lado, que é exatamente a pergunta que um patrocinador faz. A contagem regressiva é da campanha, não do estoque do parceiro. E a geração das imagens é assistida por IA, isso está escrito aqui e não no produto — quem chega pela campanha não tem como saber. É uma correção de uma linha e devia estar lá.
-          </p>
+          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:7558">A contagem regressiva é da campanha, não do estoque do parceiro. E a geração das imagens é assistida por IA: isso está escrito aqui e não no produto, então quem chega pela campanha não tem como saber. É uma correção de uma linha e devia estar lá.</p>
         </div>
       </div>
       <div className="content-stretch flex items-start py-[48px] relative shrink-0 w-full" data-node-id="2230:7559" data-name="cta">
@@ -483,9 +460,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
       </div>
       <div className="border-[#d0cdca] border-solid border-t content-stretch flex flex-col gap-[36px] items-start overflow-clip py-[48px] relative shrink-0 w-full" data-node-id="2230:7569" data-name="Ver mais">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2230:7570" data-name="cabeçalho">
-          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] uppercase whitespace-nowrap" data-node-id="2230:7571">
-            07 · MAIS
-          </p>
+          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] uppercase whitespace-nowrap" data-node-id="2230:7571">08 · MAIS</p>
           <p className="font-['Sofia_Sans:Black'] font-black leading-[1.1] relative shrink-0 text-[#232323] text-[40px] tracking-[0.8px] w-[900px]" data-node-id="2230:7572">
             Outros projetos
           </p>

@@ -97,4 +97,51 @@ T = {
     'O formato foi aprovado como padrão e está preparado para dois modos de marca, mas rodou com um patrocinador só — a prova de que é reaproveitável só existe quando a segunda marca entrar sem eu mexer no sistema. Entreguei a página sem instrumentar conversão do meu lado, que é exatamente a pergunta que um patrocinador faz. A contagem regressiva é da campanha, não do estoque do parceiro. E a geração das imagens é assistida por IA, isso está escrito aqui e não no produto — quem chega pela campanha não tem como saber. É uma correção de uma linha e devia estar lá.':
         'The format was approved as the standard and is ready for two brand modes, but it ran with only one sponsor — proof that it’s reusable only exists when the second brand comes in without me touching the system. I delivered the page without instrumenting conversion on my side, which is exactly the question a sponsor asks. The countdown is the campaign’s, not the partner’s stock. And the image generation is AI-assisted; that’s written here and not in the product — someone arriving through the campaign has no way of knowing. It’s a one-line fix and it should be there.',
     '07 · MAIS': '07 · MORE',
+    # v5 (Dec 2026)
+    'PROJETO REAL · DESIGN SYSTEM, IA E MOTION · 15 DIAS, SOLO':
+        'REAL PROJECT · DESIGN SYSTEM, AI AND MOTION · 15 DAYS, SOLO',
+    'a página da campanha · notebook e celular':
+        'the campaign page · laptop and phone',
+    'Campanha entregue e publicada. Os números de resultado, +63% de engajamento e +27% nos cliques para concluir a compra, vêm da página da campanha e estão na seção 07. O resto é medido no produto: contraste, tokens, escopo e prazo.':
+        'Campaign delivered and published. The results, +63% engagement and +27% in clicks to complete the purchase, come from the campaign page and are in section 07. The rest is measured in the product: contrast, tokens, scope and deadline.',
+    'Claude ⇄ Higgsfield via MCP':
+        'Claude ⇄ Higgsfield via MCP',
+    'Photoshop · After Effects':
+        'Photoshop · After Effects',
+    '03 · PESQUISA E RESTRIÇÕES':
+        '03 · RESEARCH AND CONSTRAINTS',
+    'Antes do primeiro pixel, ouvi comercial, marketing e tecnologia.':
+        'Before the first pixel, I listened to sales, marketing and engineering.',
+    'Conversei com uma pessoa de cada área, e dessas conversas saíram três restrições que explicam a forma da página. O PM do Canaltech revisou e aprovou a proposta, e o designer líder da época também. Hoje sou eu quem lidera o design de growth.':
+        'I talked to one person from each area, and those conversations produced three constraints that explain the shape of the page. Canaltech’s PM reviewed and approved the proposal, and so did the lead designer at the time. Today I’m the one leading growth design.',
+    'o design system da campanha · estilos e componentes reais':
+        'the campaign design system · real styles and components',
+    'o CTA falha 3,84:1, o token sobe um degrau e passa 4,55:1':
+        'the CTA fails at 3.84:1, the token goes up one step and passes at 4.55:1',
+    '05 · FLUXO DE IA':
+        '05 · AI FLOW',
+    'As seis imagens da campanha saíram de uma conversa com o Claude.':
+        'The campaign’s six images came out of a conversation with Claude.',
+    'Escrevi os prompts com o Claude já entendendo a campanha inteira e mandei os assets: o logo e as referências. Conectado ao Higgsfield via MCP, o Claude gerou as seis imagens. Os ajustes finais eu fiz no Photoshop, antes de cada imagem entrar nas peças.':
+        'I wrote the prompts with Claude already understanding the whole campaign and sent the assets: the logo and the references. Connected to Higgsfield via MCP, Claude generated the six images. I did the final adjustments in Photoshop, before each image went into the pieces.',
+    'o fluxo de IA · prompt real, Higgsfield via MCP, as 6 imagens nas peças':
+        'the AI flow · real prompt, Higgsfield via MCP, the 6 images in the pieces',
+    '06 · ALCANCE':
+        '06 · REACH',
+    'Sem verba de mídia, o que leva alguém até o produto é o reconhecimento. O caminho real foi do story para a comunidade de 400 mil+ membros no WhatsApp, e dela para a página exclusiva.':
+        'With no media budget, what brings someone to the product is recognition. The real path went from the story to the WhatsApp community of 400k+ members, and from there to the exclusive page.',
+    'o caminho real · story, comunidade no WhatsApp, página exclusiva':
+        'the real path · story, WhatsApp community, exclusive page',
+    'Mais engajamento, mais cliques na compra, e um esqueleto que ficou.':
+        'More engagement, more purchase clicks, and a skeleton that stayed.',
+    'Os dois primeiros números vêm da página da campanha. O terceiro resultado não é número: o wireframe da página virou o template de outras campanhas especiais do Canaltech.':
+        'The first two numbers come from the campaign page. The third result isn’t a number: the page wireframe became the template for other Canaltech special campaigns.',
+    'o resultado · números e o wireframe reaproveitado':
+        'the result · numbers and the reused wireframe',
+    'ALCANCE':
+        'REACH',
+    'São audiências: o tamanho dos canais onde a campanha circulou, não quantas pessoas compraram. O que a página mediu está acima, +63% de engajamento e +27% nos cliques para concluir a compra. E o resultado interno: o esqueleto da página passou a ser reaproveitado em outras campanhas especiais do Canaltech. Deixou de ser peça pontual e virou produto.':
+        'These are audiences: the size of the channels the campaign ran through, not how many people bought. What the page measured is above, +63% engagement and +27% in clicks to complete the purchase. And the internal result: the page skeleton started being reused in other Canaltech special campaigns. It stopped being a one-off piece and became a product.',
+    'A contagem regressiva é da campanha, não do estoque do parceiro. E a geração das imagens é assistida por IA: isso está escrito aqui e não no produto, então quem chega pela campanha não tem como saber. É uma correção de uma linha e devia estar lá.':
+        'The countdown belongs to the campaign, not the partner’s stock. And the image generation is AI-assisted: that’s written here and not in the product, so people arriving from the campaign have no way to know. It’s a one-line fix and it should be there.',
 }

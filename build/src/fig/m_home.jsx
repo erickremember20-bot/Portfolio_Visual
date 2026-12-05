@@ -157,58 +157,6 @@ export default function HomeMobile360() {
           </div>
         </div>
         <div className="border-[rgba(208,205,202,0.55)] border-b border-solid content-stretch flex flex-col items-start pb-[32px] relative shrink-0 w-full" data-node-id="2246:1906">
-          <div className="content-stretch flex flex-col gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1907" data-name="projeto 01">
-            <div className="content-stretch flex flex-col items-end relative shrink-0 w-full" data-node-id="2246:1927" data-name="img">
-              <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2246:1928" data-name="image">
-                <div className="aspect-[1920/1080] relative shrink-0 w-full" data-node-id="2246:1929" data-name="capa_thumbdrop 1" />
-              </div>
-            </div>
-            <div className="content-stretch flex flex-col gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1908" data-name="título + métrica">
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start leading-[1.5] overflow-clip relative shrink-0 text-[#232323] w-full" data-node-id="2246:1909" data-name="texto">
-                <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[18px] tracking-[0.36px] w-full" data-node-id="2246:1910">
-                  ThumbDrop
-                </p>
-                <p className="font-['Sofia_Sans:Light'] font-light relative shrink-0 text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1911">
-                  Ferramenta interna que tirou a thumbnail da fila do time de design. Duas versões testadas com seis pessoas cada, IA dentro do editor, e o custo por thumb visível antes de cada clique.
-                </p>
-              </div>
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[6px] items-end justify-end overflow-clip relative shrink-0 text-[#232323] w-full" data-node-id="2246:1912" data-name="métrica">
-                <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[24px] tracking-[0.48px] w-full" data-node-id="2246:1913">30 → 3 min</p>
-                <p className="font-['Sofia_Sans:Light'] font-light leading-[1.5] relative shrink-0 text-[14px] tracking-[0.28px] w-full" data-node-id="2246:1914">por thumb, contra a média do fluxo antigo</p>
-              </div>
-              <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1915" data-name="chips + ação">
-                <div className="content-center flex flex-wrap gap-[12px_8px] items-center overflow-clip relative shrink-0 w-full" data-node-id="2246:1916" data-name="chips">
-                  <div className="bg-[#99928c] content-stretch flex items-start overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="2246:1917" data-name="chip">
-                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[48px]" data-node-id="2246:1918">
-                      Pesquisa
-                    </p>
-                  </div>
-                  <div className="bg-[#99928c] content-stretch flex items-start overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="2246:1919" data-name="chip">
-                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[12px]" data-node-id="2246:1920">
-                      UI
-                    </p>
-                  </div>
-                  <div className="bg-[#99928c] content-stretch flex items-start overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="2246:1921" data-name="chip">
-                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[79px]" data-node-id="2246:1922">
-                      Design system
-                    </p>
-                  </div>
-                  <div className="bg-[#99928c] content-stretch flex items-start overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="2246:1923" data-name="chip">
-                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[56px]" data-node-id="2246:1924">
-                      Front-end
-                    </p>
-                  </div>
-                  <div className="backdrop-blur-[12px] bg-[#99928c] content-stretch flex items-center overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="2246:1925" data-name="pill · Bateria">
-                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[62px]" data-node-id="2246:1926">
-                      IA no editor
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="border-[rgba(208,205,202,0.55)] border-b border-solid content-stretch flex flex-col items-start pb-[32px] relative shrink-0 w-full" data-node-id="2246:1930">
           <div className="content-stretch flex flex-col gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1931" data-name="projeto 01">
             <div className="content-stretch flex flex-col items-end relative shrink-0 w-full" data-node-id="2246:1951" data-name="img">
               <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2246:1952" data-name="image">
@@ -266,6 +214,58 @@ export default function HomeMobile360() {
             </div>
           </div>
         </div>
+        <div className="border-[rgba(208,205,202,0.55)] border-b border-solid content-stretch flex flex-col items-start pb-[32px] relative shrink-0 w-full" data-node-id="2246:1930">
+          <div className="content-stretch flex flex-col gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1907" data-name="projeto 01">
+            <div className="content-stretch flex flex-col items-end relative shrink-0 w-full" data-node-id="2246:1927" data-name="img">
+              <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2246:1928" data-name="image">
+                <div className="aspect-[1920/1080] relative shrink-0 w-full" data-node-id="2246:1929" data-name="capa_thumbdrop 1" />
+              </div>
+            </div>
+            <div className="content-stretch flex flex-col gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1908" data-name="título + métrica">
+              <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start leading-[1.5] overflow-clip relative shrink-0 text-[#232323] w-full" data-node-id="2246:1909" data-name="texto">
+                <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[18px] tracking-[0.36px] w-full" data-node-id="2246:1910">
+                  ThumbDrop
+                </p>
+                <p className="font-['Sofia_Sans:Light'] font-light relative shrink-0 text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1911">
+                  Ferramenta interna que tirou a thumbnail da fila do time de design. Duas versões testadas com seis pessoas cada, IA dentro do editor, e o custo por thumb visível antes de cada clique.
+                </p>
+              </div>
+              <div className="[word-break:break-word] content-stretch flex flex-col gap-[6px] items-end justify-end overflow-clip relative shrink-0 text-[#232323] w-full" data-node-id="2246:1912" data-name="métrica">
+                <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[24px] tracking-[0.48px] w-full" data-node-id="2246:1913">30 → 3 min</p>
+                <p className="font-['Sofia_Sans:Light'] font-light leading-[1.5] relative shrink-0 text-[14px] tracking-[0.28px] w-full" data-node-id="2246:1914">por thumb, contra a média do fluxo antigo</p>
+              </div>
+              <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1915" data-name="chips + ação">
+                <div className="content-center flex flex-wrap gap-[12px_8px] items-center overflow-clip relative shrink-0 w-full" data-node-id="2246:1916" data-name="chips">
+                  <div className="bg-[#99928c] content-stretch flex items-start overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="2246:1917" data-name="chip">
+                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[48px]" data-node-id="2246:1918">
+                      Pesquisa
+                    </p>
+                  </div>
+                  <div className="bg-[#99928c] content-stretch flex items-start overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="2246:1919" data-name="chip">
+                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[12px]" data-node-id="2246:1920">
+                      UI
+                    </p>
+                  </div>
+                  <div className="bg-[#99928c] content-stretch flex items-start overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="2246:1921" data-name="chip">
+                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[79px]" data-node-id="2246:1922">
+                      Design system
+                    </p>
+                  </div>
+                  <div className="bg-[#99928c] content-stretch flex items-start overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="2246:1923" data-name="chip">
+                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[56px]" data-node-id="2246:1924">
+                      Front-end
+                    </p>
+                  </div>
+                  <div className="backdrop-blur-[12px] bg-[#99928c] content-stretch flex items-center overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="2246:1925" data-name="pill · Bateria">
+                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[62px]" data-node-id="2246:1926">
+                      IA no editor
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
         <div className="border-[rgba(208,205,202,0.55)] border-b border-solid content-stretch flex flex-col items-start pb-[32px] relative shrink-0 w-full" data-node-id="2246:1954">
           <div className="content-stretch flex flex-col gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1955" data-name="projeto 01">
             <div className="content-stretch flex flex-col items-end relative shrink-0 w-full" data-node-id="2246:1975" data-name="img">
@@ -283,12 +283,8 @@ export default function HomeMobile360() {
                 </p>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[6px] items-end justify-end overflow-clip relative shrink-0 text-[#232323] w-full" data-node-id="2246:1960" data-name="métrica">
-                <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[24px] tracking-[0.48px] w-full" data-node-id="2246:1961">
-                  18
-                </p>
-                <p className="font-['Sofia_Sans:Light'] font-light leading-[1.5] relative shrink-0 text-[14px] tracking-[0.28px] w-full" data-node-id="2246:1962">
-                  peças em 6 posicionamentos, em 15 dias
-                </p>
+                <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[24px] tracking-[0.48px] w-full" data-node-id="2246:1961">+63%</p>
+                <p className="font-['Sofia_Sans:Light'] font-light leading-[1.5] relative shrink-0 text-[14px] tracking-[0.28px] w-full" data-node-id="2246:1962">de engajamento na página da campanha</p>
               </div>
               <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1963" data-name="chips + ação">
                 <div className="content-center flex flex-wrap gap-[12px_8px] items-center overflow-clip relative shrink-0 w-full" data-node-id="2246:1964" data-name="chips">
@@ -326,52 +322,34 @@ export default function HomeMobile360() {
           <div className="content-stretch flex flex-col gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1979" data-name="projeto 01">
             <div className="content-stretch flex flex-col items-end relative shrink-0 w-full" data-node-id="2246:1999" data-name="img">
               <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2246:2000" data-name="image">
-                <div className="aspect-[1920/1080] relative shrink-0 w-full" data-node-id="2246:2001" data-name="capa_ct_links 1" />
+                <div className="aspect-[1920/1080] relative shrink-0 w-full" data-node-id="2246:2001" data-name="capa_branding 1" />
               </div>
             </div>
             <div className="content-stretch flex flex-col gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1980" data-name="título + métrica">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start leading-[1.5] overflow-clip relative shrink-0 text-[#232323] w-full" data-node-id="2246:1981" data-name="texto">
-                <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[18px] tracking-[0.36px] w-full" data-node-id="2246:1982">
-                  Canaltech · Hub de links
-                </p>
-                <p className="font-['Sofia_Sans:Light'] font-light relative shrink-0 text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1983">
-                  A página de links deixou de ser alugada e passou a medir a si mesma. Design system, acessibilidade, consentimento e telemetria dentro de um HTML único.
-                </p>
+                <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[18px] tracking-[0.36px] w-full" data-node-id="2246:1982">Podcast Canaltech e CT News · Identidade visual</p>
+                <p className="font-['Sofia_Sans:Light'] font-light relative shrink-0 text-[16px] tracking-[0.32px] w-full" data-node-id="2246:1983">Duas marcas do Canaltech nascidas do mesmo balão. Desenhei à mão o núcleo de cada uma, e a IA, o Claude dentro do Figma via MCP, desdobrou em patterns, social, envelopamento e motion.</p>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[6px] items-end justify-end overflow-clip relative shrink-0 text-[#232323] w-full" data-node-id="2246:1984" data-name="métrica">
-                <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[24px] tracking-[0.48px] w-full" data-node-id="2246:1985">
-                  176
-                </p>
-                <p className="font-['Sofia_Sans:Light'] font-light leading-[1.5] relative shrink-0 text-[14px] tracking-[0.28px] w-full" data-node-id="2246:1986">
-                  asserções automatizadas · 0 dependências
-                </p>
+                <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[24px] tracking-[0.48px] w-full" data-node-id="2246:1985">2</p>
+                <p className="font-['Sofia_Sans:Light'] font-light leading-[1.5] relative shrink-0 text-[14px] tracking-[0.28px] w-full" data-node-id="2246:1986">identidades aprovadas, no ar em 2027</p>
               </div>
               <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full" data-node-id="2246:1987" data-name="chips + ação">
                 <div className="content-center flex flex-wrap gap-[12px_8px] items-center overflow-clip relative shrink-0 w-full" data-node-id="2246:1988" data-name="chips">
                   <div className="bg-[#99928c] content-stretch flex items-start overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="2246:1989" data-name="chip">
-                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[79px]" data-node-id="2246:1990">
-                      Design system
-                    </p>
+                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[79px]" data-node-id="2246:1990">Identidade visual</p>
                   </div>
                   <div className="bg-[#99928c] content-stretch flex items-start overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="2246:1991" data-name="chip">
-                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[12px]" data-node-id="2246:1992">
-                      UI
-                    </p>
+                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[12px]" data-node-id="2246:1992">Patterns</p>
                   </div>
                   <div className="bg-[#99928c] content-stretch flex items-start overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="2246:1993" data-name="chip">
-                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[77px]" data-node-id="2246:1994">
-                      Acessibilidade
-                    </p>
+                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[77px]" data-node-id="2246:1994">Motion</p>
                   </div>
                   <div className="bg-[#99928c] content-stretch flex items-start overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="2246:1995" data-name="chip">
-                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[57px]" data-node-id="2246:1996">
-                      Telemetria
-                    </p>
+                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[57px]" data-node-id="2246:1996">Figma MCP</p>
                   </div>
                   <div className="backdrop-blur-[12px] bg-[#99928c] content-stretch flex items-center overflow-clip px-[12px] py-[8px] relative rounded-[999px] shrink-0" data-node-id="2246:1997" data-name="pill · Bateria">
-                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[56px]" data-node-id="2246:1998">
-                      Front-end
-                    </p>
+                    <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[12px] tracking-[0.24px] w-[56px]" data-node-id="2246:1998">IA</p>
                   </div>
                 </div>
               </div>

@@ -18,13 +18,19 @@ then `python3 build/build.py` (HTML). Developed on branch `claude/tender-fermi-w
 - Canaltech envelopamento (site takeover) sizes: top desktop 768×250, side panels 140×350 (left and right), **top mobile 426×100** (never 320×100). Solid flat background, nothing touching the edges.
 - Social media and takeover pieces are AAA level: light, glow, gradients and contrast in the Canaltech social style; never a simple, plain piece.
 
-## Analytics (apply on the next HTML build, not before)
-GA4 is already on the site (`G-TM34J12CLE`), but there are no custom events yet. On the next build that generates
-or changes case or portfolio HTML, add GA4 events with no extra libraries: a click on the LinkedIn link
-(`click_linkedin`), a click on contact/e-mail (`click_contato`), a click on the CV download button if one exists
-(`download_curriculo`), and on cases a cover video play (`video_capa_play`) and 50%/90% scroll depth. Each event
-includes `page_path` and, on cases, `case` (thumbdrop, nega-nago, jovi…). Erick's request (Dec 2026): know
-how many engaged visitors try to get in touch.
+## Analytics (GA4, done Dec 2026)
+GA4 `G-TM34J12CLE` with custom events in `SITE_JS` (build.py), no extra libraries: `click_linkedin`, `click_contato`
+(copy e-mail / mailto), `download_curriculo` (Drive CV link), and on case pages `video_capa_play` (first play of the
+page's first video, autoplay included) and `scroll_50` / `scroll_90`. Every event carries `page_path`; case pages
+also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
+
+## Site v5 (Dec 2026)
+- Home order: JOVI, Nega Nagô, ThumbDrop, CT em Campo, Branding (Podcast Canaltech + CT News, cover
+  `video/capas/canaltech-branding`, no case page yet so the row has no link). Hub de links page still builds but is off the Home.
+- CT em Campo case v5 mirrors Figma section 4171:98 via `build/v5_transform.py`: media 01-hero, 04-design-system,
+  05-cta-correcao, 07-fluxo-ia, 07-motion, 08-funil (videos in `assets/cases/ct-em-campo/`, posters `-poster.jpg`)
+  and the results static `09-resultado(-en).png` (`build/motion/ct_em_campo/resultado/resultado.py`).
+  Sections: 03 Pesquisa, 04 Sistema, 05 IA, 06 Alcance, 07 Resultado (+63% engagement, +27% purchase clicks, template reused).
 
 ## Motion standard: AAA ("padrão FIFA do motion design")
 Every animation (case covers, case videos, mockups) is made at the highest possible level. Reference:

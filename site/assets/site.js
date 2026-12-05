@@ -65,4 +65,24 @@
     if(mbar&&mhead){mbar.classList.toggle('on',scrollY>mhead.offsetTop+mhead.offsetHeight)}
   }
   window.addEventListener('scroll',onScroll2,{passive:true});onScroll2();
+
+  // GA4 events: contact intent and engagement (page_path on all; case on case pages)
+  var CASE=document.body.getAttribute('data-case')||'';
+  function track(n){if(typeof gtag!=='function')return;var p={page_path:location.pathname};if(CASE)p.case=CASE;gtag('event',n,p)}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf('linkedin.com')>-1)track('click_linkedin');
+    else if(a.hasAttribute('data-copy')||h.indexOf('mailto:')===0)track('click_contato');
+    else if(h.indexOf('drive.google.com')>-1)track('download_curriculo');
+  },true);
+  if(CASE){
+    // the cover video is the first video of each layout (desktop / mobile); count its first play once
+    var played=false;
+    document.querySelectorAll('.view').forEach(function(view){var v=view.querySelector('video');
+      v&&v.addEventListener('play',function(){if(!played){played=true;track('video_capa_play')}})});
+    var marks={50:false,90:false};
+    function depth(){var h=document.documentElement.scrollHeight-innerHeight;if(h<=0)return;var r=scrollY/h*100;
+      [50,90].forEach(function(m){if(!marks[m]&&r>=m){marks[m]=true;track('scroll_'+m)}})}
+    window.addEventListener('scroll',depth,{passive:true});
+  }
 })();
