@@ -5,6 +5,10 @@ then `python3 build/build.py` (HTML). Developed on branch `claude/tender-fermi-w
 `site/` to Hostinger by hand.
 
 ## Standing rules
+- **Never lazy work, in anything.** Everything for Erick is done at a very high level (AAA): plan before
+  executing (storyboard, references, QA), never "speed up" or simplify without redesigning. Goal: show that
+  Erick + Claude Code deliver work of the best possible level. (Dec 2026: the first versions of the branding case
+  motion were rejected as improvised; the approved version came from a written storyboard + the JOVI pipeline.)
 - Never invent facts or numbers. Flag estimates. ("não quero que minta")
 - Never change or delete Figma originals: read-only work or new sections only.
 - No pills or fake buttons, text 12 px minimum, no decoration behind text, never squash logos.
@@ -58,6 +62,7 @@ Principles:
 - ThumbDrop: `assets/home/capas/thumbdrop.mp4` (+ `-en`, same video): AI version with the feed at the end, 11 s.
 - Nega Nagô: `assets/home/capas/nega-nago.mp4` (+ `-en`, same video): frontal phone with lifted components, 9 s.
 - JOVI: `assets/cases/jovi/00-capa.mp4` (+ `-en`, same video; poster `00-capa*.jpg` from 8.3 s): agent → design system → Story / takeover edges / Display → wall of the 30 pieces → "30 peças em 11 min 9 s", 10 s. Script `build/motion/capa_jovi.py`.
+- Canaltech Branding (Podcast + CT News): `assets/cases/canaltech-branding/00-capa.mp4` (+ `-en`; poster from 4.5 s): a dot comes out of the Canaltech balloon and draws its own path → hand-made core (logo, colours, fonts) gives it the brand colour → the AI sparkle catches it, turns 90° and throws it → one dot becomes many and each blooms into a real piece; 8 s loop. Script `build/motion/branding/capa_branding.py` (layers exported from Figma frame "Motion · Origem", portfolio file).
 - Nega Nagô case videos: `assets/cases/nega-nago/02…07` (frontal mockups, PT and EN versions).
 
 ## Podcast Canaltech: approved visual standard (Figma page 7:2)
