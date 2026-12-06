@@ -18,6 +18,12 @@ then `python3 build/build.py` (HTML). Developed on branch `claude/tender-fermi-w
 - Canaltech envelopamento (site takeover) sizes: top desktop 768×250, side panels 140×350 (left and right), **top mobile 426×100** (never 320×100). Solid flat background, nothing touching the edges.
 - Social media and takeover pieces are AAA level: light, glow, gradients and contrast in the Canaltech social style; never a simple, plain piece.
 
+## Pending fixes for the next HTML update
+- **Home "about me" text cut off in EN (desktop), flagged by Erick Dec 2026:** the hero block `2230:7616` in `build/src/fig/d_home.jsx`
+  has a fixed `h-[677px]` + `overflow-clip`; the EN paragraph (`2230:7637`, longer than the PT one) passes the height and the last line
+  ("…including where AI decided nothing.") is clipped against the divider. Fix: let the height hug the content (min-height
+  instead of a fixed height, or no clip) and check PT/EN × desktop/mobile with no cut-off text. Never cut text in any language.
+
 ## Analytics (GA4, done Dec 2026)
 GA4 `G-TM34J12CLE` with custom events in `SITE_JS` (build.py), no extra libraries: `click_linkedin`, `click_contato`
 (copy e-mail / mailto), `download_curriculo` (Drive CV link), and on case pages `video_capa_play` (first play of the
