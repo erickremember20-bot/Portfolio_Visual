@@ -59,7 +59,7 @@ export default function CaseCtEmCampoV3Mobile360() {
             <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[#675d54] w-full" data-node-id="2247:2370">
               Sobre os números.
             </p>
-            <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#232323] w-full" data-node-id="2247:2371">Campanha entregue e publicada. Os números de resultado, +63% de engajamento e +27% nos cliques para concluir a compra, vêm da página da campanha e estão na seção 07. O resto é medido no produto: contraste, tokens, escopo e prazo.</p>
+            <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#232323] w-full" data-node-id="2247:2371">Campanha entregue e publicada. Os números de resultado vêm da página da campanha e estão na seção 07: as pessoas ficaram 63% mais tempo na página, e quem já chegou decidido concluiu a compra 27% mais rápido. O resto é medido no produto: contraste, tokens, escopo e prazo.</p>
           </div>
         </div>
         <div className="[word-break:break-word] bg-[#f3f0eb] border border-[#d0cdca] border-solid content-stretch flex flex-col items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2247:2372" data-name="disciplinas">
@@ -369,7 +369,7 @@ export default function CaseCtEmCampoV3Mobile360() {
       <div className="[word-break:break-word] content-stretch flex flex-col gap-[32px] items-start overflow-clip pt-[32px] relative shrink-0 w-full" data-node-id="2247:2493" data-name="07 · Resultado">
         <div className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2247:2494" data-name="cabeçalho">
           <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] uppercase w-full" data-node-id="2247:2495">07 · RESULTADO</p>
-          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#232323] text-[24px] tracking-[0.48px] w-full" data-node-id="2247:2496">Mais engajamento, mais cliques na compra, e um esqueleto que ficou.</p>
+          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#232323] text-[24px] tracking-[0.48px] w-full" data-node-id="2247:2496">Mais tempo na página, compra mais rápida, e um esqueleto que ficou.</p>
           <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="2247:2497">Os dois primeiros números vêm da página da campanha. O terceiro resultado não é número: o wireframe da página virou o template de outras campanhas especiais do Canaltech.</p>
         </div>
 <div className="bg-[#675d54] content-stretch flex flex-col h-[159px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="R2247:2474" data-name="[mockup] o resultado · números e o wireframe reaproveitado">
@@ -416,7 +416,7 @@ export default function CaseCtEmCampoV3Mobile360() {
           <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[#a39383] text-[18px] tracking-[0.36px] w-full" data-node-id="2247:2513">
             570 mil+ seguidores · 400 mil+ membros · R$ 0 em mídia paga.
           </p>
-          <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] w-full" data-node-id="2247:2514">São audiências: o tamanho dos canais onde a campanha circulou, não quantas pessoas compraram. O que a página mediu está acima, +63% de engajamento e +27% nos cliques para concluir a compra. E o resultado interno: o esqueleto da página passou a ser reaproveitado em outras campanhas especiais do Canaltech. Deixou de ser peça pontual e virou produto.</p>
+          <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] w-full" data-node-id="2247:2514">São audiências: o tamanho dos canais onde a campanha circulou, não quantas pessoas compraram. O que a página mediu está acima: o tempo médio na página subiu 63%, de cerca de 51 s, e quem já chegou decidido comprou 27% mais rápido, contra 42 s antes. E o resultado interno: o esqueleto da página passou a ser reaproveitado em outras campanhas especiais do Canaltech. Deixou de ser peça pontual e virou produto.</p>
         </div>
         <div className="bg-[#232323] content-stretch flex flex-col gap-[16px] items-start leading-[1.5] overflow-clip px-[20px] py-[36px] relative rounded-[12px] shrink-0 w-full" data-node-id="2247:2515" data-name="card">
           <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[#a39383] text-[18px] tracking-[0.36px] w-full" data-node-id="2247:2516">
@@ -476,7 +476,7 @@ export default function CaseCtEmCampoV3Mobile360() {
           </p>
         </div>
         <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[32px] tracking-[0.64px] w-full" data-node-id="2247:2549">Desenho, prototipo com IA e digo o que não deu certo.</p>
-        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#d0cdca] text-[18px] tracking-[0.36px] w-full" data-node-id="2247:2550">Treze anos de design, cinco deles no Canaltech entre design system, marketing e comercial. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.</p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#d0cdca] text-[18px] tracking-[0.36px] w-full" data-node-id="2247:2550">Treze anos de design, cinco deles no Canaltech entre design system, marketing, comercial, vídeo e jornalismo. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.</p>
         <div className="content-start flex flex-wrap gap-[12px] items-start overflow-clip pt-[22px] relative shrink-0 w-full" data-node-id="2247:2551" data-name="ações">
           <div className="bg-[#fbf7f4] content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="2247:2552" data-name="botão">
             <div className="relative shrink-0 size-[24px]" data-node-id="2247:2553" data-name="Copy">

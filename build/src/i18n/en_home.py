@@ -13,8 +13,8 @@ T = {
     'Arraste para ver a imagem inteira': 'Drag to see the whole image',
     'Disponível para trabalhar': 'Available for work',
     'Desenho, escrevo o código e digo o que não deu certo.': 'I design, I write the code, and I tell you what didn’t work.',
-    'Treze anos de design, cinco deles no Canaltech entre design system, marketing e comercial. Se você tem uma superfície que precisa sair pronta e medida, e não especificada, me chama.':
-        'Thirteen years in design, five of them at Canaltech across design systems, marketing and sales. If you have a surface that needs to ship finished and measured, not just specified, get in touch.',
+    'Treze anos de design, cinco deles no Canaltech entre design system, marketing, comercial, vídeo e jornalismo. Se você tem uma superfície que precisa sair pronta e medida, e não especificada, me chama.':
+        'Thirteen years in design, five of them at Canaltech across design systems, marketing, sales, video and journalism. If you have a surface that needs to ship finished and measured, not just specified, get in touch.',
     'Copiar e-mail': 'Copy email',
     'Ver o currículo': 'View résumé',
     'Ver Currículo': 'View Résumé',
@@ -143,8 +143,8 @@ T = {
     'Treze anos de design. Marca, campanha, produto, design system e front-end na mesma entrega, com IA no meio do processo.':
         'Thirteen years in design. Brand, campaign, product, design system and front-end in the same delivery, with AI in the middle of the process.',
     # v5 (Dec 2026)
-    'de engajamento na página da campanha':
-        'more engagement on the campaign page',
+    'mais tempo na página da campanha':
+        'more time on the campaign page',
     'Podcast Canaltech e CT News · Identidade visual':
         'Podcast Canaltech and CT News · Visual identity',
     'Duas marcas do Canaltech nascidas do mesmo balão. Desenhei à mão o núcleo de cada uma, e a IA, o Claude dentro do Figma via MCP, desdobrou em patterns, social, envelopamento e motion.':

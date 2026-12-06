@@ -638,7 +638,7 @@ export default function CaseNegaNagoV3Desktop1400() {
           </p>
         </div>
         <p className="[word-break:break-word] font-['Sofia_Sans:ExtraBold'] font-extrabold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[64px] tracking-[1.28px] w-[820px]" data-node-id="2230:7372">Desenho, prototipo com IA e digo o que não deu certo.</p>
-        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#d0cdca] text-[20px] tracking-[0.4px] w-[700px]" data-node-id="2230:7373">Treze anos de design, cinco deles no Canaltech entre design system, marketing e comercial. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.</p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#d0cdca] text-[20px] tracking-[0.4px] w-[700px]" data-node-id="2230:7373">Treze anos de design, cinco deles no Canaltech entre design system, marketing, comercial, vídeo e jornalismo. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.</p>
         <div className="content-stretch flex gap-[12px] items-start overflow-clip pt-[22px] relative shrink-0 w-full" data-node-id="2230:7374" data-name="ações">
           <div className="bg-[#fbf7f4] content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="2230:7375" data-name="botão">
             <div className="relative shrink-0 size-[24px]" data-node-id="2230:7376" data-name="Copy">

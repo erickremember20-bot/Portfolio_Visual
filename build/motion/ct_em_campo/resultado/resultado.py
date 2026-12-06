@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """CT em Campo case, 07 · Resultado static (2320x1306, shown at 1160 wide).
-Left: the numbers Erick reported (+63% page engagement, +27% purchase-completion clicks) and the template reuse.
+Left: the numbers Erick reported (+63% time on the campaign page, purchase completed 27% faster) and the template reuse.
 Right: the real wireframe (project Figma, page 'Landing VIP — Wireframe', frame 11:20) next to the final page.
 Usage: resultado.py <wireframe_desktop.png> <out.png> [en]"""
 import sys, os
@@ -76,16 +76,19 @@ X = 120
 d.text((X, 96), 'RESULTADO' if not EN else 'RESULTS', font=font('Barlow-SemiBold.ttf', 32), fill=MUTED)
 big = font('BarlowCondensed-ExtraBold.ttf', 200)
 lbl = font('Barlow-Regular.ttf', 40)
+sm_lbl = font('Barlow-Regular.ttf', 32)
 def stat(y0, num, line1, line2):
     d.text((X - 6, y0), num, font=big, fill=WHITE)
     d.text((X, y0 + 222), line1, font=lbl, fill=WHITE)
-    d.text((X, y0 + 274), line2, font=lbl, fill=MUTED)
+    d.text((X, y0 + 276), line2, font=sm_lbl, fill=MUTED)
+# Erick's numbers (Dec 2026): average time on the campaign page went up 63% (before: about 51 s);
+# visitors who arrived already decided completed the purchase 27% faster (before: 42 s on average)
 if not EN:
-    stat(150, '+63%', 'de engajamento na página', 'da campanha')
-    stat(494, '+27%', 'nos cliques para concluir', 'a compra')
+    stat(150, '+63%', 'mais tempo na página da campanha', 'média anterior: cerca de 51 s')
+    stat(494, '27%', 'mais rápido para concluir a compra', 'quem já chegou decidido · antes, 42 s')
 else:
-    stat(150, '+63%', 'engagement on the', 'campaign page')
-    stat(494, '+27%', 'in clicks to complete', 'the purchase')
+    stat(150, '+63%', 'more time on the campaign page', 'previous average: about 51 s')
+    stat(494, '27%', 'faster to complete the purchase', 'visitors who arrived decided · before, 42 s')
 d.line((X, 866, X + 640, 866), fill=(60, 78, 140), width=2)
 d.text((X, 896), 'O template virou padrão' if not EN else 'The template became the standard', font=font('Barlow-Bold.ttf', 44), fill=YEL)
 sub = font('Barlow-Regular.ttf', 32)

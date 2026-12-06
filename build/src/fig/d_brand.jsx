@@ -171,7 +171,7 @@ export default function CaseCanaltechBrandingV4Desktop1400() {
             Um podcast grande e um canal parado.
           </p>
           <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[18px] tracking-[0.36px] w-[820px]" data-node-id="4133:134">
-            O Podcast Canaltech já tinha público e precisava de um visual à altura. O CT News estava largado e volta como canal de notícias no YouTube. As duas precisavam parecer da mesma casa sem virar cópia uma da outra.
+            As duas marcas foram pedidos do time de jornalismo do Canaltech. O Podcast Canaltech já tinha público e precisava de um visual à altura. O CT News estava largado e volta como canal de notícias no YouTube. As duas precisavam parecer da mesma casa sem virar cópia uma da outra.
           </p>
         </div>
         <div className="content-stretch flex gap-[12px] items-start overflow-clip relative shrink-0 w-full" data-node-id="4133:135" data-name="números">
@@ -597,7 +597,7 @@ export default function CaseCanaltechBrandingV4Desktop1400() {
           Desenho, prototipo com IA e digo o que não deu certo.
         </p>
         <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#d0cdca] text-[20px] tracking-[0.4px] w-[700px]" data-node-id="4133:282">
-          Treze anos de design, cinco deles no Canaltech entre design system, marketing e comercial. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.
+          Treze anos de design, cinco deles no Canaltech entre design system, marketing, comercial, vídeo e jornalismo. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.
         </p>
         <div className="content-stretch flex gap-[12px] items-start overflow-clip pt-[22px] relative shrink-0 w-full" data-node-id="4133:283" data-name="ações">
           <div className="bg-[#fbf7f4] content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="4133:284" data-name="botão">

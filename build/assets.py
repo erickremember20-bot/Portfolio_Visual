@@ -111,6 +111,8 @@ def main():
     c = os.path.join(A, 'cases/canaltech-branding')
     for base in ('06-motion-podcast', '06-motion-ctnews', '07-patterns'):
         video(os.path.join(c, base + '.mp4'), os.path.join(OUT, 'video/canaltech-branding', base), 1920, 23, os.path.join(c, base + '.png'))
+    # 02 · origem: the approved Branding cover (Motion · Origem flow) plays in place of the static flow
+    video(os.path.join(c, '00-capa.mp4'), os.path.join(OUT, 'video/canaltech-branding', '02-origem'), 1920, 20, os.path.join(c, '00-capa.jpg'))
     # JOVI: looping animations (desktop + vertical mobile versions), each with its own poster
     j = os.path.join(A, 'cases/jovi')
     for f in sorted(os.listdir(j)):

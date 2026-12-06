@@ -102,8 +102,8 @@ T = {
         'REAL PROJECT · DESIGN SYSTEM, AI AND MOTION · 15 DAYS, SOLO',
     'a página da campanha · notebook e celular':
         'the campaign page · laptop and phone',
-    'Campanha entregue e publicada. Os números de resultado, +63% de engajamento e +27% nos cliques para concluir a compra, vêm da página da campanha e estão na seção 07. O resto é medido no produto: contraste, tokens, escopo e prazo.':
-        'Campaign delivered and published. The results, +63% engagement and +27% in clicks to complete the purchase, come from the campaign page and are in section 07. The rest is measured in the product: contrast, tokens, scope and deadline.',
+    'Campanha entregue e publicada. Os números de resultado vêm da página da campanha e estão na seção 07: as pessoas ficaram 63% mais tempo na página, e quem já chegou decidido concluiu a compra 27% mais rápido. O resto é medido no produto: contraste, tokens, escopo e prazo.':
+        'Campaign delivered and published. The results come from the campaign page and are in section 07: people stayed 63% longer on the page, and visitors who arrived already decided completed the purchase 27% faster. The rest is measured in the product: contrast, tokens, scope and deadline.',
     'Claude ⇄ Higgsfield via MCP':
         'Claude ⇄ Higgsfield via MCP',
     'Photoshop · After Effects':
@@ -132,16 +132,16 @@ T = {
         'With no media budget, what brings someone to the product is recognition. The real path went from the story to the WhatsApp community of 400k+ members, and from there to the exclusive page.',
     'o caminho real · story, comunidade no WhatsApp, página exclusiva':
         'the real path · story, WhatsApp community, exclusive page',
-    'Mais engajamento, mais cliques na compra, e um esqueleto que ficou.':
-        'More engagement, more purchase clicks, and a skeleton that stayed.',
+    'Mais tempo na página, compra mais rápida, e um esqueleto que ficou.':
+        'More time on the page, a faster purchase, and a skeleton that stayed.',
     'Os dois primeiros números vêm da página da campanha. O terceiro resultado não é número: o wireframe da página virou o template de outras campanhas especiais do Canaltech.':
         'The first two numbers come from the campaign page. The third result isn’t a number: the page wireframe became the template for other Canaltech special campaigns.',
     'o resultado · números e o wireframe reaproveitado':
         'the result · numbers and the reused wireframe',
     'ALCANCE':
         'REACH',
-    'São audiências: o tamanho dos canais onde a campanha circulou, não quantas pessoas compraram. O que a página mediu está acima, +63% de engajamento e +27% nos cliques para concluir a compra. E o resultado interno: o esqueleto da página passou a ser reaproveitado em outras campanhas especiais do Canaltech. Deixou de ser peça pontual e virou produto.':
-        'These are audiences: the size of the channels the campaign ran through, not how many people bought. What the page measured is above, +63% engagement and +27% in clicks to complete the purchase. And the internal result: the page skeleton started being reused in other Canaltech special campaigns. It stopped being a one-off piece and became a product.',
+    'São audiências: o tamanho dos canais onde a campanha circulou, não quantas pessoas compraram. O que a página mediu está acima: o tempo médio na página subiu 63%, de cerca de 51 s, e quem já chegou decidido comprou 27% mais rápido, contra 42 s antes. E o resultado interno: o esqueleto da página passou a ser reaproveitado em outras campanhas especiais do Canaltech. Deixou de ser peça pontual e virou produto.':
+        'These are audiences: the size of the channels the campaign ran through, not how many people bought. What the page measured is above: average time on the page went up 63%, from about 51 s, and visitors who arrived already decided bought 27% faster, against 42 s before. And the internal result: the page skeleton started being reused in other Canaltech special campaigns. It stopped being a one-off piece and became a product.',
     'A contagem regressiva é da campanha, não do estoque do parceiro. E a geração das imagens é assistida por IA: isso está escrito aqui e não no produto, então quem chega pela campanha não tem como saber. É uma correção de uma linha e devia estar lá.':
         'The countdown belongs to the campaign, not the partner’s stock. And the image generation is AI-assisted: that’s written here and not in the product, so people arriving from the campaign have no way to know. It’s a one-line fix and it should be there.',
 }

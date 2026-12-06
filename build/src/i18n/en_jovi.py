@@ -8,11 +8,13 @@ T = {
         'Senior Product Designer. Thirteen years in design: product, design systems and campaigns at scale, with AI skills inside the workflow.',
     'Desenho produto, campanha e design system em escala — e uso IA para prototipar em código e tirar o trabalho repetitivo do time.':
         'I design products, campaigns and design systems at scale — and use AI to prototype in code and take repetitive work off the team.',
-    'Treze anos de design. Comecei em direção de arte, passei por marca, campanha, produto e design system — e hoje faço tudo isso na mesma entrega. Também construo as ferramentas de IA do time: skills para agentes como o Claude Code, ligadas ao Figma via MCP e ao nosso design system. Os cinco cases abaixo estão documentados de ponta a ponta, inclusive onde a IA não decidiu nada.':
-        'Thirteen years in design. I started in art direction and moved through brand, campaign, product and design systems — and today I do all of it in the same delivery. I also build the team’s AI tools: skills for agents like Claude Code, connected to Figma via MCP and to our design system. The five case studies below are documented end to end, including where AI decided nothing.',
+    'Treze anos de design. Comecei em direção de arte, passei por marca, campanha, produto e design system — e hoje faço tudo isso na mesma entrega, ao lado dos times de marketing, comercial, vídeo e jornalismo. Também construo as ferramentas de IA do time: skills para agentes como o Claude Code, ligadas via MCP ao Figma, ao Higgsfield e ao nosso design system. Os cinco cases abaixo estão documentados de ponta a ponta, inclusive onde a IA não decidiu nada.':
+        'Thirteen years in design. I started in art direction and moved through brand, campaign, product and design systems — and today I do all of it in the same delivery, alongside the marketing, sales, video and journalism teams. I also build the team’s AI tools: skills for agents like Claude Code, connected via MCP to Figma, Higgsfield and our design system. The five case studies below are documented end to end, including where AI decided nothing.',
     'Tokens, variantes e estados documentados': 'Tokens, variants and documented states',
     'IA aplicada': 'Applied AI',
-    'Skills e agentes de IA ligados ao Figma via MCP': 'AI skills and agents connected to Figma via MCP',
+    'Skills e agentes de IA ligados ao Figma e ao Higgsfield via MCP': 'AI skills and agents connected to Figma and Higgsfield via MCP',
+    'Motion': 'Motion',
+    'Figma Motion, motion graphics e vídeo com IA': 'Figma Motion, motion graphics and AI video',
     'Marca e campanha': 'Brand and campaign',
     'Identidade, conceito e desdobramento por canal': 'Identity, concept and rollout per channel',
     'Protótipo em código': 'Prototyping in code',
@@ -30,8 +32,8 @@ T = {
     'Prototipagem com IA': 'Prototyping with AI',
     'Skills de IA': 'AI skills',
     'Desenho, prototipo com IA e digo o que não deu certo.': 'I design, I prototype with AI, and I tell you what didn’t work.',
-    'Treze anos de design, cinco deles no Canaltech entre design system, marketing e comercial. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.':
-        'Thirteen years in design, five of them at Canaltech across design systems, marketing and sales. If you have a product to design or a workflow that needs to scale with AI, get in touch.',
+    'Treze anos de design, cinco deles no Canaltech entre design system, marketing, comercial, vídeo e jornalismo. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.':
+        'Thirteen years in design, five of them at Canaltech across design systems, marketing, sales, video and journalism. If you have a product to design or a workflow that needs to scale with AI, get in touch.',
     'e protótipo em código': 'and prototyping in code',
     'Uma skill de IA que desdobra campanhas inteiras dentro do Figma, via MCP e com o design system. 30 peças em 11 minutos, aprovadas sem ajuste.':
         'An AI skill that rolls out full campaigns inside Figma, via MCP and with the design system. 30 pieces in 11 minutes, approved with no changes.',

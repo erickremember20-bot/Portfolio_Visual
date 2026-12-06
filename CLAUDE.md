@@ -35,7 +35,13 @@ also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
 - CT em Campo case v5 mirrors Figma section 4171:98 via `build/v5_transform.py`: media 01-hero, 04-design-system,
   05-cta-correcao, 07-fluxo-ia, 07-motion, 08-funil (videos in `assets/cases/ct-em-campo/`, posters `-poster.jpg`)
   and the results static `09-resultado(-en).png` (`build/motion/ct_em_campo/resultado/resultado.py`).
-  Sections: 03 Pesquisa, 04 Sistema, 05 IA, 06 Alcance, 07 Resultado (+63% engagement, +27% purchase clicks, template reused).
+  Sections: 03 Pesquisa, 04 Sistema, 05 IA, 06 Alcance, 07 Resultado (template reused). **Numbers, exact meaning (Erick, Dec 2026):**
+  +63% = average time on the campaign page (before: about 51 s); 27% = visitors who arrived already decided completed the
+  purchase 27% faster (before: 42 s on average). Never call them "engagement" or "clicks".
+- Branding case slot `02-origem` plays the approved cover (`video/canaltech-branding/02-origem.mp4`, from `00-capa.mp4`).
+- Home skills row (6 cards): Produto, Design system, IA aplicada (Figma + Higgsfield via MCP), Marca e campanha, Motion, Protótipo em código.
+- Erick works alongside marketing, sales (comercial), video and **journalism**; Podcast Canaltech and CT News were requests from the journalism team.
+- CV: base in `cv/base_cv.py` → `cv/out/Erick_Teixeira_CV_Base_{PT,EN}.pdf` (2 pages each; `node cv/render.js`).
 
 ## Motion standard: AAA ("padrão FIFA do motion design")
 Every animation (case covers, case videos, mockups) is made at the highest possible level. Reference:

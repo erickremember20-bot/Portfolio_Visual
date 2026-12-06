@@ -46,8 +46,8 @@ T = {
         '01 · THE CHALLENGE',
     'Um podcast grande e um canal parado.':
         'A big podcast and a stalled channel.',
-    'O Podcast Canaltech já tinha público e precisava de um visual à altura. O CT News estava largado e volta como canal de notícias no YouTube. As duas precisavam parecer da mesma casa sem virar cópia uma da outra.':
-        'Podcast Canaltech already had an audience and needed visuals to match. CT News had been abandoned and is coming back as a news channel on YouTube. Both had to look like they came from the same house without becoming copies of each other.',
+    'As duas marcas foram pedidos do time de jornalismo do Canaltech. O Podcast Canaltech já tinha público e precisava de um visual à altura. O CT News estava largado e volta como canal de notícias no YouTube. As duas precisavam parecer da mesma casa sem virar cópia uma da outra.':
+        'Both brands were requests from Canaltech’s journalism team. Podcast Canaltech already had an audience and needed visuals to match. CT News had been abandoned and is coming back as a news channel on YouTube. Both had to look like they came from the same house without becoming copies of each other.',
     'marcas de áudio e vídeo do Canaltech, redesenhadas':
         'Canaltech audio and video brands, redesigned',
     'balão do Canaltech, presente nas duas':
