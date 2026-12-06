@@ -78,6 +78,7 @@ IMAGES = {
     'card---wireframe': 'img/nega-nago/06-wireframe.webp',
     'card---prototype': 'img/nega-nago/07-prototype.webp',
     'card - design system': 'img/nega-nago/08-design-system.webp',
+    'card - construcao': 'img/nega-nago/12-construcao.webp',
     'neganagofluxoimagensia16x9-6': 'img/nega-nago/09-imagens-catalogo.webp',
     'card - restricao decisao - nega': 'img/nega-nago/10-restricao-decisao.webp',
     'card - personas - nega': 'img/nega-nago/11-personas.webp',

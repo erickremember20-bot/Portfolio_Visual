@@ -274,7 +274,7 @@ def code_window(img, t, url_n, out_k):
         put_text(img, cmd[:typed(t, .65, 1.15, cmd)], ex + 58, ey + 40, 15, CREAM, a_cmd, MONO)
         arg = '1.2 Produto — Mobile 360'
         put_text(img, arg[:typed(t, 1.1, 1.45, arg)], ex + 58, ey + 62, 14, MUTED, a_cmd, MONO)
-        if t > 2.05: put_text(img, '✓', ex + 290, ey + 40, 16, MINT, a_cmd * seg(t, 2.05, 2.2), 'Barlow-SemiBold.ttf')
+        if t > 2.05: put_text(img, '✓', ex + 290, ey + 40, 16, MINT, a_cmd * seg(t, 2.05, 2.2), MONOB)
     # CSS, typed block by block; scrolls away for the QA log
     scroll = 260 * sm(seg(t, 8.6, 9.1))
     a_css = (1 - sm(seg(t, 8.7, 9.0))) * (1 - out_k)

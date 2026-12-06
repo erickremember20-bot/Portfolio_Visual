@@ -7,6 +7,7 @@ const imgCardRestricaoDecisaoNega = "https://www.figma.com/api/mcp/asset/018f6db
 const imgCardWireframe1 = "https://www.figma.com/api/mcp/asset/8efb4893-6a71-4442-ad7f-c10dc33a8d91.png";
 const imgCardPrototype1 = "https://www.figma.com/api/mcp/asset/b8386103-bd6f-45a2-876c-680265c17b57.png";
 const imgCardPersonasNega = "https://www.figma.com/api/mcp/asset/3dd8cec5-ee40-4fc4-9d65-3ea66841cfbf.png";
+const imgCardConstrucao1 = "construcao.png";
 const imgCardDesignSystem1 = "https://www.figma.com/api/mcp/asset/f97417e6-9fc2-4e67-9461-030d0e02b9d1.png";
 const imgNeganagofluxoimagensia16X961 = "https://www.figma.com/api/mcp/asset/8b741934-60d2-4bc7-befe-4b5f68ecfe5c.png";
 const imgFigmaIcon1 = "https://www.figma.com/api/mcp/asset/63b00932-7fb1-4f04-8ea4-55b02ec0ac09.svg";
@@ -471,6 +472,19 @@ export default function CaseNegaNagoV3Mobile360() {
           <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] w-full" data-node-id="2247:2043">
             Uma suíte em Playwright abre o protótipo nos dois breakpoints e lê o valor computado de cada gap, largura e altura. Quatro erros que pareciam certos na tela apareceram assim. Dois deles: no grid do catálogo, o nome mais longo esticava a própria coluna e espremia as vizinhas — na tela passava por diferença de foto, era o track dimensionado pelo conteúdo; e o bloco de endereço recebia o atributo hidden corretamente, mas a classe ganhava do padrão do navegador e ele continuava visível — uma linha consertou outros três lugares que estavam quebrados em silêncio.
           </p>
+        </div>
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full" data-node-id="4194:47" data-name="construção · do Figma ao ar">
+          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#232323] text-[18px] tracking-[0.36px] w-full" data-node-id="4194:48">
+            Do Figma ao ar, pelo MCP.
+          </p>
+          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="4194:49">
+            Cada tela sai do Figma pelo MCP, o Claude Code constrói em HTML e CSS, a suíte confere contra o Figma e só então vai ao ar.
+          </p>
+          <div className="bg-[#d0cdca] content-stretch flex flex-col aspect-[336/189] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="4194:50" data-name="[vídeo] construção · Figma → MCP → código → QA → no ar">
+            <div className="aspect-[336/189] w-full relative shrink-0" data-node-id="4194:51" data-name="card - construcao 1">
+              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardConstrucao1} />
+            </div>
+          </div>
         </div>
       </div>
       <div className="content-stretch flex flex-col gap-[32px] items-start overflow-clip pt-[32px] relative shrink-0 w-full" data-node-id="2247:2044" data-name="06 · Imagens">

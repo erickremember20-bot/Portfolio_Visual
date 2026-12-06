@@ -919,7 +919,14 @@ e em operação" x="20" y="52" width="192" height="42" />
       <frame id="2230:7304" name="[mockup] o design system · componentes e variantes" x="0" y="485" width="1160" height="520">
         <rounded-rectangle id="2230:7305" name="card - design system 1" x="0" y="0" width="1160" height="653" />
       </frame>
-      <frame id="2230:7306" name="card" x="0" y="1053" width="1160" height="206">
+            <frame id="4194:42" name="construção · do Figma ao ar" x="0" y="1307" width="1160" height="731">
+        <text id="4194:43" name="Do Figma ao ar" x="0" y="0" width="1160" height="22" />
+        <text id="4194:44" name="linha" x="0" y="38" width="1160" height="24" />
+        <frame id="4194:45" name="[vídeo] construção" x="0" y="78" width="1160" height="653">
+          <rounded-rectangle id="4194:46" name="card - construcao 1" x="0" y="0" width="1160" height="653" />
+        </frame>
+      </frame>
+<frame id="2230:7306" name="card" x="0" y="1053" width="1160" height="206">
         <text id="2230:7307" name="Comparei o código contra o Figma por medição, não a olho." x="40" y="36" width="1080" height="22" />
         <text id="2230:7308" name="Uma suíte em Playwright abre o protótipo nos dois breakpoint" x="40" y="74" width="1080" height="96" />
       </frame>
@@ -2570,7 +2577,14 @@ e em operação" x="20" y="52" width="296" height="42" />
       <frame id="2247:2039" name="[mockup] o design system · componentes e variantes" x="0" y="701" width="336" height="151">
         <rounded-rectangle id="2247:2040" name="card - design system 1" x="0" y="0" width="336" height="189" />
       </frame>
-      <frame id="2247:2041" name="card" x="0" y="884" width="336" height="502">
+            <frame id="4194:47" name="construção · do Figma ao ar" x="0" y="1418" width="336" height="305">
+        <text id="4194:48" name="Do Figma ao ar" x="0" y="0" width="336" height="20" />
+        <text id="4194:49" name="linha" x="0" y="32" width="336" height="72" />
+        <frame id="4194:50" name="[vídeo] construção" x="0" y="116" width="336" height="189">
+          <rounded-rectangle id="4194:51" name="card - construcao 1" x="0" y="0" width="336" height="189" />
+        </frame>
+      </frame>
+<frame id="2247:2041" name="card" x="0" y="884" width="336" height="502">
         <text id="2247:2042" name="Comparei o código contra o Figma por medição, não a olho." x="20" y="36" width="296" height="54" />
         <text id="2247:2043" name="Uma suíte em Playwright abre o protótipo nos dois breakpoint" x="20" y="106" width="296" height="360" />
       </frame>

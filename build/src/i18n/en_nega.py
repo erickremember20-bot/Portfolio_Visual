@@ -116,6 +116,9 @@ T = {
     'as 46 imagens, depois da conversão para WebP': 'the 46 images, after conversion to WebP',
     'o design system · componentes e variantes': 'the design system · components and variants',
     'Comparei o código contra o Figma por medição, não a olho.': 'I compared the code against Figma by measurement, not by eye.',
+    'construção · Figma → MCP → código → QA → no ar': 'build · Figma → MCP → code → QA → live',
+    'Do Figma ao ar, pelo MCP.': 'From Figma to live, through MCP.',
+    'Cada tela sai do Figma pelo MCP, o Claude Code constrói em HTML e CSS, a suíte confere contra o Figma e só então vai ao ar.': 'Each screen leaves Figma through MCP, Claude Code builds it in HTML and CSS, the suite checks it against Figma, and only then does it go live.',
     'Uma suíte em Playwright abre o protótipo nos dois breakpoints e lê o valor computado de cada gap, largura e altura. Quatro erros que pareciam certos na tela apareceram assim. Dois deles: no grid do catálogo, o nome mais longo esticava a própria coluna e espremia as vizinhas — na tela passava por diferença de foto, era o track dimensionado pelo conteúdo; e o bloco de endereço recebia o atributo hidden corretamente, mas a classe ganhava do padrão do navegador e ele continuava visível — uma linha consertou outros três lugares que estavam quebrados em silêncio.':
         'A Playwright suite opens the prototype at both breakpoints and reads the computed value of every gap, width and height. Four bugs that looked right on screen surfaced this way. Two of them: in the catalog grid, the longest name stretched its own column and squeezed its neighbors — on screen it passed for a difference in photos, but it was the track sized by content; and the address block received the hidden attribute correctly, but the class beat the browser default and it stayed visible — one line fixed three other places that were silently broken.',
     '06 · CATÁLOGO DE IMAGENS': '06 · IMAGE CATALOG',

@@ -87,6 +87,15 @@ Principles:
   - Nega Nagô `08-design-system(-en).mp4` "Do token à tela", 12 s loop: opt and button lift and fan into their real states with token tags → three screens pulse where `--terracota` is used. Script `build/motion/nega_ds/ds_nega.py` (+ `cap.js`, Playwright 360×780 DPR 3, never clicks Zap). The opt's Pressed state equals Hover, so it is left out.
   - ThumbDrop `02-quatro-estados.mp4` "Um canvas, quatro estados", 16 s loop: the real panel walks through steps 1→4 (AI ring + blade, slider sweep, frame drawing itself) → grid of the 4 states. Script `build/motion/thumbdrop/quatro_estados.py`.
   - ThumbDrop `04-biblioteca(-en).mp4` "A biblioteca vira o produto", 12 s loop: 13 components from the real library (Trilha / Moldura / Créditos / Botões) fly into the empty editor. Script `build/motion/thumbdrop/biblioteca.py`.
+- **Build animations ("Figma → MCP → código"), one per coded case. Standard character: the approved orange pixel robot**
+  (from the JOVI LinkedIn post, `#D57657`, white square eyes, 4 legs) as a programmer: yellow headset instead of the hard hat,
+  laptop with `</>`, code bits flying while it types, magnifier for QA. Approved layout: Figma window left (real frame + real
+  layer names), code window right (editor with the site's real CSS + preview page), robot walking along the floor between them,
+  MCP dotted path; story Figma read → blocks one by one (copy → pixels → laptop → pixels → page) → QA (Figma over code,
+  difference goes black, real measurements) → live (page → phone, real tap) → pixels back, loop.
+  - Nega Nagô `12-construcao(-en).mp4` (approved Dec 2026), 14 s: frame `415:514` of Nega_Nago_Final, 24/24 measurements
+    Figma × site, tap on Long Bob (total R$ 340,00). Scripts `build/motion/nega_build/` (`cap.js`, `build_nega.py`). On the case
+    it is a short block after the measurement card in 05 ("Do Figma ao ar, pelo MCP.", Figma 4194:42 / mobile 4194:47).
 - Canaltech Branding, section 06 · Motion (mobile takeover 426×100, made **natively in Figma Motion** via MCP; approved Dec 2026):
   - Podcast `06-motion-podcast.mp4` (+ `-en`, poster `.jpg`), 10 s loop, Podcast file frame `84:25183` ("v2"): LEDs → episode photo, headline letter by letter **with no glow** (white→ice gradient), horizontal push to the logo screen, PODCAST/CANALTECH letter by letter, the symbol's VU acting as an equalizer. (v1 with glow, `77:25183`, was rejected.)
   - CT News `06-motion-ctnews.mp4` (+ `-en`, poster `.jpg`), 7.2 s loop, CT News file frame `91:54`: seal stamped, balloon types, NEWS box opens, letters stamped one by one, headline letter by letter.
