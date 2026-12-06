@@ -1,3 +1,4 @@
+const imgCardConstrucaoCt1 = "assets/construcao.png";
 const imgCardHeroCtEmCampo1 = "https://www.figma.com/api/mcp/asset/1136c418-7d30-41d9-8707-ca2910a52343.png";
 const imgCardAntes1 = "https://www.figma.com/api/mcp/asset/e0908e2f-e24a-48f6-89bf-264044d5e7f4.png";
 const imgCardDepois1 = "https://www.figma.com/api/mcp/asset/7511867d-3522-49d8-bae9-55059b59a7bc.png";
@@ -343,6 +344,19 @@ export default function CaseCtEmCampoV3Desktop1400() {
           </div>
         </div>
         
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full" data-node-id="4203:42" data-name="construção · protótipo vivo">
+          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#232323] text-[20px] tracking-[0.4px] w-full" data-node-id="4203:43">
+            Do Figma a um protótipo vivo, pelo MCP.
+          </p>
+          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="4203:44">
+            O Claude Code montou a página em HTML e CSS a partir do Figma, pelo MCP. O que o time de tecnologia recebeu dentro do projeto foi esse protótipo vivo e interativo, já funcionando, para apresentar a campanha e usar como referência.
+          </p>
+          <div className="bg-[#d0cdca] content-stretch flex flex-col h-[653px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="4203:45" data-name="[vídeo] construção · Figma → MCP → protótipo → QA → no celular">
+            <div className="h-[653px] w-[1160px] relative shrink-0" data-node-id="4203:46" data-name="card - construcao ct 1">
+              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardConstrucaoCt1} />
+            </div>
+          </div>
+        </div>
       </div>
 <div className="content-stretch flex flex-col gap-[48px] items-start overflow-clip pt-[48px] relative shrink-0 w-full" data-node-id="A2230:7467" data-name="05 · IA">
 <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-full" data-node-id="A2230:7468" data-name="cabeçalho">
@@ -446,16 +460,6 @@ export default function CaseCtEmCampoV3Desktop1400() {
             O que eu não resolvi.
           </p>
           <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:7558">A contagem regressiva é da campanha, não do estoque do parceiro. E a geração das imagens é assistida por IA: isso está escrito aqui e não no produto, então quem chega pela campanha não tem como saber. É uma correção de uma linha e devia estar lá.</p>
-        </div>
-      </div>
-      <div className="content-stretch flex items-start py-[48px] relative shrink-0 w-full" data-node-id="2230:7559" data-name="cta">
-        <div className="bg-[#232323] content-stretch flex gap-[8px] items-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="2230:7560" data-name="ver o case">
-          <div className="h-[24px] overflow-clip relative shrink-0 w-[16px]" data-node-id="2230:7561" data-name="figma-icon 1">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFigmaIcon1} />
-          </div>
-          <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] whitespace-nowrap" data-node-id="2230:7568">
-            Ver protótipo
-          </p>
         </div>
       </div>
       <div className="border-[#d0cdca] border-solid border-t content-stretch flex flex-col gap-[36px] items-start overflow-clip py-[48px] relative shrink-0 w-full" data-node-id="2230:7569" data-name="Ver mais">

@@ -144,4 +144,10 @@ T = {
         'These are audiences: the size of the channels the campaign ran through, not how many people bought. What the page measured is above: average time on the page went up 63%, from about 51 s, and visitors who arrived already decided bought 27% faster, against 42 s before. And the internal result: the page skeleton started being reused in other Canaltech special campaigns. It stopped being a one-off piece and became a product.',
     'A contagem regressiva é da campanha, não do estoque do parceiro. E a geração das imagens é assistida por IA: isso está escrito aqui e não no produto, então quem chega pela campanha não tem como saber. É uma correção de uma linha e devia estar lá.':
         'The countdown belongs to the campaign, not the partner’s stock. And the image generation is AI-assisted: that’s written here and not in the product, so people arriving from the campaign have no way to know. It’s a one-line fix and it should be there.',
+    'Do Figma a um protótipo vivo, pelo MCP.':
+        'From Figma to a live prototype, through MCP.',
+    'O Claude Code montou a página em HTML e CSS a partir do Figma, pelo MCP. O que o time de tecnologia recebeu dentro do projeto foi esse protótipo vivo e interativo, já funcionando, para apresentar a campanha e usar como referência.':
+        'Claude Code built the page in HTML and CSS from Figma, through MCP. What the technology team received inside the project was this live, interactive prototype, already working, to present the campaign and use as a reference.',
+    'construção · Figma → MCP → protótipo → QA → no celular':
+        'build · Figma → MCP → prototype → QA → on the phone',
 }

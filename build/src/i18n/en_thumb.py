@@ -153,4 +153,10 @@ T = {
     'thumb "O fim da IA"': 'thumbnail "O fim da IA"',
     '[ vídeo ] B · versão final': '[ video ] B · final version',
     'thumb BYD · Song Pro Flex DM-i': 'BYD thumbnail · Song Pro Flex DM-i',
+    'Do handoff ao editor, pelo MCP.':
+        'From the handoff to the editor, through MCP.',
+    'O editor final saiu do Figma pelo MCP, na ordem que o handoff do arquivo pede ao Claude Code: tokens, componentes, tela e, por último, o canvas. O que foi construído é a ferramenta em uso, não um protótipo.':
+        'The final editor left Figma through MCP, in the order the file’s handoff asks of Claude Code: tokens, components, screen and, last, the canvas. What was built is the tool in use, not a prototype.',
+    'construção · handoff → MCP → código → QA → no ar':
+        'build · handoff → MCP → code → QA → live',
 }

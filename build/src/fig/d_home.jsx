@@ -56,7 +56,7 @@ export default function HomeDesktop1402() {
           <SeletorDeIdioma className="border border-[#d0cdca] border-solid content-stretch flex items-center p-[2px] relative rounded-[999px] shrink-0" />
         </div>
       </div>
-      <div className="border-[rgba(208,205,202,0.55)] border-b border-solid content-stretch flex flex-col gap-[36px] h-[677px] items-start overflow-clip py-[48px] relative shrink-0 w-full" data-node-id="2230:7616" data-name="Hero">
+      <div className="border-[rgba(208,205,202,0.55)] border-b border-solid content-stretch flex flex-col gap-[36px] min-h-[677px] items-start overflow-clip py-[48px] relative shrink-0 w-full" data-node-id="2230:7616" data-name="Hero">
         <div className="content-stretch flex gap-[40px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2230:7617" data-name="nome + foto">
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[20px] items-start leading-[0] min-w-px overflow-clip relative" data-node-id="2230:7618" data-name="nome">
             <div className="font-['Sofia_Sans:Black'] font-black relative shrink-0 text-[#39332e] text-[88px] tracking-[1.76px] w-full" data-node-id="2230:7619">

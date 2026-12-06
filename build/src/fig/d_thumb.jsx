@@ -1,3 +1,4 @@
+const imgCardConstrucaoThumb1 = "assets/construcao.png";
 const imgCardHeroThumbdrop3 = "https://www.figma.com/api/mcp/asset/99e01bae-a03c-4a3b-9166-6dd825a38501.png";
 const imgCardPersonasThumbdrop = "https://www.figma.com/api/mcp/asset/3921fe83-e63b-41fe-a7af-fe04e7130541.png";
 const imgCardV1V2Thumbdrop = "https://www.figma.com/api/mcp/asset/db121c99-efdc-4bf8-b67b-dc1000ef332e.png";
@@ -238,6 +239,19 @@ export default function CaseThumbDropV3Desktop1400() {
             <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:6708">
               A versão final, com recorte e filtro dentro do editor. Três minutos, thumb publicada no canal.
             </p>
+          </div>
+        </div>
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full" data-node-id="4202:42" data-name="construção · do handoff ao editor">
+          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#232323] text-[20px] tracking-[0.4px] w-full" data-node-id="4202:43">
+            Do handoff ao editor, pelo MCP.
+          </p>
+          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="4202:44">
+            O editor final saiu do Figma pelo MCP, na ordem que o handoff do arquivo pede ao Claude Code: tokens, componentes, tela e, por último, o canvas. O que foi construído é a ferramenta em uso, não um protótipo.
+          </p>
+          <div className="bg-[#d0cdca] content-stretch flex flex-col h-[653px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="4202:45" data-name="[vídeo] construção · handoff → MCP → código → QA → no ar">
+            <div className="h-[653px] w-[1160px] relative shrink-0" data-node-id="4202:46" data-name="card - construcao thumbdrop 1">
+              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardConstrucaoThumb1} />
+            </div>
           </div>
         </div>
         <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full" data-node-id="4016:42" data-name="quem testou">
@@ -581,16 +595,6 @@ export default function CaseThumbDropV3Desktop1400() {
               Nenhum CTR ou view atribuído às thumbs feitas aqui. O resultado de um vídeo depende de pauta, título e algoritmo; isolar o efeito da thumb exige um teste que ainda não montei.
             </p>
           </div>
-        </div>
-      </div>
-      <div className="content-stretch flex items-start py-[48px] relative shrink-0 w-full" data-node-id="2230:6847" data-name="cta">
-        <div className="bg-[#232323] content-stretch flex gap-[8px] items-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="2230:6848" data-name="ver o case">
-          <div className="h-[24px] overflow-clip relative shrink-0 w-[16px]" data-node-id="2230:6849" data-name="figma-icon 1">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFigmaIcon1} />
-          </div>
-          <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] whitespace-nowrap" data-node-id="2230:6856">
-            Ver protótipo
-          </p>
         </div>
       </div>
       <div className="border-[#d0cdca] border-solid border-t content-stretch flex flex-col gap-[36px] items-start overflow-clip py-[48px] relative shrink-0 w-full" data-node-id="2230:6857" data-name="Ver mais">

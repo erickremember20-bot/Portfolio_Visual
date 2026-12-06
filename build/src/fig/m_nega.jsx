@@ -571,16 +571,6 @@ export default function CaseNegaNagoV3Mobile360() {
           </p>
         </div>
       </div>
-      <div className="content-start flex flex-wrap gap-y-[12px] items-start py-[32px] relative shrink-0 w-full" data-node-id="2247:2076" data-name="cta">
-        <div className="bg-[#232323] content-stretch flex gap-[8px] items-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="2247:2077" data-name="ver o case">
-          <div className="h-[24px] overflow-clip relative shrink-0 w-[16px]" data-node-id="2247:2078" data-name="figma-icon 1">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFigmaIcon1} />
-          </div>
-          <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] w-[95px]" data-node-id="2247:2085">
-            Ver protótipo
-          </p>
-        </div>
-      </div>
       <div className="border-[#d0cdca] border-solid border-t content-stretch flex flex-col gap-[24px] items-start overflow-clip py-[32px] relative shrink-0 w-full" data-node-id="2247:2086" data-name="Ver mais">
         <div className="[word-break:break-word] content-stretch flex flex-col font-['Sofia_Sans:Bold'] font-bold gap-[16px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2247:2087" data-name="cabeçalho">
           <p className="leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] uppercase w-full" data-node-id="2247:2088">

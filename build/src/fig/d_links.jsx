@@ -486,16 +486,6 @@ export default function CaseCanaltechLinkHubV3Desktop1400() {
           </p>
         </div>
       </div>
-      <div className="content-stretch flex items-start py-[48px] relative shrink-0 w-full" data-node-id="2230:7071" data-name="cta">
-        <div className="bg-[#232323] content-stretch flex gap-[8px] items-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="2230:7072" data-name="ver o case">
-          <div className="h-[24px] overflow-clip relative shrink-0 w-[16px]" data-node-id="2230:7073" data-name="figma-icon 1">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFigmaIcon1} />
-          </div>
-          <p className="[word-break:break-word] font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] whitespace-nowrap" data-node-id="2230:7080">
-            Ver protótipo
-          </p>
-        </div>
-      </div>
       <div className="border-[#d0cdca] border-solid border-t content-stretch flex flex-col gap-[36px] items-start overflow-clip py-[48px] relative shrink-0 w-full" data-node-id="2230:7081" data-name="Ver mais">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2230:7082" data-name="cabeçalho">
           <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] uppercase whitespace-nowrap" data-node-id="2230:7083">

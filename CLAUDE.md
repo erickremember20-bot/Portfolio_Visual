@@ -18,11 +18,9 @@ then `python3 build/build.py` (HTML). Developed on branch `claude/tender-fermi-w
 - Canaltech envelopamento (site takeover) sizes: top desktop 768×250, side panels 140×350 (left and right), **top mobile 426×100** (never 320×100). Solid flat background, nothing touching the edges.
 - Social media and takeover pieces are AAA level: light, glow, gradients and contrast in the Canaltech social style; never a simple, plain piece.
 
-## Pending fixes for the next HTML update
-- **Home "about me" text cut off in EN (desktop), flagged by Erick Dec 2026:** the hero block `2230:7616` in `build/src/fig/d_home.jsx`
-  has a fixed `h-[677px]` + `overflow-clip`; the EN paragraph (`2230:7637`, longer than the PT one) passes the height and the last line
-  ("…including where AI decided nothing.") is clipped against the divider. Fix: let the height hug the content (min-height
-  instead of a fixed height, or no clip) and check PT/EN × desktop/mobile with no cut-off text. Never cut text in any language.
+## Done in the Dec 2026 HTML update
+- Home "about me" text cut off in EN (desktop): fixed. Hero `2230:7616` in `d_home.jsx` uses `min-h-[677px]` (hugs the content). Never cut text in any language.
+- The Figma button ("Ver protótipo", frames named `cta` / `ver o case`) was removed from every case, in the JSX and in the portfolio Figma file (V3, V4 and the CT v5 frames). Don't bring it back.
 
 ## Analytics (GA4, done Dec 2026)
 GA4 `G-TM34J12CLE` with custom events in `SITE_JS` (build.py), no extra libraries: `click_linkedin`, `click_contato`
@@ -107,6 +105,13 @@ Principles:
   - Nega Nagô `12-construcao(-en).mp4` (approved Dec 2026), 14 s: frame `415:514` of Nega_Nago_Final, 24/24 measurements
     Figma × site, tap on Long Bob (total R$ 340,00). Scripts `build/motion/nega_build/` (`cap.js`, `build_nega.py`). On the case
     it is a short block after the measurement card in 05 ("Do Figma ao ar, pelo MCP.", Figma 4194:42 / mobile 4194:47).
+  - CT em Campo `10-construcao(-en).mp4` (approved Dec 2026), 16 s: tactical-board world, rebuild of frame 23:2695 coded via MCP
+    (`build/motion/ct_build/`), 13/13 measurements, phone with tap on the sticky CTA. On the case: block at the end of 04 · Sistema
+    ("Do Figma a um protótipo vivo, pelo MCP.", Figma 4203:42 / mobile 4203:47; v3 JSX ids). Wording: a live interactive prototype delivered to the tech team.
+  - ThumbDrop `08-construcao(-en).mp4` (approved Dec 2026), 16 s: the robot follows the file's own handoff order ("PARA O CLAUDE CODE":
+    tokens → componentes → telas → canvas) drawn as the product's Trilha/Passo; MCP path = the dropzone's blue dashed line; QA 15/15
+    vs Figma 1:324; live part = the page's real file input placing a photo on the canvas. Scripts `build/motion/thumb_build/`
+    (`cap.js`, `build_thumb.py`, `page/`). On the case: block after the two videos in 02 ("Do handoff ao editor, pelo MCP.", Figma 4202:42 / mobile 4202:47).
 - Canaltech Branding, section 06 · Motion (mobile takeover 426×100, made **natively in Figma Motion** via MCP; approved Dec 2026):
   - Podcast `06-motion-podcast.mp4` (+ `-en`, poster `.jpg`), 10 s loop, Podcast file frame `84:25183` ("v2"): LEDs → episode photo, headline letter by letter **with no glow** (white→ice gradient), horizontal push to the logo screen, PODCAST/CANALTECH letter by letter, the symbol's VU acting as an equalizer. (v1 with glow, `77:25183`, was rejected.)
   - CT News `06-motion-ctnews.mp4` (+ `-en`, poster `.jpg`), 7.2 s loop, CT News file frame `91:54`: seal stamped, balloon types, NEWS box opens, letters stamped one by one, headline letter by letter.

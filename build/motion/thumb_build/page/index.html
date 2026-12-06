@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThumbDrop · Passo 1</title>
+<!--
+  ThumbDrop editor, "Desktop · Passo 1 · Imagem" (Figma file Thumbdrop_mockups, node 1:324), built through the Figma MCP
+  in the order the file's handoff asks for: 1. tokens (5 collections), 2. base components, 3. the screen
+  (fixed top bar, stage with the 16:9 canvas that never moves, 320 px panel), with the canvas absolutely positioned.
+-->
+<style>
+@font-face{font-family:Barlow;font-weight:400;src:url(f/Barlow-Regular.ttf)}
+@font-face{font-family:Barlow;font-weight:500;src:url(f/Barlow-Medium.ttf)}
+@font-face{font-family:Barlow;font-weight:700;src:url(f/Barlow-Bold.ttf)}
+
+/* 1 · tokens: collection "ThumbDrop" (mode Dark) */
+:root{
+  --brand-orange:#f87737; --brand-orange-cta:#b85829; --brand-blue:#1c8cfe; --brand-white:#ffffff;
+  --surface-ink:#0b0d14; --surface-mirage:#181a21; --surface-card:#171a22; --surface-card-2:#1e2230;
+  --border-line:#252836; --border-line-2:#2c3142;
+  --text-primary:#ffffff; --text-body:#c7cddb; --text-mute:#7c8497;
+  --feedback-success:#22d3a8; --feedback-yellow:#ffd400; --feedback-danger:#ff4d6d; --focus-ring:#5cb2ff;
+  --tint-blue-10:rgba(28,140,254,.10); --tint-white-2:rgba(255,255,255,.02);
+  /* Typography (mode Desktop) · Spacing · Radius · Layout (mode Desktop) */
+  --fs-title:18px; --fs-body:16px; --fs-small:14px; --fs-label:12px;
+  --space-8:8px; --space-12:12px; --space-24:24px; --space-48:48px;
+  --radius-input:9px; --radius-pill:999px;
+  --painel-largura:320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:Barlow,sans-serif;background:var(--surface-ink);color:var(--text-primary);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column}
+img{display:block}
+button{font:inherit;color:inherit;background:none;border:0}
+
+/* 2 · base components */
+.btn{display:flex;align-items:center;justify-content:center;gap:var(--space-8);border-radius:8px;
+  outline:1px solid var(--border-line-2);outline-offset:-1px;font:700 var(--fs-small)/1.5 Barlow}
+.btn--off{white-space:pre;background:var(--surface-card-2);color:var(--text-mute);height:49px;padding:14px 16px;width:100%}
+.btn--upload{height:40px;width:100%;background:var(--surface-ink);outline:0;color:var(--text-body);font-size:var(--fs-body);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='224' height='40'%3E%3Crect x='.5' y='.5' width='223' height='39' rx='7.5' fill='none' stroke='%232c3142' stroke-dasharray='5 4'/%3E%3C/svg%3E")}
+.passo{display:flex;align-items:center;gap:var(--space-12);padding:8px 12px;border-radius:var(--radius-input);min-height:40px}
+.passo .m{width:24px;height:24px;border-radius:var(--radius-pill);outline:1px solid var(--border-line-2);outline-offset:-1px;
+  display:flex;align-items:center;justify-content:center;font:700 var(--fs-label)/1.5 Barlow;letter-spacing:.144px;color:var(--text-mute)}
+.passo .t{font:700 var(--fs-small)/1.5 Barlow;color:var(--text-mute)}
+.passo .s{font:700 var(--fs-label)/1.5 Barlow;letter-spacing:.144px;color:var(--text-mute)}
+.passo--ativo{background:var(--tint-blue-10);outline:1px solid var(--brand-blue);outline-offset:-1px;min-height:57px}
+.passo--ativo .m{background:var(--brand-blue);outline:0;color:#fff}
+.passo--ativo .t{color:var(--text-primary)}
+.passo .r{display:flex;flex-direction:column;gap:2px}
+
+/* 3 · the screen */
+.topbar{height:88px;flex:none;display:flex;align-items:center;gap:12px;padding:24px 48px;background:var(--surface-mirage);
+  box-shadow:inset 0 -1px 0 var(--border-line)}
+.close{width:38px;height:38px;border-radius:10px;background:var(--surface-card);outline:1px solid var(--border-line);outline-offset:-1px;
+  display:flex;align-items:center;justify-content:center}
+.nome{font:700 var(--fs-body)/1.5 Barlow}
+.formato{height:28px;padding:5px 10px;border-radius:8px;outline:1px solid var(--border-line);outline-offset:-1px;font:400 var(--fs-label)/1.5 Barlow;color:var(--text-mute)}
+.spacer{flex:1}
+.creditos{min-width:65px;height:36px;display:flex;align-items:center;gap:4px;padding:6px 12px;border-radius:var(--radius-pill);
+  background:linear-gradient(90deg,rgba(28,140,254,.18),rgba(248,119,55,.18));outline:1px solid var(--border-line-2);outline-offset:-1px;font:700 var(--fs-body)/1.5 Barlow}
+.creditos b{font-size:14px;color:var(--feedback-yellow)}
+.acao{height:40px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;outline:1px solid var(--border-line-2);outline-offset:-1px;
+  font:700 var(--fs-body)/1.5 Barlow}
+.acao.keys{min-width:127px;background:var(--surface-card)}
+.acao.dl{min-width:147px;background:var(--surface-card-2);color:var(--text-mute)}
+
+.corpo{flex:1;display:flex;min-height:0}
+.palco{width:1120px;position:relative;background:var(--surface-ink)}
+/* the canvas is a composition surface with absolute positioning, and never moves (handoff, rule 4) */
+.canvas{position:absolute;left:48px;top:118px;width:1024px;height:576px;border-radius:8px;overflow:hidden;background:var(--tint-white-2)}
+.canvas::after{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1024' height='576'%3E%3Crect x='1' y='1' width='1022' height='574' rx='7' fill='none' stroke='%232c3142' stroke-width='2' stroke-dasharray='8 6'/%3E%3C/svg%3E")}
+.canvas img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vazio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer}
+.vazio h2{font:700 24px/1.15 Barlow}
+.vazio p{font:500 var(--fs-small)/1.5 Barlow;color:var(--text-mute);white-space:pre}
+.vazio small{font:700 var(--fs-label)/1.5 Barlow;color:var(--text-mute);white-space:pre}
+.tem-imagem .vazio{display:none}
+body:not(.tem-imagem) .canvas img{display:none}
+
+.painel{width:var(--painel-largura);flex:none;display:flex;flex-direction:column;gap:8px;padding:0 24px;background:var(--surface-card);
+  box-shadow:inset 1px 0 0 var(--border-line)}
+.cab{display:flex;flex-direction:column;gap:8px;padding:12px 24px}
+.cab .k{font:700 var(--fs-label)/1.5 Barlow;letter-spacing:1.44px;color:var(--text-mute)}
+.cab .p{font:700 var(--fs-small)/1.5 Barlow;color:var(--brand-blue)}
+.trilha{display:flex;flex-direction:column;gap:8px;padding:0 24px}
+.div{height:1px;background:var(--border-line)}
+.parada{display:flex;flex-direction:column;gap:12px;padding:0 24px;flex:1}
+.parada h3{font:700 var(--fs-title)/1.5 Barlow}
+.parada .txt{font:500 var(--fs-small)/1.5 Barlow;color:var(--text-body)}
+.parada .legal{font:400 var(--fs-label)/1.5 Barlow;color:var(--text-mute)}
+.rodape{height:97px;flex:none;padding:24px;box-shadow:inset 0 1px 0 var(--border-line)}
+#arquivo{display:none}
+</style>
+</head>
+<body class="tem-imagem">
+<header class="topbar" id="topbar">
+  <button class="close" aria-label="Fechar"><img src="i/close.svg" alt="" width="18" height="18"></button>
+  <span class="nome">Thumb sem título</span>
+  <span class="formato">1920 × 1080</span>
+  <span class="spacer"></span>
+  <span class="creditos" id="creditos">100 <b>✦</b></span>
+  <button class="acao keys" id="keys"><img src="i/key.svg" alt="" width="16" height="16">Chaves API</button>
+  <button class="acao dl" id="dl" disabled><img src="i/dl.svg" alt="" width="16" height="16">Baixar Thumb</button>
+</header>
+<div class="corpo">
+  <main class="palco" id="palco">
+    <div class="canvas" id="canvas">
+      <img id="foto" src="i/foto.jpg" alt="">
+      <label class="vazio" for="arquivo"><h2>Arraste sua imagem aqui</h2><p>ou clique para escolher  ·  JPG, PNG  ·  fica tudo no seu navegador</p><small>16:9  ·  1920 × 1080</small></label>
+    </div>
+  </main>
+  <aside class="painel" id="painel">
+    <div class="cab" id="cab"><p class="k">SUA THUMB EM 4 PASSOS</p><p class="p">Passo 1 de 4</p></div>
+    <div class="trilha" id="trilha">
+      <div class="passo passo--ativo"><span class="m">1</span><span class="r"><span class="t">Imagem</span><span class="s">Suba a foto e recorte</span></span></div>
+      <div class="passo"><span class="m">2</span><span class="t">Filtro de IA</span></div>
+      <div class="passo"><span class="m">3</span><span class="t">Texto</span></div>
+      <div class="passo"><span class="m">4</span><span class="t">Moldura e export</span></div>
+    </div>
+    <div class="div"></div>
+    <div class="parada" id="parada">
+      <h3>Comece pela imagem</h3>
+      <p class="txt">Sem imagem não há thumb. Nenhuma ferramenta aparece antes de existir conteúdo no canvas.</p>
+      <label class="btn btn--upload" id="upload" for="arquivo"><img src="i/up.svg" alt="" width="14" height="14">Escolher imagem</label>
+      <button class="btn btn--off" id="remover" disabled>Remover fundo  ·  1 ✦</button>
+      <p class="legal">Uma cobrança por confirmação, não por tentativa: reenquadrar o recorte é local e não gasta crédito.</p>
+    </div>
+    <div class="rodape" id="rodape"><button class="btn btn--off" id="continuar" disabled>Continuar</button></div>
+  </aside>
+</div>
+<input type="file" id="arquivo" accept="image/png,image/jpeg">
+<script>
+// The image never leaves the browser: it is read locally and placed on the canvas.
+document.getElementById('arquivo').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  document.getElementById('foto').src = URL.createObjectURL(f);
+  document.body.classList.add('tem-imagem');
+});
+if (location.hash === '#vazio') document.body.classList.remove('tem-imagem');
+</script>
+</body>
+</html>
