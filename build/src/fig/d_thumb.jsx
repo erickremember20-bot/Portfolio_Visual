@@ -322,7 +322,7 @@ export default function CaseThumbDropV3Desktop1400() {
           </div>
         </div>
         <div className="bg-[#675d54] content-stretch flex h-[560px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:6744" data-name="[mockup] 4 paradas">
-          <div className="h-[560px] relative shrink-0 w-[1160px]" data-node-id="2230:6745" data-name="card - 4 estados 1">
+          <div className="h-[653px] relative shrink-0 w-[1160px]" data-node-id="2230:6745" data-name="card - 4 estados 1">
             <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCard4Estados1} />
           </div>
         </div>
@@ -444,7 +444,7 @@ export default function CaseThumbDropV3Desktop1400() {
           </p>
         </div>
         <div className="bg-[#675d54] content-stretch flex flex-col h-[460px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:6791" data-name="[mockup] a biblioteca no Figma · fundações e componentes">
-          <div className="h-[460px] relative shrink-0 w-[1160px]" data-node-id="2230:6792" data-name="card - biblioteca 1">
+          <div className="h-[653px] relative shrink-0 w-[1160px]" data-node-id="2230:6792" data-name="card - biblioteca 1">
             <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardBiblioteca1} />
           </div>
         </div>

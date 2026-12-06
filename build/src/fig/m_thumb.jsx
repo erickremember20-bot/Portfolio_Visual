@@ -301,7 +301,7 @@ export default function CaseThumbDropV3Mobile360() {
           </div>
         </div>
         <div className="bg-[#675d54] content-stretch flex flex-col h-[162px] items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2247:1703" data-name="[mockup] 4 paradas">
-          <div className="aspect-[336/162] relative shrink-0 w-full" data-node-id="2247:1704" data-name="card - 4 estados 1">
+          <div className="aspect-[336/189] relative shrink-0 w-full" data-node-id="2247:1704" data-name="card - 4 estados 1">
             <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCard4Estados1} />
           </div>
         </div>
@@ -423,7 +423,7 @@ export default function CaseThumbDropV3Mobile360() {
           </p>
         </div>
         <div className="bg-[#675d54] content-stretch flex flex-col h-[133px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2247:1750" data-name="[mockup] a biblioteca no Figma · fundações e componentes">
-          <div className="aspect-[336/133] relative shrink-0 w-full" data-node-id="2247:1751" data-name="card - biblioteca 1">
+          <div className="aspect-[336/189] relative shrink-0 w-full" data-node-id="2247:1751" data-name="card - biblioteca 1">
             <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardBiblioteca1} />
           </div>
         </div>

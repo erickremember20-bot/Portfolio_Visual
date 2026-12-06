@@ -1,0 +1,37 @@
+// Real captures of neganago.com for the design-system animation. Never triggers "Finalizar e enviar no Zap".
+const {chromium}=require('playwright');const fs=require('fs');const O=process.argv[2];fs.mkdirSync(O+'/c',{recursive:true});
+const KEY=':root{--terracota:#00ff00!important;--borda-sel:#00ff00!important;--terracota-h:#00ff00!important;--terracota-p:#00ff00!important}';
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:360,height:780},deviceScaleFactor:3});
+await ctx.route(/wa\.me|whatsapp/,r=>r.abort());const p=await ctx.newPage();const J={};
+await p.goto('https://neganago.com',{waitUntil:'networkidle'});await p.waitForTimeout(1200);
+await p.addStyleTag({content:'html{scroll-behavior:auto!important}*{transition:none!important;animation:none!important;caret-color:transparent!important}'});
+const away=()=>p.mouse.move(180,40);
+const pair=async(n)=>{await away();await p.waitForTimeout(150);await p.screenshot({path:`${O}/c/${n}.png`});
+ await p.addStyleTag({content:KEY}).then(h=>h.evaluate(e=>e.id='key'));await p.waitForTimeout(80);await p.screenshot({path:`${O}/c/${n}_k.png`});
+ await p.evaluate(()=>document.getElementById('key').remove());await p.waitForTimeout(80);};
+await pair('home');
+await p.getByText('Box Braids',{exact:true}).first().click();await p.waitForTimeout(900);await p.evaluate(()=>scrollTo(0,0));
+const opt=p.locator('button.opt').first();const btn=p.locator('button.btn').filter({hasText:'CONTINUAR'}).first();
+const geo=async(l)=>l.evaluate(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height,parseFloat(getComputedStyle(e).borderTopLeftRadius)]});
+J.opt=await geo(opt);J.btn=await geo(btn);
+const clip=async(g,n)=>{const pad=4;await p.screenshot({path:`${O}/c/${n}.png`,clip:{x:g[0]-pad,y:g[1]-pad,width:g[2]+2*pad,height:g[3]+2*pad}});};
+await away();await p.waitForTimeout(150);await p.screenshot({path:`${O}/c/pdp0.png`});
+await clip(J.opt,'opt_default');await clip(J.btn,'btn_disabled');
+await opt.hover();await p.waitForTimeout(150);await clip(J.opt,'opt_hover');
+await p.mouse.down();await p.waitForTimeout(150);await clip(J.opt,'opt_pressed');await p.mouse.up();await p.waitForTimeout(300);
+await away();await p.waitForTimeout(200);await clip(J.opt,'opt_selected');
+J.btn1=await geo(btn);J.opt1=await geo(opt);
+await clip(J.btn1,'btn_default');
+await btn.hover();await p.waitForTimeout(150);await clip(J.btn1,'btn_hover');
+await p.mouse.down();await p.waitForTimeout(150);await clip(J.btn1,'btn_pressed');
+// release outside the button so it does not navigate yet
+await p.mouse.move(180,40);await p.mouse.up();
+await pair('pdp1');
+J.tok=await p.evaluate(()=>{const cs=getComputedStyle(document.documentElement);return Object.fromEntries(['--terracota','--terracota-h','--terracota-p','--borda-sel','--selecionado','--pressed','--borda','--cartao','--fundo'].map(k=>[k,cs.getPropertyValue(k).trim()]))});
+await btn.click();await p.waitForTimeout(900);await p.evaluate(()=>scrollTo(0,0));
+await p.getByPlaceholder('Seu nome').fill('Luana');await p.getByPlaceholder('Seu nome').evaluate(e=>e.blur());
+await p.getByText('Estúdio',{exact:true}).first().evaluate(e=>e.click());await p.waitForTimeout(200);
+const y=await p.evaluate(()=>{const e=[...document.querySelectorAll('*')].find(x=>x.textContent.trim()==='Escolha o dia');return e.getBoundingClientRect().y+scrollY-90});
+await p.evaluate(y=>scrollTo(0,y),y);await p.locator('button.dia:not([disabled])').nth(3).evaluate(e=>e.click());await p.waitForTimeout(200);
+await pair('form');
+fs.writeFileSync(O+'/c/j.json',JSON.stringify(J,null,1));console.log(JSON.stringify(J));await b.close();})();

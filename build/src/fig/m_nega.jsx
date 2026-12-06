@@ -460,7 +460,7 @@ export default function CaseNegaNagoV3Mobile360() {
           </div>
         </div>
         <div className="bg-[#d0cdca] content-stretch flex flex-col h-[151px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2247:2039" data-name="[mockup] o design system · componentes e variantes">
-          <div className="aspect-[336/151] relative shrink-0 w-full" data-node-id="2247:2040" data-name="card - design system 1">
+          <div className="aspect-[336/189] relative shrink-0 w-full" data-node-id="2247:2040" data-name="card - design system 1">
             <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardDesignSystem1} />
           </div>
         </div>

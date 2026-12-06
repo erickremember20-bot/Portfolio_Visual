@@ -488,7 +488,7 @@ export default function CaseNegaNagoV3Desktop1400() {
           </div>
         </div>
         <div className="bg-[#d0cdca] content-stretch flex flex-col h-[520px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7304" data-name="[mockup] o design system · componentes e variantes">
-          <div className="h-[520px] relative shrink-0 w-[1160px]" data-node-id="2230:7305" data-name="card - design system 1">
+          <div className="h-[653px] relative shrink-0 w-[1160px]" data-node-id="2230:7305" data-name="card - design system 1">
             <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardDesignSystem1} />
           </div>
         </div>

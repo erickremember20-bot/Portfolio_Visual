@@ -36,7 +36,7 @@ PAGES = {
 CASE_SLUG = {'jovi': 'jovi', 'nega': 'nega-nago', 'thumb': 'thumbdrop', 'ct': 'ct-em-campo', 'links': 'canaltech-link-hub', 'brand': 'canaltech-branding'}
 
 LINKS = {
-    'cv': 'https://drive.google.com/file/d/1KgEcm0RY2Ekfstk4Qumjx5KX9i7ipHId/view?usp=sharing',
+    'cv': 'https://drive.google.com/file/d/1DnGJJxMlkVYebF1aMS6q4WJADEYQrsft/view?usp=sharing',
     'linkedin': 'https://www.linkedin.com/in/erick-teixeira-031b3a213/',
     'email': 'oerickteixeira@gmail.com',
     'figma': {

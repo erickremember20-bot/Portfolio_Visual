@@ -159,7 +159,7 @@
         </frame>
       </frame>
       <frame id="2230:6744" name="[mockup] 4 paradas" x="0" y="620" width="1160" height="560">
-        <rounded-rectangle id="2230:6745" name="card - 4 estados 1" x="0" y="0" width="1160" height="560" />
+        <rounded-rectangle id="2230:6745" name="card - 4 estados 1" x="0" y="0" width="1160" height="653" />
       </frame>
       <frame id="2230:6746" name="card" x="0" y="1228" width="1160" height="158">
         <text id="2230:6747" name="Uma cobrança por confirmação, não por tentativa." x="40" y="36" width="1080" height="22" />
@@ -225,7 +225,7 @@
         <text id="2230:6790" name="Os tamanhos de fonte e as medidas de layout vivem em coleçõe" x="40" y="74" width="1080" height="48" />
       </frame>
       <frame id="2230:6791" name="[mockup] a biblioteca no Figma · fundações e componentes" x="0" y="712" width="1160" height="460">
-        <rounded-rectangle id="2230:6792" name="card - biblioteca 1" x="0" y="0" width="1160" height="460" />
+        <rounded-rectangle id="2230:6792" name="card - biblioteca 1" x="0" y="0" width="1160" height="653" />
       </frame>
     </frame>
     <frame id="2230:6793" name="06 · Hoje" x="120" y="8106" width="1160" height="1674">
@@ -917,7 +917,7 @@ e em operação" x="20" y="52" width="192" height="42" />
         </frame>
       </frame>
       <frame id="2230:7304" name="[mockup] o design system · componentes e variantes" x="0" y="485" width="1160" height="520">
-        <rounded-rectangle id="2230:7305" name="card - design system 1" x="0" y="0" width="1160" height="520" />
+        <rounded-rectangle id="2230:7305" name="card - design system 1" x="0" y="0" width="1160" height="653" />
       </frame>
       <frame id="2230:7306" name="card" x="0" y="1053" width="1160" height="206">
         <text id="2230:7307" name="Comparei o código contra o Figma por medição, não a olho." x="40" y="36" width="1080" height="22" />
@@ -2120,7 +2120,7 @@ solo" x="20" y="52" width="192" height="42" />
         </frame>
       </frame>
       <frame id="2247:1703" name="[mockup] 4 paradas" x="0" y="1390" width="336" height="162">
-        <rounded-rectangle id="2247:1704" name="card - 4 estados 1" x="0" y="0" width="336" height="162" />
+        <rounded-rectangle id="2247:1704" name="card - 4 estados 1" x="0" y="0" width="336" height="189" />
       </frame>
       <frame id="2247:1705" name="card" x="0" y="1584" width="336" height="310">
         <text id="2247:1706" name="Uma cobrança por confirmação, não por tentativa." x="20" y="36" width="296" height="54" />
@@ -2186,7 +2186,7 @@ solo" x="20" y="52" width="192" height="42" />
         <text id="2247:1749" name="Os tamanhos de fonte e as medidas de layout vivem em coleçõe" x="20" y="106" width="296" height="120" />
       </frame>
       <frame id="2247:1750" name="[mockup] a biblioteca no Figma · fundações e componentes" x="0" y="1006" width="336" height="133">
-        <rounded-rectangle id="2247:1751" name="card - biblioteca 1" x="0" y="0" width="336" height="133" />
+        <rounded-rectangle id="2247:1751" name="card - biblioteca 1" x="0" y="0" width="336" height="189" />
       </frame>
     </frame>
     <frame id="2247:1752" name="06 · Hoje" x="12" y="9139" width="336" height="2341">
@@ -2568,7 +2568,7 @@ e em operação" x="20" y="52" width="296" height="42" />
         </frame>
       </frame>
       <frame id="2247:2039" name="[mockup] o design system · componentes e variantes" x="0" y="701" width="336" height="151">
-        <rounded-rectangle id="2247:2040" name="card - design system 1" x="0" y="0" width="336" height="151" />
+        <rounded-rectangle id="2247:2040" name="card - design system 1" x="0" y="0" width="336" height="189" />
       </frame>
       <frame id="2247:2041" name="card" x="0" y="884" width="336" height="502">
         <text id="2247:2042" name="Comparei o código contra o Figma por medição, não a olho." x="20" y="36" width="296" height="54" />
