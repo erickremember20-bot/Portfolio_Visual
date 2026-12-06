@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CT em Campo · Oferta VIP</title>
+<!--
+  Landing "CT em Campo" (CT Ofertas × Netshoes), mobile 360.
+  Built from Figma (file CT_em_Campo, page Projeto, frame "Mobile — 360" 23:2695) through the Figma MCP.
+  Tokens = the file's variables (collection Brand → Core). Icons = SVG exported from the same frame.
+-->
+<style>
+@font-face{font-family:Barlow;font-weight:400;src:url(f/Barlow-Regular.ttf)}
+@font-face{font-family:Barlow;font-weight:500;src:url(f/Barlow-Medium.ttf)}
+@font-face{font-family:Barlow;font-weight:600;src:url(f/Barlow-SemiBold.ttf)}
+@font-face{font-family:Barlow;font-weight:700;src:url(f/Barlow-Bold.ttf)}
+@font-face{font-family:Barlow;font-weight:800;src:url(f/Barlow-ExtraBold.ttf)}
+
+:root{
+  /* Core */
+  --blue-500:#0039ff; --blue-700:#0028b5; --blue-400:#3361ff;
+  --green-50:#e6f5eb; --green-500:#009732; --green-600:#00892e; --green-700:#006b24; --green-900:#003f15;
+  --yellow-500:#fff000;
+  --gray-500:#141414; --gray-400:#434343; --gray-200:#b6b6b6;
+  /* Brand (mode Netshoes) */
+  --brand-primary:var(--blue-500);
+  --brand-accent:var(--yellow-500);
+  --brand-cta:var(--green-600);
+  --brand-cta-hover:var(--green-700);
+  --brand-cta-pressed:var(--green-900);
+  --brand-surface-dark:var(--gray-500);
+  --brand-coupon-surface:var(--green-50);
+  --brand-coupon-border:var(--green-500);
+  /* Layout */
+  --space-4:4px; --space-8:8px; --space-12:12px; --space-16:16px; --space-24:24px;
+  --radius-12:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:360px}
+body{font-family:Barlow,sans-serif;color:var(--gray-500);background:linear-gradient(180deg,#fff 0%,#e8e8e8 100%);
+  padding-bottom:79px;-webkit-font-smoothing:antialiased}
+img{display:block}
+
+.header{height:62px;background:var(--brand-primary);display:flex;align-items:center;justify-content:center;padding:16px}
+.header img{width:233px;height:30px}
+
+.vip{background:var(--brand-surface-dark);display:flex;align-items:flex-start;justify-content:center;gap:var(--space-8);padding:12px 16px;height:66px}
+.vip img{width:20px;height:20px;margin-top:0}
+.vip p{width:247px;font:600 14px/1.5 Barlow;color:#fff;text-align:center}
+.vip p b{font-weight:600;color:var(--brand-accent)}
+
+.conteudo{display:flex;flex-direction:column;gap:var(--space-16);padding:16px}
+.galeria{height:256px;border-radius:var(--radius-12);overflow:hidden}
+.galeria img{width:328px;height:256px}
+
+.titulo{height:58px;font:700 26px/1.1 Barlow;color:var(--gray-500)}
+.preco{display:flex;flex-direction:column;gap:var(--space-4)}
+.preco .de,.preco .menor{font:400 14px/1.5 Barlow;color:var(--gray-400)}
+.preco .de b{font-weight:600;color:var(--blue-400)}
+.preco .por{font:800 40px/1.1 Barlow;color:var(--blue-400)}
+.preco .menor{margin-left:-2px}
+
+.countdown{border-radius:var(--radius-12);outline:1px solid var(--gray-400);outline-offset:-1px;background:linear-gradient(0deg,var(--gray-500),var(--gray-400));
+  padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:var(--space-8)}
+.countdown .k{display:flex;align-items:center;gap:6px;font:700 14px/1.5 Barlow;color:var(--brand-accent)}
+.countdown .k img{width:24px;height:24px}
+.countdown .v{font:700 32px/1.1 Barlow;color:#fff;white-space:pre}
+.countdown .v i{font-style:normal;font-size:26px;color:var(--gray-200)}
+.countdown .v s{text-decoration:none;color:var(--gray-200)}
+
+.cupom{height:48px;border-radius:var(--radius-12);background:var(--brand-coupon-surface);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='328' height='48'%3E%3Crect x='1' y='1' width='326' height='46' rx='11' fill='none' stroke='%23009732' stroke-width='2' stroke-dasharray='6 4'/%3E%3C/svg%3E");
+  display:flex;align-items:center;justify-content:center;gap:var(--space-8);padding:12px 16px}
+.cupom img{width:24px;height:24px}
+.cupom p{width:230px;font:500 14px/1.5 Barlow;color:var(--green-500)}
+.cupom p b{font-weight:700;color:var(--green-900)}
+.cupom p q{quotes:none;color:var(--green-900)}
+
+.cta{height:56px;border:0;border-radius:var(--radius-12);background:var(--brand-cta);color:#fff;font:700 18px/1.1 Barlow;
+  display:flex;align-items:center;justify-content:center;gap:var(--space-8);padding:18px 16px;width:100%;cursor:pointer;
+  transition:background-color .12s}
+.cta img{width:20px;height:20px}
+.cta:hover{background:var(--brand-cta-hover)}
+.cta:active,.cta.is-pressed{background:var(--brand-cta-pressed)}
+
+.selos{display:flex;align-items:center;justify-content:center;gap:6px;height:24px;margin:0 -16px;font:400 12px/1.5 Barlow;color:var(--gray-500)}
+.selos img{width:24px;height:24px}
+
+.secoes{display:flex;flex-direction:column;gap:var(--space-16);padding:0 16px 16px}
+.selecao{border-radius:var(--radius-12);outline:2px solid #207bff;outline-offset:-2px; /* white INSIDE stroke under Figma's inner shadow renders #207bff */height:380px;padding:0 16px;display:flex;flex-direction:column;justify-content:center;gap:var(--space-16);
+  background:radial-gradient(circle,rgba(255,255,255,.07) 1.03px,transparent 1.2px) 0 0/5.96px 5.96px,linear-gradient(0deg,var(--blue-700),var(--blue-500));box-shadow:inset 6px 7px 9.1px rgba(28,69,215,.62)}
+.selecao .top{display:flex;gap:16px}
+.selecao .selo{width:72px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 10px/1.5 Barlow;color:#fff}
+.selecao .selo img{width:72px;height:86px}
+.selecao .cur{width:208px;display:flex;flex-direction:column;gap:4px;margin-top:21px}
+.selecao .cur h3{display:flex;gap:6px;align-items:center;font:700 16px/1.5 Barlow;color:var(--brand-accent)}
+.selecao .cur h3 img,.attr img{width:24px;height:24px;flex:none}
+.selecao .cur p{font:400 12px/1.5 Barlow;color:#fff}
+.selecao .cur p b{color:#fff}.selecao .cur p b.y{color:var(--brand-accent)}
+.attrs{display:flex;flex-direction:column;gap:16px}
+.attr{display:flex;gap:8px}
+.attr div{display:flex;flex-direction:column;gap:8px}
+.attr h4{font:700 14px/1.5 Barlow;color:var(--brand-accent)}
+.attr p{font:400 12px/1.5 Barlow;color:#fff}
+
+.wa{border-radius:var(--radius-12);outline:1px solid #fffdd7;box-shadow:inset 0 0 0 1px #1af200,inset 6px 7px 9.1px rgba(25,164,6,.62); /* yellow CENTER stroke as Figma renders it */padding:20px;display:flex;align-items:center;gap:24px;height:170px;
+  background:radial-gradient(circle,rgba(255,255,255,.03) 1.03px,transparent 1.2px) 0 0/5.96px 5.96px,linear-gradient(0deg,var(--green-700),var(--green-600));color:#fff;text-decoration:none}
+.wa>img{width:48px;height:48px}
+.wa div{width:172px;margin-right:-4px;display:flex;flex-direction:column;gap:4px;font:400 14px/1.5 Barlow}
+.wa h3{width:168px;font:700 14px/1.5 Barlow;color:var(--brand-accent)}
+.wa b{font-weight:600}
+.wa .car{width:24px;height:24px}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;height:79px;display:flex;align-items:center;gap:8px;padding:8px 16px;
+  background:linear-gradient(0deg,var(--gray-500),var(--gray-400));box-shadow:0 -3px 6.6px rgba(0,0,0,.34)}
+.sticky .p{width:137px;display:flex;flex-direction:column;gap:3px}
+.sticky .p strong{font:700 20px/1.1 Barlow;color:#fff}
+.sticky .p span{font:400 12px/1.5 Barlow;color:var(--gray-200)}
+.sticky .p span b{font-weight:600;color:var(--brand-accent)}
+.sticky .cta{width:183px;flex:none;padding:18px 6px}
+</style>
+</head>
+<body>
+<header class="header" id="header"><img src="i/logo.png" alt="CT Ofertas × Netshoes"></header>
+<div class="vip" id="vip"><img src="i/lock.svg" alt=""><p>OFERTA VIP DA COMUNIDADE LIBERADA <b>20% OFF EXCLUSIVO</b></p></div>
+
+<main class="conteudo">
+  <div class="galeria" id="galeria"><img src="i/kv.png" alt="Bola Adidas Trionda, CT em Campo"></div>
+  <h1 class="titulo" id="titulo">Adidas Trionda<br>Copa do Mundo 2026 Pro</h1>
+  <div class="preco" id="preco">
+    <p class="de">De <b>R$ 664,99</b> por</p>
+    <p class="por">R$ 531,99</p>
+    <p class="menor">(Menor Preço do Brasil)</p>
+  </div>
+  <div class="countdown" id="countdown">
+    <p class="k"><img src="i/clock.svg" alt="">ESTA OFERTA EXPIRA EM:</p>
+    <p class="v" id="timer">02<i>d</i> <s>:</s> 14<i>h</i> <s>:</s> 30<i>m</i> <s>:</s> 00<i>s</i></p>
+  </div>
+  <div class="cupom" id="cupom"><img src="i/tag.svg" alt=""><p>Cupom <q>"<b>CANALTECH20</b>"</q> Pré-Aplicado</p><img src="i/checks.svg" alt=""></div>
+  <button class="cta" id="cta"><img src="i/ctalock.svg" alt="">GARANTIR A MINHA BOLA</button>
+  <div class="selos" id="selos"><img src="i/shield.svg" alt="">Compra 100% segura <span>|</span> Estoque limitado</div>
+</main>
+
+<section class="secoes">
+  <div class="selecao" id="selecao">
+    <div class="top">
+      <div class="selo"><img src="i/badge.png" alt="Selo Seleção">CT OFERTAS</div>
+      <div class="cur">
+        <h3><img src="i/star.svg" alt="">SELEÇÃO CT OFERTAS</h3>
+        <p><b>Curadoria Canaltech:</b> testada e aprovada com padrão <b class="y">FIFA Quality Pro.</b></p>
+      </div>
+    </div>
+    <div class="attrs">
+      <div class="attr"><img src="i/seal.svg" alt=""><div><h4>DESEMPENHO PROFISSIONAL</h4><p>Construção termosselada para máxima precisão e controle em campo.</p></div></div>
+      <div class="attr"><img src="i/seal.svg" alt=""><div><h4>TECNOLOGIA DE PONTA</h4><p style="line-height:1.4">Painéis com relevo 3D e textura inovadora para melhor aerodinâmica.</p></div></div>
+      <div class="attr"><img src="i/seal.svg" alt=""><div><h4>PADRÃO FIFA QUALITY PRO</h4><p>Aprovada nos mais altos testes de qualidade e desempenho da FIFA.</p></div></div>
+    </div>
+  </div>
+  <a class="wa" id="wa" href="#comunidade"><img src="i/wa.svg" alt=""><div><h3>Receba mais ofertas VIP no WhatsApp</h3><p>Entre para a comunidade <b>Canaltech Ofertas</b> e receba ofertas exclusivas antes de todo mundo.</p></div><img class="car" src="i/caret.svg" alt=""></a>
+</section>
+
+<div class="sticky" id="sticky">
+  <div class="p"><strong>R$ 531,99</strong><span>no cupom: <b>CANALTECH20</b></span></div>
+  <button class="cta" id="cta2"><img src="i/ctalock.svg" alt="">COMPRAR AGORA</button>
+</div>
+
+<script>
+// Countdown: starts at the value designed in Figma (02d 14h 30m 00s) and runs down.
+(function(){
+  const el=document.getElementById('timer');
+  const start=performance.now(), total=((2*24+14)*60+30)*60;
+  const p2=n=>String(n).padStart(2,'0');
+  function draw(left){
+    const d=Math.floor(left/86400),h=Math.floor(left%86400/3600),m=Math.floor(left%3600/60),s=left%60;
+    el.innerHTML=`${p2(d)}<i>d</i> <s>:</s> ${p2(h)}<i>h</i> <s>:</s> ${p2(m)}<i>m</i> <s>:</s> ${p2(s)}<i>s</i>`;
+  }
+  window.__setElapsed=function(sec){draw(Math.max(0,total-sec))};
+  function tick(){draw(Math.max(0,total-Math.floor((performance.now()-start)/1000)))}
+  if(!window.__freeze){setInterval(tick, 250)}
+})();
+</script>
+</body>
+</html>
