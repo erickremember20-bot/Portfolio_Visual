@@ -93,6 +93,11 @@ Principles:
   - Nega Nagô `08-design-system(-en).mp4` "Do token à tela", 12 s loop: opt and button lift and fan into their real states with token tags → three screens pulse where `--terracota` is used. Script `build/motion/nega_ds/ds_nega.py` (+ `cap.js`, Playwright 360×780 DPR 3, never clicks Zap). The opt's Pressed state equals Hover, so it is left out.
   - ThumbDrop `02-quatro-estados.mp4` "Um canvas, quatro estados", 16 s loop: the real panel walks through steps 1→4 (AI ring + blade, slider sweep, frame drawing itself) → grid of the 4 states. Script `build/motion/thumbdrop/quatro_estados.py`.
   - ThumbDrop `04-biblioteca(-en).mp4` "A biblioteca vira o produto", 12 s loop: 13 components from the real library (Trilha / Moldura / Créditos / Botões) fly into the empty editor. Script `build/motion/thumbdrop/biblioteca.py`.
+- **What the MCP build produced, per case (Erick, Dec 2026; use this wording in every case text):** Nega Nagô and ThumbDrop =
+  the **final product** (built from Figma via MCP). CT em Campo = a **live, interactive prototype** (HTML) delivered to the
+  technology team inside the project, to present it and to be used by them; don't claim the tech team used it to ship the
+  campaign (unknown). The original CT prototype files are not in this repo: the CT animation uses a rebuild of the landing
+  from the Figma frame (`build/motion/ct_build/page`); the ThumbDrop one likewise uses a rebuild of Passo 1 from its Figma.
 - **Build animations ("Figma → MCP → código"), one per coded case. Standard character: the approved orange pixel robot**
   (from the JOVI LinkedIn post, `#D57657`, white square eyes, 4 legs) as a programmer: yellow headset instead of the hard hat,
   laptop with `</>`, code bits flying while it types, magnifier for QA. Approved layout: Figma window left (real frame + real
