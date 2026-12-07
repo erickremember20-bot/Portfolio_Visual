@@ -578,6 +578,77 @@ tk['skills'] = [
  ('Tools', 'Claude Code, Figma, Higgsfield, Kling, Premiere Pro, After Effects, Photoshop, Illustrator')]
 VARIANTS['tiktok'] = ('Erick_Teixeira_CV_AI_Deployment_Strategist_TikTok', tk)
 
+# --------------------------------------------------------------- Deeploy · Product Designer Sênior (grupo educacional, Secretaria e Financeiro, autoatendimento) · PT
+from base_cv import PT
+dp = copy.deepcopy(PT)
+dp['headline'] = ('Product Designer Sênior · Jornadas e fluxos de autoatendimento · Design System, documentação e handoff · '
+                  'Decisões com dados')
+dp['loc'] = 'São Paulo, SP · Remoto'
+dp['sum'] = ('Product Designer Sênior com 13 anos em design e produtos digitais. Trabalho junto de PMs, desenvolvimento e áreas de '
+             'negócio desde o início do problema: mapeio a jornada, desenho os fluxos de navegação ponta a ponta e valido com '
+             'usuários antes de construir. Meu foco é tirar atrito de jornadas em que a pessoa precisa resolver algo sozinha: no Nega '
+             'Nagô, troquei um atendimento manual pelo direct por um fluxo de autoatendimento, o processo caiu de 6 passos com espera '
+             'para 3 sem espera e os agendamentos subiram de 16 para 40 por mês (2,5×; IC 95% 1,37–4,78; p = 0,002). Documento as '
+             'decisões de design e entrego handoff claro: design system com variantes e tokens, ordem de implementação e conferência '
+             'medida entre Figma e código. Antecipo bloqueios técnicos porque também prototipo em código (HTML, CSS e JavaScript). '
+             'Há cinco anos no Canaltech (Grupo Magalu), atuo com Marketing, Comercial, Vídeo, Jornalismo e Tecnologia, traduzindo '
+             'regras de negócio em requisitos e defendendo as soluções com métricas. Destaque do mês em setembro de 2026.')
+cj = dp['jobs'][0]
+cj[2] = ('Product design de ponta a ponta no time de Growth, com várias áreas ao mesmo tempo (Marketing, Comercial, Vídeo, '
+         'Jornalismo e Tecnologia) e alta demanda de desenvolvimento.')
+cj[3] = [
+ '<b>ThumbDrop, ferramenta interna para não designers:</b> mapeei a jornada de quem pedia uma thumb à fila do time de design e '
+ 'desenhei um fluxo guiado em 4 passos para a pessoa resolver sozinha. Testes de usabilidade com 6 pessoas por rodada, em duas '
+ 'versões: a V1 mostrou que a interface exigia conhecimento de design, e a V2 redesenhou o fluxo para quem não é designer, com '
+ 'custo visível antes de cada ação e estados de carregamento, falha e nova tentativa. Em uma produção registrada, a thumb ficou '
+ 'pronta em 3 minutos, contra média de 30 minutos do fluxo antigo.',
+ '<b>Documentação e handoff:</b> cada projeto sai com design system documentado (componentes, variantes, variáveis e tokens), '
+ 'ordem de implementação escrita no próprio arquivo e conferência medida entre Figma e código (Nega Nagô 24/24 medidas, ThumbDrop '
+ '15/15, CT em Campo 13/13). No CT em Campo, entreguei ao time de tecnologia um protótipo vivo e interativo em HTML, dentro do '
+ 'projeto, para apresentar a campanha e usar como referência.',
+ '<b>CT em Campo, patrocínio Canaltech × Netshoes:</b> transformei as regras do contrato em requisitos e desenhei a jornada da '
+ 'página da campanha até a compra, com design system em 2 modos (contraste corrigido de 3,84:1 para 4,55:1, dentro da WCAG), '
+ '18 peças em 6 posicionamentos e landing page. Medido na página da campanha: o tempo médio na página subiu 63% (de cerca de '
+ '51 s), e quem já chegou decidido concluiu a compra 27% mais rápido (antes, 42 s). Entrega solo em 15 dias, adotada como padrão '
+ 'para projetos de patrocínio.',
+ '<b>Várias áreas, um sistema:</b> traduzi regras comerciais e contratos de patrocínio em requisitos de produto e interfaces, '
+ 'alinhando prioridade e escopo com anunciantes, lideranças e time técnico. Para o time de jornalismo, desenhei as identidades '
+ 'do Podcast Canaltech e do CT News, aprovadas e com entrada no ar no início de 2027.',
+ '<b>Processo que escala:</b> transformei as specs, as regras de qualidade e o histórico de revisão do time de design em uma skill '
+ 'de IA (Claude Code + Figma MCP) que desdobra campanhas inteiras no Figma com o design system: 30 peças em 11 min 9 s, medido '
+ 'e gravado em tela. Concebi o fluxo de IA generativa adotado pelos times de design e de vídeo.',
+ '<b>Canaltech Link Hub:</b> design system, consentimento de cookies (LGPD) com diálogo acessível e eventos first-party para ler '
+ 'o funil depois do lançamento, validado por 176 asserções automatizadas em Playwright.',
+ '<b>Reconhecimento:</b> Destaque do mês (setembro de 2026) pelo trabalho com IA que mudou a forma como o meu time e os times '
+ 'ao redor trabalham.']
+pj = dp['jobs'][1]
+pj[3] = [
+ '<b>Nega Nagô, jornada de agendamento em autoatendimento (2026, no ar em neganago.com):</b> antes, a cliente recebia um catálogo '
+ 'em imagem pelo direct e cada dúvida era uma ida e volta. Conduzi discovery e testes de usabilidade com 4 perfis em 2 rodadas '
+ '(wireframe em cinza e depois protótipo de alta fidelidade), redesenhei a jornada e a arquitetura da informação, com preço e '
+ 'sinal calculados na hora, linguagem da própria cliente e horários puxados da agenda da dona. Design system documentado '
+ '(9 conjuntos, 36 variantes) e front-end publicado.',
+ '<b>Resultado medido:</b> o fluxo caiu de 6 passos com espera para 3 sem espera e os agendamentos subiram de 16 para 40 por mês '
+ '(2,5×; IC 95% 1,37–4,78; p = 0,002), em análise quantitativa antes e depois do lançamento. Fidelidade entre Figma e código '
+ 'verificada com Playwright nos dois breakpoints.',
+ '<b>Vitrine do Artesanato:</b> landing pages semanais para as campanhas do cliente na RedeTV, convertendo audiência de TV em '
+ 'tráfego qualificado.']
+dp['skills'] = [
+ ('Product Design e UX', 'jornadas e fluxos de navegação, fluxos de autoatendimento, arquitetura da informação, product discovery, '
+  'pesquisa com usuário (qualitativa e quantitativa), testes de usabilidade, wireframes, prototipação de baixa e alta fidelidade, '
+  'UX writing, estados de vazio, carregamento e erro'),
+ ('Documentação e handoff', 'documentação de decisões de design, especificação para desenvolvimento, ordem de implementação, design '
+  'tokens e mapeamento para CSS, conferência entre Figma e código (Playwright), protótipos navegáveis e em código'),
+ ('Design System e UI', 'Figma (componentes, variantes, variáveis com modos, auto layout), consistência visual, design responsivo, '
+  'acessibilidade (WCAG), design visual'),
+ ('Dados e métricas', 'definição de métrica de sucesso, medição antes e depois, eventos personalizados no GA4, telemetria '
+  'first-party, leitura de funil, análise estatística de resultado'),
+ ('Colaboração', 'parceria com PMs e desenvolvimento desde o início, várias áreas de negócio ao mesmo tempo, priorização e alinhamento '
+  'de escopo, metodologias ágeis (Scrum), design iterativo, workshop de ferramentas de IA para designers'),
+ ('Prototipagem em código e IA', 'HTML, CSS, JavaScript, Claude Code, Figma via MCP, APIs de IA generativa (Gemini, PhotoRoom)'),
+ ('Ferramentas', 'Figma, Claude Code, Photoshop, Illustrator, After Effects, Premiere Pro')]
+VARIANTS['deeploy'] = ('Erick_Teixeira_CV_Product_Designer_Senior_Deeploy', dp)
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
     for key in sys.argv[1:] or VARIANTS:
