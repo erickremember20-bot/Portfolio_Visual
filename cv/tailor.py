@@ -699,6 +699,64 @@ cp['skills'] = [
  ('Ferramentas', 'Figma, Claude Code, Higgsfield, Photoshop, Illustrator, After Effects, Premiere Pro')]
 VARIANTS['compass'] = ('Erick_Teixeira_CV_UXUI_Product_Designer_Senior_Compass', cp)
 
+# --------------------------------------------------------------- Tremendous · Senior Product Designer, Core Product (new-user journeys, remote Americas) · EN
+tr = copy.deepcopy(VARIANTS['b2c_ai'][1])
+tr['headline'] = ('Senior Product Designer · Self-evident user journeys, product copy and design systems · '
+                  'AI prototyping with Claude Code and Figma MCP')
+tr['loc'] = 'São Paulo, Brazil · Remote across the Americas'
+tr['sum'] = ('Senior Product Designer with 13 years in design and digital products. I own product areas end to end: I scope the '
+             'problem, research it, design the flow and the copy, prototype it, test it with users and measure what changed. My '
+             'focus is making a journey self-evident for people who did not choose the product and have no time to learn it: on a '
+             'booking product, a 40+ price list sent by DM became a three-step self-service flow, and bookings rose from 16 to 40 '
+             'per month (2.5×; 95% CI 1.37–4.78; p = 0.002). On an internal tool, testing showed V1 demanded design knowledge, so V2 '
+             'was redesigned for non-designers: a published thumbnail in 3 minutes vs a 30-minute average before. I prototype with AI '
+             'every day (Claude, Claude Code, Figma via MCP) and bring working, code-backed artifacts to the team. I build design '
+             'systems from the ground up and document heavily: Figma files and handoff notes that carry the context, the '
+             'constraints and the implementation order, with Figma-to-code fidelity measured. Highlight of the Month at Canaltech '
+             '(Magalu Group) in September 2026.')
+canal = tr['jobs'][0]
+canal[3] = [
+ '<b>ThumbDrop, AI-powered internal product (owner, end to end):</b> framed the problem (every thumbnail queued for the design '
+ 'team) and designed a guided 4-step flow so anyone on the team could get to a finished thumbnail alone. Prototyped V1, tested it '
+ 'with 6 people, learned it demanded design knowledge, and redesigned V2 for non-designers with Claude Code ⇄ Figma via MCP, tested '
+ 'again with 6 people. Cost shown before every action, explicit loading, failure and retry states, Gemini and PhotoRoom APIs '
+ 'integrated. A published thumbnail in 3 minutes in a recorded production vs a 30-minute average before.',
+ '<b>Documentation for builders:</b> every project ships with a documented design system (components, variants, variables, tokens), '
+ 'an implementation order written in the Figma file itself, and a measured Figma-to-code check (24/24, 15/15 and 13/13 measurements '
+ 'on three products). For CT em Campo, I handed the technology team a live, interactive HTML prototype to present the campaign '
+ 'and use as reference.',
+ '<b>CT em Campo, Canaltech × Netshoes sponsorship:</b> turned contract rules into requirements and designed the campaign page '
+ 'journey to purchase, with a 2-mode design system (contrast fixed from 3.84:1 to 4.55:1 to meet WCAG), 18 assets across 6 '
+ 'placements and the landing page, solo in 15 days. Measured on the campaign page: average time on page up 63% (from about 51 s), '
+ 'and visitors who arrived ready to buy completed the purchase 27% faster (from 42 s). Adopted as the standard for sponsorships.',
+ '<b>AI in the design workflow:</b> wrote our design team\'s specs, quality rules and review history as an AI skill (Claude Code + '
+ 'Figma MCP) that works inside the real Figma file with components, variables and text styles: 30 pieces in 11 min 9 s, '
+ 'screen-recorded. Proposed the generative AI workflow the design and video teams adopted.',
+ '<b>Canaltech Link Hub:</b> design system, accessible consent dialog (LGPD), every interaction state and first-party click '
+ 'telemetry in a single 55 KB HTML file, validated by 176 automated Playwright assertions.',
+ '<b>Recognition:</b> Highlight of the Month (September 2026) for AI work that changed how my team and the teams around it work.']
+peti = tr['jobs'][1]
+peti[3][0] = ('<b>Nega Nagô, self-service booking product (owner, end to end, live at neganago.com, 2026):</b> framed the problem '
+              '(13 categories and 40+ price combinations in an image sent by DM, every question a round trip), ran usability research '
+              'with 4 user profiles in 2 rounds (grey wireframe, then high-fidelity prototype) and redesigned the journey from 6 steps '
+              'with waiting to 3 without. Wrote all product copy in the customer\'s own vocabulary; live price and deposit, '
+              'instant postal-code address lookup and availability pulled from the owner\'s Google Calendar.')
+tr['skills'] = [
+ ('Product design', 'end-to-end ownership (scope, research, design, measure), new-user and self-service journeys, multi-step flows, '
+  'information architecture, interaction design, system states (empty, loading, error, retry), mobile-first and responsive web'),
+ ('Content', 'product copy and UX writing in my own designs, written documentation for async teams, bilingual work in Portuguese '
+  'and English (my portfolio and CV ship in both)'),
+ ('AI prototyping', 'Claude, Claude Code and Figma via MCP: idea to working, code-backed prototype (HTML, CSS, JavaScript, API '
+  'integration); reusable agent skills; generative AI APIs (Gemini, PhotoRoom); automated UI checks with Playwright'),
+ ('Design systems', 'Figma components, variants, variables with modes, auto layout, design tokens mapped to CSS, documentation, '
+  'accessibility (WCAG)'),
+ ('Research and measurement', 'usability testing, qualitative research, success metrics, before-and-after measurement with '
+  'statistical analysis, GA4 custom events, first-party telemetry'),
+ ('Collaboration', 'one designer working with product, engineering and several business teams at once; requirements from business '
+  'rules; handoff with implementation order'),
+ ('Tools', 'Figma, Claude Code, Claude, Playwright, Photoshop, Illustrator, After Effects')]
+VARIANTS['tremendous'] = ('Erick_Teixeira_CV_Senior_Product_Designer_Tremendous', tr)
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
     for key in sys.argv[1:] or VARIANTS:
