@@ -649,6 +649,56 @@ dp['skills'] = [
  ('Ferramentas', 'Figma, Claude Code, Photoshop, Illustrator, After Effects, Premiere Pro')]
 VARIANTS['deeploy'] = ('Erick_Teixeira_CV_Product_Designer_Senior_Deeploy', dp)
 
+# --------------------------------------------------------------- Compass UOL · UX/UI Product Designer Senior (remoto, discovery, pesquisa, produto transacional) · PT
+cp = copy.deepcopy(VARIANTS['deeploy'][1])
+cp['headline'] = ('Senior Product Designer · UX/UI · Discovery e pesquisa (qualitativa e quantitativa) · Fluxos, protótipos e '
+                  'testes de usabilidade · Design System · IA aplicada')
+cp['sum'] = ('Senior Product Designer com 13 anos em design e produtos digitais, atuando de ponta a ponta: discovery, hipóteses, '
+             'pesquisa qualitativa e quantitativa, arquitetura da informação, fluxos, wireframes, protótipos de alta fidelidade e '
+             'testes de usabilidade. Decido com dados: no Nega Nagô, testei a jornada em 2 rodadas com usuárias (wireframe e alta '
+             'fidelidade) antes de construir, e medi o resultado depois do lançamento: o fluxo de agendamento '
+             'caiu de 6 passos para 3 e os agendamentos subiram de 16 para 40 por mês (2,5×; IC 95% 1,37–4,78; p = 0,002). Trabalho '
+             'junto de PMs, Tecnologia e áreas de negócio, transformando regras e descobertas em requisitos claros e viáveis, com '
+             'design system documentado e handoff conferido entre Figma e código. Levo a IA para dentro do processo de design: '
+             'Claude Code e Figma via MCP, protótipos em código (HTML, CSS e JavaScript) e uma skill de IA que desdobra campanhas '
+             'inteiras no Figma (30 peças em 11 min 9 s). Há cinco anos no Canaltech (Grupo Magalu), no time de Growth. Destaque do '
+             'mês em setembro de 2026 pelo trabalho com IA.')
+pj = cp['jobs'][1]
+pj[3][0] = ('<b>Nega Nagô, produto transacional de agendamento (2026, no ar em neganago.com):</b> no discovery, a dor era um catálogo '
+            'em imagem enviado pelo direct, em que cada dúvida virava uma ida e volta. Desenhei um fluxo de '
+            'autoatendimento e o testei em pesquisa qualitativa com 4 perfis em 2 rodadas (wireframe em '
+            'cinza e depois protótipo de alta fidelidade). Redesenhei a arquitetura da informação e a jornada, com preço e sinal '
+            'calculados na hora, linguagem da própria cliente e horários puxados da agenda da dona. Design system documentado '
+            '(9 conjuntos, 36 variantes) e front-end publicado.')
+cj = cp['jobs'][0]
+cj[3] = [cj[3][0],                        # ThumbDrop (pesquisa, V1 -> V2)
+ cj[3][2],                                # CT em Campo (jornada de compra, métricas)
+ '<b>Métricas e analytics:</b> defino a métrica de sucesso do projeto (no ThumbDrop, o '
+ 'tempo até a thumb publicada) e instrumento a leitura: eventos '
+ 'personalizados no GA4, telemetria first-party e análise antes e depois do lançamento.',
+ cj[3][1],                                # Documentação e handoff
+ cj[3][3],                                # várias áreas
+ '<b>IA aplicada ao processo de design:</b> transformei as specs, as regras de qualidade e o histórico de revisão do time de '
+ 'design em uma skill de IA (Claude Code + Figma MCP) que desdobra campanhas inteiras no Figma com o design system: 30 peças em '
+ '11 min 9 s, medido e gravado em tela. Concebi o fluxo de IA generativa adotado pelos times de design e de vídeo, e integrei as '
+ 'APIs Gemini e PhotoRoom no ThumbDrop.',
+ cj[3][6]]                                # Reconhecimento
+cp['skills'] = [
+ ('Product Design e UX', 'discovery contínuo, formulação de hipóteses, pesquisa qualitativa e quantitativa, testes de usabilidade, '
+  'design de interação, arquitetura da informação, jornadas e fluxos de navegação, wireframes, protótipos de baixa e alta '
+  'fidelidade, UX writing'),
+ ('Design System e UI', 'Figma (componentes, variantes, variáveis com modos, auto layout), design tokens, documentação técnica de '
+  'UI, consistência visual, design responsivo, acessibilidade (WCAG)'),
+ ('Dados e métricas', 'métrica de sucesso, medição antes e depois, análise estatística de resultado, Google Analytics 4 (eventos '
+  'personalizados), telemetria first-party, leitura de funil'),
+ ('Produto e colaboração', 'parceria com PMs, Tecnologia e áreas de negócio, tradução de regras de negócio em requisitos, metodologias '
+  'ágeis (Scrum), design iterativo, handoff conferido entre Figma e código'),
+ ('IA aplicada', 'Claude Code, Figma via MCP, skills reutilizáveis para agentes, APIs de IA generativa (Gemini, PhotoRoom), '
+  'Higgsfield, workshop de ferramentas de IA para designers'),
+ ('Prototipagem em código', 'HTML, CSS, JavaScript, testes automatizados com Playwright'),
+ ('Ferramentas', 'Figma, Claude Code, Higgsfield, Photoshop, Illustrator, After Effects, Premiere Pro')]
+VARIANTS['compass'] = ('Erick_Teixeira_CV_UXUI_Product_Designer_Senior_Compass', cp)
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
     for key in sys.argv[1:] or VARIANTS:
