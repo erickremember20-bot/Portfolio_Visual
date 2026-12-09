@@ -757,6 +757,59 @@ tr['skills'] = [
  ('Tools', 'Figma, Claude Code, Claude, Playwright, Photoshop, Illustrator, After Effects')]
 VARIANTS['tremendous'] = ('Erick_Teixeira_CV_Senior_Product_Designer_Tremendous', tr)
 
+# --------------------------------------------------------------- AI Designer · generative AI + traditional design for marketing, product and brand · EN
+ad = copy.deepcopy(VARIANTS['aivideo'][1])
+ad['headline'] = ('AI Designer · Generative AI image and video, brand, marketing and product design · '
+                  'Prompting, art direction and production-ready output')
+ad['sum'] = ('Designer with 13 years in brand, marketing and digital product design, now working AI-first. I turn ideas into '
+             'polished, on-brand work fast: I write and iterate prompts, then art-direct and finish the output in Figma and Adobe '
+             'tools until it is production-ready, with a human review of every piece. At Canaltech (Magalu Group) I designed the '
+             'generative AI workflow adopted by the design and video teams (image work that took hours now takes about 30 minutes), '
+             'built an AI skill that rolls a key visual out into 30 ad formats in 11 minutes inside Figma with our design system, '
+             'and scaled two hand-drawn brand identities with AI into patterns, social pieces, site takeovers and a presentation '
+             'deck. I also design web and app interfaces and prototype them in HTML and CSS. Named Professional of the Year in '
+             'Innovation and Technology at Canaltech (December 2026).')
+j = ad['jobs'][0]
+j[2] = ('Visual and product design with Marketing, Sales, Video, Journalism and Technology, in the Growth team: paid and organic '
+        'media, brand, web and product.')
+j[3] = [
+ '<b>Recognition:</b> Professional of the Year in Innovation and Technology (December 2026) and Highlight of the Month '
+ '(September 2026), for AI work that changed how my team and the teams around it produce.',
+ '<b>Generative AI workflow:</b> on my own initiative, tested AI tools and designed the production workflow (Higgsfield) now used '
+ 'by the design and video teams: image manipulations that took hours in Photoshop take about 30 minutes, and the video team '
+ 'produces supporting videos and scenes on its own. Made the AI campaign video for Canaltech\'s Black Friday (Lu do Magalu, '
+ 'animated with Seedance in Higgsfield).',
+ '<b>Brand identities scaled with AI:</b> hand-drew the core of Podcast Canaltech and CT News (symbol, logo versions, palette, '
+ 'typography, rules), then scaled both systems with AI inside Figma: patterns, social pieces, site takeovers and a presentation '
+ 'deck, every piece reviewed by me against the brand rules. Animated the mobile takeovers in Figma Motion.',
+ '<b>Paid and organic media at scale:</b> wrote our team\'s specs, quality rules and review history as an AI skill that rolls a key '
+ 'visual out into every format (Meta, Google Display, Performance Max, site takeovers) inside the real Figma file: 30 pieces in '
+ '11 min 9 s, screen-recorded; the JOVI Black Friday campaign was approved with zero change requests. Ads for Apple, Samsung, '
+ 'Huawei, Motorola and JOVI.',
+ '<b>CT em Campo (Canaltech × Netshoes):</b> concept, brand, key visuals unfolded with AI into the campaign pieces, 18 assets across '
+ '6 placements, motion for Reels and a coded landing page, solo in 15 days; contrast fixed from 3.84:1 to 4.55:1 to meet WCAG.',
+ '<b>Web and app design:</b> ThumbDrop, an AI thumbnail editor for non-designers (usability tested, Gemini and PhotoRoom APIs, '
+ 'a thumbnail in 3 minutes vs 30 before); Canaltech Link Hub, an accessible single-file HTML page.']
+pp = ad['jobs'][1]
+pp[3] = [
+ '<b>Nega Nagô:</b> brand, 13 art-directed images (with a written visual contract for colour, light and angle), design system and '
+ 'website for a braiding studio; bookings rose from 16 to 40 per month.',
+ '<b>AI video projects:</b> experimental short film testing a full AI pipeline (concept in Nano Banana 2, animation in Kling 3.0), '
+ 'AI brand storytelling and logo animation pieces.',
+ '<b>Vitrine do Artesanato:</b> weekly campaign creative and landing pages for the client\'s TV campaigns on RedeTV.']
+ad['skills'] = [
+ ('Generative AI', 'Higgsfield, Nano Banana 2, Kling 3.0, Seedance; prompt writing and iteration for image and video; art '
+  'direction and finishing of AI output; testing and adopting new AI tools and workflows; Claude Code and Figma via MCP'),
+ ('Design fundamentals', 'layout, typography, color, composition, hierarchy, art direction, brand guidelines and consistency'),
+ ('Marketing and brand', 'paid and organic social (Meta feed, stories, reels), Google Display, Performance Max, site takeovers, '
+  'key visuals, brand identities, presentation decks'),
+ ('Product and web', 'UI/UX, design systems in Figma, usability testing, accessibility (WCAG), HTML, CSS, JavaScript'),
+ ('Motion and video', 'Figma Motion, After Effects, Premiere Pro, short-form video, AI video'),
+ ('Quality and responsible use', 'human review of every AI output against brand rules, accessibility checks, automated QA with '
+  'Playwright'),
+ ('Tools', 'Figma, Photoshop, Illustrator, After Effects, Premiere Pro, Higgsfield, Claude Code')]
+VARIANTS['aidesigner'] = ('Erick_Teixeira_CV_AI_Designer', ad)
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
     for key in sys.argv[1:] or VARIANTS:
