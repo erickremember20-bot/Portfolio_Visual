@@ -117,6 +117,10 @@ T = {
     'o design system · componentes e variantes': 'the design system · components and variants',
     'Comparei o código contra o Figma por medição, não a olho.': 'I compared the code against Figma by measurement, not by eye.',
     'construção · Figma → MCP → código → QA → no ar': 'build · Figma → MCP → code → QA → live',
+    'A documentação, no próprio arquivo.': 'The documentation, in the file itself.',
+    'Seis páginas no Figma de produção: mapa, estados, anatomia, correto e incorreto e do token ao código. As regras vêm das descrições dos próprios componentes.':
+        'Six pages in the production Figma file: map, states, anatomy, do and don\'t, and token to code. The rules come from the components\' own descriptions.',
+    'documentação · mapa → estados → anatomia → regras → token': 'documentation · map → states → anatomy → rules → token',
     'Do Figma ao ar, pelo MCP.': 'From Figma to live, through MCP.',
     'Cada tela sai do Figma pelo MCP, o Claude Code constrói em HTML e CSS, a suíte confere contra o Figma e só então vai ao ar.': 'Each screen leaves Figma through MCP, Claude Code builds it in HTML and CSS, the suite checks it against Figma, and only then does it go live.',
     'Uma suíte em Playwright abre o protótipo nos dois breakpoints e lê o valor computado de cada gap, largura e altura. Quatro erros que pareciam certos na tela apareceram assim. Dois deles: no grid do catálogo, o nome mais longo esticava a própria coluna e espremia as vizinhas — na tela passava por diferença de foto, era o track dimensionado pelo conteúdo; e o bloco de endereço recebia o atributo hidden corretamente, mas a classe ganhava do padrão do navegador e ele continuava visível — uma linha consertou outros três lugares que estavam quebrados em silêncio.':

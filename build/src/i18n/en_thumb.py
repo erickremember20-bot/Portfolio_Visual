@@ -1,5 +1,9 @@
 # PT -> EN: ThumbDrop case
 T = {
+    'A documentação, no próprio arquivo.': 'The documentation, in the file itself.',
+    'Seis páginas no Figma de produção: mapa, estados, anatomia, correto e incorreto e um modo em duas escalas. As regras vêm das descrições dos componentes e do handoff.':
+        "Six pages in the production Figma file: map, states, anatomy, do and don't, and one mode in two scales. The rules come from the components' descriptions and the handoff.",
+    'documentação · mapa → estados → anatomia → regras → escalas': 'documentation · map → states → anatomy → rules → scales',
     'ThumbDrop · Erick Teixeira': 'ThumbDrop · Erick Teixeira',
     'Ferramenta interna que tirou a thumbnail da fila do time de design, com IA dentro do editor.':
         'An internal tool that took thumbnails out of the design team’s queue, with AI inside the editor.',

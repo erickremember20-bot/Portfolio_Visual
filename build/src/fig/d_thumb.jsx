@@ -457,6 +457,19 @@ export default function CaseThumbDropV3Desktop1400() {
             Desktop e mobile usam a mesma base visual e os mesmos componentes, com ajustes responsivos para cada largura. No Figma, as coleções de tipografia e de layout têm os modos Desktop e Mobile.
           </p>
         </div>
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full" data-node-id="4216:42" data-name="documentação · no próprio arquivo">
+          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#232323] text-[20px] tracking-[0.4px] w-full" data-node-id="4216:43">
+                    A documentação, no próprio arquivo.
+                  </p>
+          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="4216:44">
+                    Seis páginas no Figma de produção: mapa, estados, anatomia, correto e incorreto e um modo em duas escalas. As regras vêm das descrições dos componentes e do handoff.
+                  </p>
+          <div className="bg-[#d0cdca] content-stretch flex flex-col h-[653px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="4216:45" data-name="[vídeo] documentação · mapa → estados → anatomia → regras → escalas">
+            <div className="h-[653px] w-[1160px] relative shrink-0" data-node-id="4216:46" data-name="card - documentacao thumbdrop 1">
+              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardConstrucaoThumb1} />
+            </div>
+          </div>
+        </div>
         <div className="bg-[#675d54] content-stretch flex flex-col h-[460px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:6791" data-name="[mockup] a biblioteca no Figma · fundações e componentes">
           <div className="h-[653px] relative shrink-0 w-[1160px]" data-node-id="2230:6792" data-name="card - biblioteca 1">
             <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardBiblioteca1} />

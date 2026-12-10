@@ -924,6 +924,11 @@ e em operação" x="20" y="52" width="192" height="42" />
         <text id="4194:44" name="linha" x="0" y="38" width="1160" height="24" />
         <frame id="4194:45" name="[vídeo] construção" x="0" y="78" width="1160" height="653">
           <rounded-rectangle id="4194:46" name="card - construcao 1" x="0" y="0" width="1160" height="653" />
+            <frame id="4215:42" name="documentação · no próprio arquivo" x="0" y="1307" width="1160" height="731">
+        <text id="4215:43" name="A documentação" x="0" y="0" width="1160" height="22" />
+        <text id="4215:44" name="linha" x="0" y="38" width="1160" height="24" />
+        <frame id="4215:45" name="[vídeo] documentação" x="0" y="78" width="1160" height="653">
+          <rounded-rectangle id="4215:46" name="card - documentacao 1" x="0" y="0" width="1160" height="653" />
         </frame>
       </frame>
 <frame id="2230:7306" name="card" x="0" y="1053" width="1160" height="206">
@@ -2582,6 +2587,11 @@ e em operação" x="20" y="52" width="296" height="42" />
         <text id="4194:49" name="linha" x="0" y="32" width="336" height="72" />
         <frame id="4194:50" name="[vídeo] construção" x="0" y="116" width="336" height="189">
           <rounded-rectangle id="4194:51" name="card - construcao 1" x="0" y="0" width="336" height="189" />
+            <frame id="4215:47" name="documentação · no próprio arquivo" x="0" y="1418" width="336" height="305">
+        <text id="4215:48" name="A documentação" x="0" y="0" width="336" height="20" />
+        <text id="4215:49" name="linha" x="0" y="32" width="336" height="72" />
+        <frame id="4215:50" name="[vídeo] documentação" x="0" y="116" width="336" height="189">
+          <rounded-rectangle id="4215:51" name="card - documentacao 1" x="0" y="0" width="336" height="189" />
         </frame>
       </frame>
 <frame id="2247:2041" name="card" x="0" y="884" width="336" height="502">
@@ -3778,6 +3788,16 @@ solo" x="20" y="52" width="296" height="42" />
   <node id="4202:49" width="336" height="120" />
   <node id="4202:50" width="336" height="189" />
   <node id="4202:51" width="336" height="189" />
+  <node id="4216:42" width="1160" height="755" />
+  <node id="4216:43" width="1160" height="22" />
+  <node id="4216:44" width="1160" height="48" />
+  <node id="4216:45" width="1160" height="653" />
+  <node id="4216:46" width="1160" height="653" />
+  <node id="4216:47" width="336" height="353" />
+  <node id="4216:48" width="336" height="20" />
+  <node id="4216:49" width="336" height="120" />
+  <node id="4216:50" width="336" height="189" />
+  <node id="4216:51" width="336" height="189" />
   <node id="4203:42" width="1160" height="755" />
   <node id="4203:43" width="1160" height="22" />
   <node id="4203:44" width="1160" height="48" />

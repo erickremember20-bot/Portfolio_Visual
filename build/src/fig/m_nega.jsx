@@ -460,6 +460,19 @@ export default function CaseNegaNagoV3Mobile360() {
             </p>
           </div>
         </div>
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full" data-node-id="4215:47" data-name="documentação · no próprio arquivo">
+          <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#232323] text-[18px] tracking-[0.36px] w-full" data-node-id="4215:48">
+            A documentação, no próprio arquivo.
+          </p>
+          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[16px] tracking-[0.32px] w-full" data-node-id="4215:49">
+            Seis páginas no Figma de produção: mapa, estados, anatomia, correto e incorreto e do token ao código. As regras vêm das descrições dos próprios componentes.
+          </p>
+          <div className="bg-[#d0cdca] content-stretch flex flex-col aspect-[336/189] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="4215:50" data-name="[vídeo] documentação · mapa → estados → anatomia → regras → token">
+            <div className="aspect-[336/189] w-full relative shrink-0" data-node-id="4215:51" data-name="card - documentacao 1">
+              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardConstrucao1} />
+            </div>
+          </div>
+        </div>
         <div className="bg-[#d0cdca] content-stretch flex flex-col h-[151px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2247:2039" data-name="[mockup] o design system · componentes e variantes">
           <div className="aspect-[336/189] relative shrink-0 w-full" data-node-id="2247:2040" data-name="card - design system 1">
             <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardDesignSystem1} />
