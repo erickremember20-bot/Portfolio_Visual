@@ -214,8 +214,8 @@ export default function CaseNegaNagoV3Mobile360() {
           </div>
         </div>
         <div className="content-stretch flex flex-col gap-[32px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2247:1933" data-name="[mockup anotado] a mensagem que sai do site">
-          <div className="bg-[#675d54] content-stretch flex flex-col h-[127px] items-center justify-center overflow-clip px-[20px] relative rounded-[12px] shrink-0 w-full" data-node-id="2247:1934" data-name="[mockup] a mensagem que sai do site">
-            <div className="aspect-[296/112] relative shrink-0 w-full" data-node-id="2247:1935" data-name="card - whatsapp - neganago 1">
+          <div className="bg-[#675d54] content-stretch flex flex-col aspect-[336/189] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2247:1934" data-name="[mockup] a mensagem que sai do site">
+            <div className="aspect-[336/189] relative shrink-0 w-full" data-node-id="2247:1935" data-name="card - whatsapp - neganago 1">
               <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardWhatsappNeganago1} />
             </div>
           </div>

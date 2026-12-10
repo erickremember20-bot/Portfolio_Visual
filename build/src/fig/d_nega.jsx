@@ -242,8 +242,8 @@ export default function CaseNegaNagoV3Desktop1400() {
           </div>
         </div>
         <div className="content-stretch flex flex-col gap-[48px] items-start overflow-clip relative shrink-0 w-[1160px]" data-node-id="2230:7198" data-name="[mockup anotado] a mensagem que sai do site">
-          <div className="bg-[#675d54] content-stretch flex flex-col h-[440px] items-center justify-center overflow-clip px-[80px] relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7199" data-name="[mockup] a mensagem que sai do site">
-            <div className="h-[440px] relative shrink-0 w-[1160px]" data-node-id="2230:7200" data-name="card - whatsapp - neganago 1">
+          <div className="bg-[#675d54] content-stretch flex flex-col h-[653px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7199" data-name="[mockup] a mensagem que sai do site">
+            <div className="h-[653px] relative shrink-0 w-[1160px]" data-node-id="2230:7200" data-name="card - whatsapp - neganago 1">
               <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardWhatsappNeganago1} />
             </div>
           </div>

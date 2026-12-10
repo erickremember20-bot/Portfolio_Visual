@@ -781,9 +781,9 @@ e em operação" x="20" y="52" width="192" height="42" />
           </frame>
         </frame>
       </frame>
-      <frame id="2230:7198" name="[mockup anotado] a mensagem que sai do site" x="0" y="938" width="1160" height="669">
-        <frame id="2230:7199" name="[mockup] a mensagem que sai do site" x="0" y="0" width="1160" height="440">
-          <rounded-rectangle id="2230:7200" name="card - whatsapp - neganago 1" x="0" y="0" width="1160" height="440" />
+      <frame id="2230:7198" name="[mockup anotado] a mensagem que sai do site" x="0" y="938" width="1160" height="882">
+        <frame id="2230:7199" name="[mockup] a mensagem que sai do site" x="0" y="0" width="1160" height="653">
+          <rounded-rectangle id="2230:7200" name="card - whatsapp - neganago 1" x="0" y="0" width="1160" height="653" />
         </frame>
         <frame id="2230:7201" name="anotações" x="0" y="488" width="1160" height="181">
           <frame id="2230:7202" name="anot 1" x="0" y="0" width="370.6666564941406" height="181">
@@ -2444,9 +2444,9 @@ e em operação" x="20" y="52" width="296" height="42" />
           </frame>
         </frame>
       </frame>
-      <frame id="2247:1933" name="[mockup anotado] a mensagem que sai do site" x="0" y="1407" width="336" height="766">
-        <frame id="2247:1934" name="[mockup] a mensagem que sai do site" x="0" y="0" width="336" height="127">
-          <rounded-rectangle id="2247:1935" name="card - whatsapp - neganago 1" x="20" y="7.5" width="296" height="112" />
+      <frame id="2247:1933" name="[mockup anotado] a mensagem que sai do site" x="0" y="1407" width="336" height="828">
+        <frame id="2247:1934" name="[mockup] a mensagem que sai do site" x="0" y="0" width="336" height="189">
+          <rounded-rectangle id="2247:1935" name="card - whatsapp - neganago 1" x="0" y="0" width="336" height="189" />
         </frame>
         <frame id="2247:1936" name="anotações" x="0" y="159" width="336" height="607">
           <frame id="2247:1937" name="anot 1" x="0" y="0" width="336" height="205">
