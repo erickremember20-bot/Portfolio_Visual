@@ -501,11 +501,6 @@ export default function CaseNegaNagoV3Desktop1400() {
             </div>
           </div>
         </div>
-        <div className="bg-[#d0cdca] content-stretch flex flex-col h-[520px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7304" data-name="[mockup] o design system · componentes e variantes">
-          <div className="h-[653px] relative shrink-0 w-[1160px]" data-node-id="2230:7305" data-name="card - design system 1">
-            <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgCardDesignSystem1} />
-          </div>
-        </div>
         <div className="[word-break:break-word] bg-[#232323] content-stretch flex flex-col gap-[16px] items-start overflow-clip px-[40px] py-[36px] relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7306" data-name="card">
           <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#a39383] text-[20px] tracking-[0.4px] w-full" data-node-id="2230:7307">
             Comparei o código contra o Figma por medição, não a olho.

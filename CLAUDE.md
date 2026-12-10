@@ -29,7 +29,7 @@ then `python3 build/build.py` (HTML). Developed on branch `claude/tender-fermi-w
 - Base CV has the award (PT/EN); CV link (Drive) `1mZw9yVKrNZ0_J1DJngmNKSUkGXpfxWwy` in `LINKS['cv']`.
 
 ## "A documentação" videos on the cases (Dec 2026)
-- Nega Nagô `13-documentacao.mp4` (script `build/motion/ds_docs/doc_nega.py`) and ThumbDrop `09-documentacao.mp4` (`doc_thumb.py`): block "A documentação, no próprio arquivo." in 05 · Sistema, right after the numbers, before the existing DS video. Portfolio Figma blocks 4215:42 / 4215:47 (Nega) and 4216:42 / 4216:47 (ThumbDrop). PT-only videos for now (doc pages are in PT).
+- Nega Nagô `13-documentacao.mp4` (script `build/motion/ds_docs/doc_nega.py`) and ThumbDrop `09-documentacao.mp4` (`doc_thumb.py`): block "A documentação, no próprio arquivo." in 05 · Sistema, right after the numbers, before the existing DS video. On Nega Nagô the old DS video block (`2230:7304` / mobile `2247:2039`, `08-design-system`) was removed from the JSX (Erick, Dec 2026: redundant with the documentation video); don't bring it back. Portfolio Figma blocks 4215:42 / 4215:47 (Nega) and 4216:42 / 4216:47 (ThumbDrop). PT-only videos for now (doc pages are in PT).
 
 ## Analytics (GA4, done Dec 2026)
 GA4 `G-TM34J12CLE` with custom events in `SITE_JS` (build.py), no extra libraries: `click_linkedin`, `click_contato`
