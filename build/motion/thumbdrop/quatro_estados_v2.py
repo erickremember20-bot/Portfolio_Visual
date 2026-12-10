@@ -84,7 +84,7 @@ BG = np.zeros((H, W, 3), np.float32); BG[:] = INK
 for (cx, cy, rx, ry, col, k) in [(1250, 420, 900, 520, BLUE, .10), (420, 820, 700, 420, VIOL, .07), (1500, 900, 600, 300, CYAN, .04)]:
     BG += (np.exp(-(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2)) * k)[..., None] * col
 BG *= (1 - .35 * (((xx - 960) / 1100) ** 2 + ((yy - 540) / 700) ** 2)).clip(.55, 1)[..., None]
-GRAIN = [np.random.default_rng(i).normal(0, 3.2, (H, W)).astype(np.float32)[..., None] for i in range(8)]
+GRAIN = [np.random.default_rng(i).normal(0, 1.3, (H, W)).astype(np.float32)[..., None] for i in range(8)]
 
 # ---------------------------------------------------------------- 3D plane projection
 STACK_C = (1262, 540)
@@ -499,7 +499,7 @@ if __name__ == '__main__':
             cv2.imwrite('at_%s.png' % tt, render(float(tt)).clip(0, 255).astype(np.uint8))
         sys.exit()
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H),
-                          '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'slow',
+                          '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '18', '-preset', 'slow',
                           '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
     N = int(T * FPS)
     for i in range(N):
