@@ -80,7 +80,7 @@ Principles:
     keeping principle 9.
 
 ## Approved covers (use in every HTML update)
-- ThumbDrop: `assets/home/capas/thumbdrop.mp4` (+ `-en`, same video): AI version with the feed at the end, 11 s.
+- ThumbDrop: `assets/home/capas/thumbdrop.mp4` (+ `-en`, same video; poster from 3.0 s): AI version with the feed at the end, 11 s. v2 (Dec 2026): Passo 1 now shows Erick's real upload (Rime on green screen, `build/motion/thumbdrop/passo1_fundo_verde.jpg`, Figma 2066:1132) and the "Remover fundo" blade wipes the green away into the cut-out. Script `build/motion/capa_td.py`.
 - Nega Nagô: `assets/home/capas/nega-nago.mp4` (+ `-en`, same video): frontal phone with lifted components, 9 s.
 - JOVI: `assets/cases/jovi/00-capa.mp4` (+ `-en`, same video; poster `00-capa*.jpg` from 8.3 s): agent → design system → Story / takeover edges / Display → wall of the 30 pieces → "30 peças em 11 min 9 s", 10 s. Script `build/motion/capa_jovi.py`.
 - Canaltech Branding (Podcast + CT News): `assets/cases/canaltech-branding/00-capa.mp4` (+ `-en`; poster from 4.5 s): a dot comes out of the Canaltech balloon and draws its own path → hand-made core (logo, colours, fonts) gives it the brand colour → the AI sparkle catches it, turns 90° and throws it → one dot becomes many and each blooms into a real piece; 8 s loop. Script `build/motion/branding/capa_branding.py` (layers exported from Figma frame "Motion · Origem", portfolio file).

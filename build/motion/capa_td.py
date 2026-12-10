@@ -1,5 +1,6 @@
 """ThumbDrop home cover, AAA version.
-A (0-6.0s)  editor flow (centered base video) + virtual camera + AI effects
+A (0-6.0s)  editor flow (centered base video) + virtual camera + AI effects; Passo 1 shows the real
+            green-screen photo, and the "Remover fundo" scan takes the green away (v2, Dec 2026)
 B (6.0-7.3) download -> the thumbnail lifts out of the editor in 3D with a light sweep
 C (7.3-9.9) lands in a video feed next to the other published thumbs; the feed scrolls
 D (9.9-11)  back to the empty editor (identical to frame 0) for a seamless loop."""
@@ -101,6 +102,29 @@ reg = _f[y0:y1, x0:x1]
 wh = ((reg.min(2) > 200) & (np.ptp(reg, 2) < 30)).astype(np.uint8)
 wh[:, int((x1 - x0) * .62):] = 0               # left part only (the person)
 OUTLINE = np.zeros((H, W), np.float32); OUTLINE[y0:y1, x0:x1] = wh
+
+# Passo 1 as it really is: the photo arrives on its green screen (Figma, Thumbdrop_mockups, Desktop · Passo 1).
+# Same composition as the recorded canvas, so only the background changes when "Remover fundo" runs.
+_GP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'thumbdrop', 'passo1_fundo_verde.jpg')
+GREEN = cv2.resize(cv2.imread(_GP), (CANVAS[2] - CANVAS[0], CANVAS[3] - CANVAS[1]), interpolation=cv2.INTER_AREA).astype(np.float32)
+_E = cv2.imread(FR[8]).astype(np.float32)[CANVAS[1]:CANVAS[3], CANVAS[0]:CANVAS[2]]     # empty dropzone
+_C = cv2.imread(FR[46]).astype(np.float32)[CANVAS[1]:CANVAS[3], CANVAS[0]:CANVAS[2]]    # cut-out, before any fx
+_D = (_C - _E).ravel(); _DD = float(_D @ _D)
+def greenify(f, i, t):
+    """Before the scan the canvas shows the green-screen photo; the scan line removes the green behind it."""
+    if t >= 1.56 or i < 11: return
+    x0, y0, x1, y1 = CANVAS
+    reg = f[y0:y1, x0:x1]
+    a = float(np.clip(((reg - _E).ravel() @ _D) / _DD, 0, 1)) if i < 26 else 1.0     # upload fade-in weight
+    g = reg + a * (GREEN - _C)
+    if t <= 1.0:
+        f[y0:y1, x0:x1] = g; return
+    sx = (x1 - x0) * sm(seg(t, 1.0, 1.55))
+    xx = np.arange(x1 - x0, dtype=np.float32)[None, :, None]
+    k = np.clip((xx - sx) / 70 + 1, 0, 1)            # 0 = removed (left of the line), 1 = green; soft 70 px tail
+    out = reg * (1 - k) + g * k
+    tail = np.clip(1 - np.abs(xx - sx + 35) / 35, 0, 1) * (1 - k)    # light where the green dissolves
+    f[y0:y1, x0:x1] = out + tail * CYAN[None, None, :] * .25
 
 def fx(img, t):
     """AI effects on the editor (base-video coordinates)."""
@@ -247,6 +271,7 @@ def render(t):
     # ---------------- A: editor + camera + AI fx
     if t < 6.0:
         f = src(round(t * 30))
+        greenify(f, round(t * 30), t)
         fx(f, t)
         out, _ = apply_cam(f, t)
         return out
