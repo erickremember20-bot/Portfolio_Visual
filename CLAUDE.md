@@ -22,6 +22,12 @@ then `python3 build/build.py` (HTML). Developed on branch `claude/tender-fermi-w
 - Home "about me" text cut off in EN (desktop): fixed. Hero `2230:7616` in `d_home.jsx` uses `min-h-[677px]` (hugs the content). Never cut text in any language.
 - The Figma button ("Ver protótipo", frames named `cta` / `ver o case`) was removed from every case, in the JSX and in the portfolio Figma file (V3, V4 and the CT v5 frames). Don't bring it back.
 
+## Award and Home photo (Dec 2026)
+- Erick won **Profissional do Ano em Inovação e Tecnologia** (Canaltech, Grupo Magalu, Dec 2026), for the year's AI and innovation work (not for one specific case). Also Destaque do mês (Sep 2026).
+- Home hero shows it under the subtitle: Phosphor `trophy` (regular, v2.1.1, inline in `build.py` icons) + "Profissional do Ano em Inovação e Tecnologia" / "Canaltech · Grupo Magalu · 2026" (desktop and mobile JSX, EN in `en_jovi.py`).
+- Home photo = Erick with the trophy (portfolio Figma `4210:44`, 1200×899) in `assets/home/hero/foto-perfil.jpg`.
+- Base CV has the award (PT/EN); CV link (Drive) `1mZw9yVKrNZ0_J1DJngmNKSUkGXpfxWwy` in `LINKS['cv']`.
+
 ## Analytics (GA4, done Dec 2026)
 GA4 `G-TM34J12CLE` with custom events in `SITE_JS` (build.py), no extra libraries: `click_linkedin`, `click_contato`
 (copy e-mail / mailto), `download_curriculo` (Drive CV link), and on case pages `video_capa_play` (first play of the

@@ -6,6 +6,10 @@ T = {
     'Erick Teixeira · Senior Product Designer': 'Erick Teixeira · Senior Product Designer',
     'Senior Product Designer. Treze anos de design: produto, design system e campanha em escala, com skills de IA dentro do fluxo.':
         'Senior Product Designer. Thirteen years in design: product, design systems and campaigns at scale, with AI skills inside the workflow.',
+    'Profissional do Ano em Inovação e Tecnologia':
+        'Professional of the Year in Innovation and Technology',
+    'Canaltech · Grupo Magalu · 2026':
+        'Canaltech · Magalu Group · 2026',
     'Desenho produto, campanha e design system em escala — e uso IA para prototipar em código e tirar o trabalho repetitivo do time.':
         'I design products, campaigns and design systems at scale — and use AI to prototype in code and take repetitive work off the team.',
     'Treze anos de design. Comecei em direção de arte, passei por marca, campanha, produto e design system — e hoje faço tudo isso na mesma entrega, ao lado dos times de marketing, comercial, vídeo e jornalismo. Também construo as ferramentas de IA do time: skills para agentes como o Claude Code, ligadas via MCP ao Figma, ao Higgsfield e ao nosso design system. Os cinco cases abaixo estão documentados de ponta a ponta, inclusive onde a IA não decidiu nada.':
