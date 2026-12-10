@@ -2,13 +2,16 @@
 A (0-6.0s)  editor flow (centered base video) + virtual camera + AI effects; Passo 1 shows the real
             green-screen photo, and the "Remover fundo" scan takes the green away (v2, Dec 2026)
 B (6.0-7.3) download -> the thumbnail lifts out of the editor in 3D with a light sweep
-C (7.3-9.9) lands in a video feed next to the other published thumbs; the feed scrolls
-D (9.9-11)  back to the empty editor (identical to frame 0) for a seamless loop."""
+C (7.3-11.4) lands in a video feed next to the other published thumbs; v3 (Dec 2026): coda 8.5-10.0, the BYD
+            thumb comes forward out of the feed with its label (Publieditorial · BYD Song Pro Flex DM-i, no ar no
+            Canaltech, green check = the product's "confirmed" colour); then the feed scrolls
+D (11.4-12.5) back to the empty editor (identical to frame 0) for a seamless loop."""
 import cv2, numpy as np, math, subprocess, sys, os, glob
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'capa_td.mp4'
 W, H, FPS = 1920, 1080, 30
-T = 11.0
+T = 13.7
+K0, K1 = 8.5, 10.0                                     # BYD coda window
 FR = sorted(glob.glob('fr/*.png'))                     # centered base video, 240 frames
 BGM = np.load('bgm.npy')                               # clean light background model
 
@@ -126,12 +129,14 @@ def greenify(f, i, t):
     tail = np.clip(1 - np.abs(xx - sx + 35) / 35, 0, 1) * (1 - k)    # light where the green dissolves
     f[y0:y1, x0:x1] = out + tail * CYAN[None, None, :] * .25
 
-def fx(img, t):
-    """AI effects on the editor (base-video coordinates)."""
+RING = {'tile': 1.0}
+def fx(img, t, tr=None, ts=None):
+    """AI effects on the editor (base-video coordinates). tr/ts: clock for ring rotation / sparks (hold-aware)."""
+    tr = t if tr is None else tr; ts = t if ts is None else ts
     # 1) Remover fundo: button glows, tap, AI scan reveals the subject outline
     if .70 < t < 1.75:
         a = sm(seg(t, .70, .85)) * (1 - sm(seg(t, 1.55, 1.75)))
-        grad_ring(img, BTN_RM[0], BTN_RM[1], BTN_RM[2], BTN_RM[3], 8, t, a, 3)
+        grad_ring(img, BTN_RM[0], BTN_RM[1], BTN_RM[2], BTN_RM[3], 8, tr, a, 3)
     touch(img, 300, 593, t - .95)
     if 1.0 < t < 1.75:
         u = sm(seg(t, 1.0, 1.55))
@@ -148,7 +153,7 @@ def fx(img, t):
     # 2) Filtro de IA: Dramático tile ring, glowing blade on the wipe, sparkles
     if 1.85 < t < 3.25:
         a = sm(seg(t, 1.85, 2.0)) * (1 - sm(seg(t, 3.05, 3.25)))
-        grad_ring(img, TILE_DR[0], TILE_DR[1], TILE_DR[2], TILE_DR[3], 10, t, a, 3)
+        grad_ring(img, TILE_DR[0], TILE_DR[1], TILE_DR[2], TILE_DR[3], 10, tr, a * RING['tile'], 3)
     wx = wipe_x(t)
     if wx is not None and 2.0 <= t <= 3.0:
         band = np.zeros((H, W), np.float32)
@@ -159,7 +164,7 @@ def fx(img, t):
     if 3.0 < t < 3.35:   # canvas "flash" once the AI filter lands
         a = (1 - seg(t, 3.0, 3.35)) * .22
         img[y0:y1, x0:x1] = img[y0:y1, x0:x1] * (1 - a) + 255 * a
-    draw_sparks(img, t)
+    draw_sparks(img, ts)
     # 3) download tap
     if 5.55 < t < 6.05:
         a = sm(seg(t, 5.55, 5.7))
@@ -180,8 +185,12 @@ def cam(t):
             u = sm((t - a[0]) / (b[0] - a[0]))
             return (a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u,
                     math.exp(math.log(a[3]) + (math.log(b[3]) - math.log(a[3])) * u))
+CAM_OVR = [0.0, (985, 600, 1.50)]       # v3: during the AI hold the camera frames the progress card + chosen tile
 def camM(t):
     cx, cy, z = cam(t)
+    w_, (tx_, ty_, tz_) = CAM_OVR
+    if w_ > 0:
+        cx += (tx_ - cx) * w_; cy += (ty_ - cy) * w_; z = math.exp(math.log(z) + (math.log(tz_) - math.log(z)) * w_)
     hw, hh = W / 2 / z, H / 2 / z
     cx = min(max(cx, hw), W - hw); cy = min(max(cy, hh), H - hh)
     return np.float32([[z, 0, W / 2 - z * cx], [0, z, H / 2 - z * cy]]), z
@@ -267,13 +276,79 @@ def topbar(img, a):
 LAND = [((0, 0), 1, 7.55), ((2, 0), 2, 7.65), ((0, 1), 3, 7.75), ((1, 1), 4, 7.85), ((2, 1), 5, 7.95)]
 EXTRA = [((c, r), (c + r * 2 + 1) % 6) for r in (2, 3, 4) for c in range(3)]   # rows revealed by scrolling
 
-def render(t):
+# ---------------------------------------------------------------- v3: BYD coda (K0..K1)
+from PIL import Image, ImageDraw, ImageFont
+FD = '/root/.fonts/'
+BLUE = np.array([254, 140, 28], np.float32)        # --brand-blue #1c8cfe (BGR)
+OK = np.array([168, 211, 34], np.float32)          # --feedback-success #22d3a8 (BGR)
+def text_img(txt, font, size, color, track=0):
+    f = ImageFont.truetype(FD + font, size * 2)
+    w = int(sum(f.getlength(c) + track * 2 for c in txt)) + 8; h = int(size * 2.6)
+    im = Image.new('L', (w, h), 0); d = ImageDraw.Draw(im); x = 0
+    for c in txt:
+        d.text((x, size * .2), c, font=f, fill=255); x += f.getlength(c) + track * 2
+    a = cv2.resize(np.asarray(im, np.float32) / 255, (w // 2, h // 2), interpolation=cv2.INTER_AREA)
+    return a, np.array(color, np.float32)
+LBL = [  # (alpha, colour BGR, x, y top, start time)
+    text_img('PUBLIEDITORIAL', 'Barlow-SemiBold.ttf', 22, (254, 178, 92), 2.2) + (1230, 318, 8.86),
+    text_img('BYD Song Pro', 'Barlow-Bold.ttf', 76, (255, 255, 255)) + (1230, 352, 8.93),
+    text_img('Flex DM-i', 'Barlow-Bold.ttf', 76, (255, 255, 255)) + (1230, 436, 9.00),
+    text_img('No ar no Canaltech', 'Barlow-SemiBold.ttf', 32, (219, 205, 199)) + (1290, 590, 9.16),
+]
+CHK = (1252, 611)                                   # green check centre, left of the status line
+_BG = {}
+def coda(t):
+    if 'bg' not in _BG: _BG['bg'] = feed(K0, hero=False)
+    ein = sm(seg(t, K0, K0 + .4)); eout = sm(seg(t, K1 - .42, K1)); k = ein * (1 - eout)
+    out = _BG['bg'].copy()
+    if k > .01:
+        out = cv2.GaussianBlur(out, (0, 0), .1 + 11 * k)
+        out = out * (1 - .55 * k)
+    # blue ambient light behind the lifted card
+    if k > 0:
+        g = np.zeros((H, W), np.float32); cv2.ellipse(g, (660, 560), (560, 330), 0, 0, 360, 1, -1)
+        add_glow(out, cv2.resize(cv2.resize(g, (W // 8, H // 8)), (W, H)), BLUE, .16 * k, 90)
+    # the BYD thumb leaves its slot and comes forward
+    hx, hy = slot(1, 0)
+    p = out_back(seg(t, K0, K0 + .55), 1.2) * (1 - sm(seg(t, K1 - .45, K1)))
+    cx = hx + (660 - hx) * p; cy = hy + (540 - hy) * p; w = TW + (1040 - TW) * p
+    tilt = math.sin(math.pi * seg(t, K0, K0 + .7)) - math.sin(math.pi * seg(t, K1 - .45, K1)) * .6
+    card3d(out, PUB[0], cx, cy, w, rx=6 * tilt, ry=-9 * tilt, alpha=1, shadow=.15 + .55 * min(1, p),
+           radius=12 + int(6 * p), sweep=seg(t, K0 + .3, K0 + .95))
+    # label: lines rise in, staggered; out together with a drift
+    lo = sm(seg(t, K1 - .5, K1 - .25))
+    for a, col, x, y, t0 in LBL:
+        u = sm(seg(t, t0, t0 + .32)) * (1 - lo)
+        if u <= 0: continue
+        dy = int(round(22 * (1 - sm(seg(t, t0, t0 + .32))) - 14 * lo))
+        h_, w_ = a.shape; ys, xs = y + dy, x
+        reg = out[ys:ys + h_, xs:xs + w_]; aa = (a * u)[..., None]
+        out[ys:ys + h_, xs:xs + w_] = reg * (1 - aa) + col * aa
+    # green check: the ring draws on, then the tick, with a soft pulse
+    cu = seg(t, 9.10, 9.42) * (1 - lo); tu = seg(t, 9.30, 9.52) * (1 - lo)
+    if cu > 0:
+        m = np.zeros((H * 2, W * 2), np.uint8)
+        cv2.ellipse(m, (CHK[0] * 2, CHK[1] * 2), (34, 34), -90, 0, 360 * sm(cu), 255, 5, cv2.LINE_AA)
+        if tu > 0:
+            P = [(-9, 0), (-3, 7), (10, -8)]; L1 = math.dist(P[0], P[1]); L2 = math.dist(P[1], P[2]); d = sm(tu) * (L1 + L2)
+            a0 = P[0]; a1 = P[1] if d >= L1 else (P[0][0] + (P[1][0] - P[0][0]) * d / L1, P[0][1] + (P[1][1] - P[0][1]) * d / L1)
+            cv2.line(m, (int((CHK[0] + a0[0]) * 2), int((CHK[1] + a0[1]) * 2)), (int((CHK[0] + a1[0]) * 2), int((CHK[1] + a1[1]) * 2)), 255, 6, cv2.LINE_AA)
+            if d > L1:
+                r = (d - L1) / L2; a2 = (P[1][0] + (P[2][0] - P[1][0]) * r, P[1][1] + (P[2][1] - P[1][1]) * r)
+                cv2.line(m, (int((CHK[0] + P[1][0]) * 2), int((CHK[1] + P[1][1]) * 2)), (int((CHK[0] + a2[0]) * 2), int((CHK[1] + a2[1]) * 2)), 255, 6, cv2.LINE_AA)
+        mm = cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+        pulse = math.sin(math.pi * seg(t, 9.42, 9.9))
+        add_glow(out, mm, OK, .9 + 1.4 * pulse, 10)
+        out[:] = out * (1 - mm[..., None]) + OK * mm[..., None]
+    return out
+
+def render_base(t, tcam=None):
     # ---------------- A: editor + camera + AI fx
     if t < 6.0:
         f = src(round(t * 30))
         greenify(f, round(t * 30), t)
         fx(f, t)
-        out, _ = apply_cam(f, t)
+        out, _ = apply_cam(f, t if tcam is None else tcam)
         return out
     # editor frozen on the finished thumb, with fx tail
     f = F179.copy(); fx(f, t)
@@ -305,8 +380,14 @@ def render(t):
         tex = EDIT_THUMB * (1 - q) + PUB[0] * q
         card3d(out, tex, cx, cy, w, rx * (1 - q), ry * (1 - q), 0, 1, .55, sweep=seg(t, 6.35, 6.95))
         return out
-    # ---------------- C: feed
-    if t < 9.9:
+    # ---------------- C: feed (+ BYD coda)
+    if t < 11.4:
+        if K0 <= t < K1: return coda(t)
+        return feed(t if t < K0 else t - (K1 - K0))
+    # ---------------- D: an AI light blade sweeps the feed away and reveals the empty editor (= frame 0)
+    return blade_out(t - (K1 - K0))
+
+def feed(t, hero=True):
         out = np.empty((H, W, 3), np.float32); out[:] = FEED_BG
         scroll = 0.0
         sc = seg(t, 8.55, 9.6)
@@ -327,6 +408,8 @@ def render(t):
             meta(out, c, r, sm(seg(t, t0 + .2, t0 + .6)), scroll)
         # hero
         x, y = slot(1, 0); y += scroll
+        if not hero:
+            return out
         pulse = 1 + .035 * math.sin(math.pi * seg(t, 7.3, 7.75))
         card3d(out, PUB[0], x, y, TW * pulse, alpha=1, shadow=0, radius=12, sweep=seg(t, 7.9, 8.5))
         meta(out, 1, 0, sm(seg(t, 7.35, 7.7)), scroll)
@@ -337,14 +420,15 @@ def render(t):
             cv2.rectangle(out, (int(x - TW / 2 + 10), yb), (int(x - TW / 2 + 10 + (TW - 20) * pg), yb + 4), (60, 70, 240), -1)
         topbar(out, 1.0) if t > 7.6 else None
         return out
-    # ---------------- D: an AI light blade sweeps the feed away and reveals the empty editor (= frame 0)
-    feed = render(9.899)
+
+def blade_out(t):
+    feed_ = feed(9.899)
     ed = src(0)
     u = sm(seg(t, 9.9, 10.55))
     bx = W + 220 - (W + 440) * u
     xx = np.arange(W, dtype=np.float32)
     m = np.clip((xx - bx) / 70 + .5, 0, 1)[None, :, None]          # right of blade = editor
-    out = feed * (1 - m) + ed * m
+    out = feed_ * (1 - m) + ed * m
     if 0 < u < 1:
         band = np.zeros((H, W), np.float32)
         cv2.rectangle(band, (int(bx) - 2, 0), (int(bx) + 2, H), 1, -1)
@@ -353,6 +437,78 @@ def render(t):
         out[:, max(0, int(bx) - 2):max(0, int(bx) + 2)] = 255
     return out
 
+# ---------------------------------------------------------------- v3: the real "IA processando" state (Figma 1:797)
+# The filter is not instant: the product shows its progress card (Figma "Cartão de progresso" 1:804, exported 4x
+# with the bar fill hidden; we animate the fill). The editor holds on frame HS for L seconds while it runs.
+HS, L = 59 / 30, 1.2
+CARD = cv2.imread(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'thumbdrop', 'cartao_progresso_4x.png'), -1).astype(np.float32)
+CARD_C = (826.0, 577.0); CARD_W = 440 * 848 / 1024          # base-video px (editor canvas 1024 Figma px = 848 px)
+TILE_P = (1326, 500, 1420, 572)                            # the selected "Dramático" tile in the panel
+def tcam_of(t):                                             # camera clock: eases to a near stop across the hold
+    return t - L * sm(seg(t, 1.6, 3.85))
+def card_on(out, t):
+    """progress card, drawn in screen space (crisp text) at its place on the canvas."""
+    a_in = seg(t, HS + .06, HS + .40); a_out = seg(t, HS + L - .16, HS + L + .14)
+    if a_in <= 0 or a_out >= 1: return
+    M, z = camM(tcam_of(t))
+    lift = out_back(a_in, 1.5) * (1 - sm(a_out))
+    cx = M[0, 0] * CARD_C[0] + M[0, 2]; cy = M[1, 1] * CARD_C[1] + M[1, 2] + 26 * (1 - out_back(a_in, 1.5)) - 18 * sm(a_out)
+    w = int(round(CARD_W * z * (1.10 + .08 * lift))); h = int(round(w * CARD.shape[0] / CARD.shape[1]))
+    tex = CARD.copy()
+    # progress: fast start, slow finish, full right before the slider reveal
+    u = seg(t, HS + .25, HS + L - .12); pg = 1 - (1 - u) ** 2.4
+    if pg > 0:
+        x0_, x1_ = 128, 128 + int(1504 * pg)
+        bar = np.zeros(tex.shape[:2], np.float32)
+        cv2.rectangle(bar, (x0_ + 12, 400), (max(x0_ + 12, x1_ - 12), 424), 1, -1)
+        cv2.circle(bar, (x0_ + 12, 412), 12, 1, -1, cv2.LINE_AA); cv2.circle(bar, (max(x0_ + 12, x1_ - 12), 412), 12, 1, -1, cv2.LINE_AA)
+        head = np.zeros_like(bar); cv2.circle(head, (max(x0_ + 12, x1_ - 12), 412), 10, 1, -1)
+        hg = cv2.GaussianBlur(head, (0, 0), 26)
+        tex[..., :3] = tex[..., :3] * (1 - bar[..., None]) + BLUE * bar[..., None] + (hg / max(hg.max(), 1e-6))[..., None] * np.array([255, 220, 160], np.float32) * .55 * (1 - u)
+    ti = cv2.resize(tex, (w, h), interpolation=cv2.INTER_AREA)
+    al = (ti[..., 3:] / 255) * min(1, a_in * 2.5) * (1 - sm(a_out))
+    x0_, y0_ = int(round(cx - w / 2)), int(round(cy - h / 2))
+    # shadow that grows with the lift + a soft blue halo from its stroke
+    sh = np.zeros((H, W), np.float32); cv2.rectangle(sh, (x0_ + 10, y0_ + 18), (x0_ + w - 10, y0_ + h + 18), 1, -1)
+    out *= (1 - (.30 + .25 * lift) * min(1, a_in * 2.5) * (1 - sm(a_out)) * cv2.GaussianBlur(sh, (0, 0), 26 + 16 * lift))[..., None]
+    rim = np.zeros((H, W), np.float32); cv2.rectangle(rim, (x0_, y0_), (x0_ + w, y0_ + h), 1, 3)
+    add_glow(out, rim, BLUE, .55 * min(1, a_in * 2.5) * (1 - sm(a_out)), 16)
+    ys, xs = slice(max(0, y0_), min(H, y0_ + h)), slice(max(0, x0_), min(W, x0_ + w))
+    sub = ti[ys.start - y0_:ys.stop - y0_, xs.start - x0_:xs.stop - x0_]; aa = al[ys.start - y0_:ys.stop - y0_, xs.start - x0_:xs.stop - x0_]
+    out[ys, xs] = out[ys, xs] * (1 - aa) + sub[..., :3] * aa
+def shimmer(f, t):
+    """while the AI works: a slow soft light passing diagonally over the canvas (base coords)."""
+    k = sm(seg(t, HS + .15, HS + .45)) * (1 - sm(seg(t, HS + L - .3, HS + L)))
+    if k <= 0: return
+    x0, y0, x1, y1 = CANVAS
+    yy, xx = np.mgrid[0:y1 - y0, 0:x1 - x0].astype(np.float32)
+    pos = (xx + yy * .55) / (x1 - x0 + (y1 - y0) * .55) - (seg(t, HS + .1, HS + L) * 1.5 - .25)
+    b = np.exp(-(pos / .12) ** 2)[..., None]
+    f[y0:y1, x0:x1] += b * (CYAN * .35 + VIOL * .2)[None, None, :] * .35 * k
+def render(t):
+    RING['tile'] = 1.0
+    CAM_OVR[0] = sm(seg(t, HS - .3, HS + .45)) * (1 - sm(seg(t, HS + L - .1, HS + L + .6)))
+    if t < HS:
+        return render_base(t, tcam_of(t))
+    if t < HS + L:                                          # hold: the AI is working
+        f = src(59); greenify(f, 59, HS); RING['tile'] = 0.0
+        fx(f, HS, tr=t, ts=t)
+        a = sm(seg(t, HS, HS + .2)) * (1 - sm(seg(t, HS + L - .2, HS + L)))
+        grad_ring(f, *TILE_P, 10, t, a, 3)                 # the AI control that was chosen keeps its ring
+        shimmer(f, t)
+        out, _ = apply_cam(f, tcam_of(t))
+        card_on(out, t)
+        return out
+    tb = t - L
+    SPARKS[:] = [s_ for s_ in SPARKS if s_[0] >= HS - 1e-6]     # sparks from before the hold stay gone
+    if tb < 2.4: RING['tile'] = sm(seg(t, HS + L, HS + L + .25))
+    if tb < 6.0:
+        f = src(round(tb * 30)); greenify(f, round(tb * 30), tb); fx(f, tb)
+        out, _ = apply_cam(f, tcam_of(t))
+        card_on(out, t)
+        return out
+    return render_base(tb)
+
 if __name__ == '__main__':
     at = os.environ.get('AT')
     if at:
@@ -360,7 +516,7 @@ if __name__ == '__main__':
             SPARKS.clear()
             # warm up sparks history for that time
             for i in range(int(float(tt) * 30)):
-                if i / 30 < 6.0: fx(np.zeros((H, W, 3), np.float32), i / 30)
+                if i / 30 < 6.0 + L: render(i / 30)
             cv2.imwrite('at_%s.png' % tt, render(float(tt)).clip(0, 255).astype(np.uint8))
         sys.exit()
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H),
