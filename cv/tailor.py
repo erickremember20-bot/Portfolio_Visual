@@ -882,6 +882,65 @@ w['skills'] = [
  ('Ferramentas', 'Figma, Figma Motion, Claude Code, Higgsfield, Playwright, Photoshop, Illustrator, After Effects, Premiere Pro')]
 VARIANTS['wefit'] = ('Erick_Teixeira_CV_WeFit', w)
 
+# --------------------------------------------------------------- Athena Agentic · User Experience Engineer (EN)
+ux = copy.deepcopy(EN)
+ux['headline'] = ('User Experience Engineer · Senior Product Designer who ships front-end · '
+                  'HTML, CSS, JavaScript, Design Systems, WCAG, AI-assisted coding')
+ux['sum'] = ('Senior Product Designer with 13 years in design and digital products who designs and builds the interface himself. '
+             'I translate user needs into interaction patterns and ship them as front-end code (HTML, CSS, JavaScript), responsive '
+             'and accessible (WCAG), with automated Playwright tests that check the code against the Figma design at every '
+             'breakpoint. I code with AI every day (Claude Code, Figma via MCP) and review every line it produces: two products '
+             'I designed and built are live, a booking product where bookings rose from 16 to 40 per month and an AI thumbnail '
+             'editor that cut a thumbnail from 30 minutes to 3. I build and document design systems (tokens mapped to CSS, '
+             'components, states, anatomy, do and don\'t, token-to-code) and run usability tests, iterating on feedback and '
+             'analytics. Day to day I work with product, engineering, marketing, sales and editorial teams at Canaltech (Magalu '
+             'Group), where I was named Professional of the Year in Innovation and Technology 2026 for my AI work.')
+uc = ux['jobs'][0]
+uc[2] = ('Product design and front-end in the Growth team, partnering with Technology, Marketing, Sales, Video and Journalism.')
+uc[3] = [
+ '<b>ThumbDrop, AI thumbnail editor (design + front-end):</b> designed and built the product in HTML, CSS and JavaScript with '
+ 'AI-assisted coding, integrating the Gemini and PhotoRoom APIs, with explicit loading, failure and retry states and the credit '
+ 'cost shown before every call. Two iterative versions, each usability-tested with 6 people; V1 testing showed the interface '
+ 'demanded design knowledge, so V2 rebuilt the flow for non-designers. A thumbnail in 3 minutes in a recorded production vs a '
+ '30-minute average before.',
+ '<b>Canaltech Link Hub (front-end, accessibility):</b> design system, accessible cookie consent dialog (LGPD) and first-party '
+ 'telemetry in a single 55 KB HTML file with no build step; every interaction state (hover, press, focus, disabled) designed and '
+ 'coded; validated by 176 automated Playwright assertions.',
+ '<b>AI coding workflow (Claude Code + Figma MCP):</b> wrote our design team\'s specs, quality rules and review history as a '
+ 'reusable AI skill that builds pieces inside the real Figma file with components, variables and text styles: 30 pieces in 11 '
+ 'min 9 s, screen-recorded, vs an estimated 5–7.5 h by hand; a Black Friday campaign approved by the client with zero change '
+ 'requests.',
+ '<b>CT em Campo, Canaltech × Netshoes:</b> brand, a 2-mode design system and a live interactive HTML prototype of the landing '
+ 'page delivered to the technology team; contrast fixed from 3.84:1 to 4.55:1 to meet WCAG; purchase journey cut from six steps '
+ 'to three. Measured on the campaign page: average time on page up 63% (from about 51 s).',
+ '<b>Analytics:</b> defined GA4 custom events and first-party funnel events to read behavior after launch and iterate.',
+ '<b>Recognition:</b> Professional of the Year in Innovation and Technology 2026 (December) and Highlight of the Month '
+ '(September 2026), for AI work that changed how my team and the teams around it work.']
+up = ux['jobs'][1]
+up[3] = [
+ '<b>Nega Nagô, booking product (design + front-end, live at neganago.com):</b> research with 4 user profiles in 2 rounds (grey '
+ 'wireframe, then high-fidelity prototype), flow redesigned from 6 steps with waiting to 3 without, and the published front-end '
+ 'in HTML, CSS and JavaScript (availability from Google Calendar freeBusy via PHP, address lookup by postcode API). Bookings rose '
+ 'from 16 to 40 per month (2.5×; 95% CI 1.37–4.78; p = 0.002).',
+ '<b>Design system and UX documentation:</b> 9 component sets and 36 variants with tokens mapped to CSS, plus six documentation '
+ 'pages in the production Figma file (map, states, anatomy, do and don\'t, token to code); Figma-to-code fidelity verified with '
+ 'Playwright at both breakpoints (24/24 measurements).',
+ '<b>Vitrine do Artesanato:</b> weekly landing pages for the client\'s TV campaigns on RedeTV.']
+ux['skills'] = [
+ ('Front-end', 'HTML, CSS, JavaScript (vanilla), responsive layout, design tokens as CSS custom properties, REST API integration, '
+  'static sites with no build step, automated UI testing with Playwright'),
+ ('AI for coding', 'Claude Code (daily, agentic coding and reusable skills), MCP with Figma, Gemini API; reviewing and testing '
+  'AI-written code before it ships'),
+ ('UX and interaction design', 'user research, usability testing, interaction patterns and states (loading, empty, error, '
+  'retry), information architecture, user flows, UX writing, iteration from analytics (GA4 events)'),
+ ('Design systems and accessibility', 'Figma components, variants, variables with modes, auto layout; documentation (states, '
+  'anatomy, do and don\'t, token to code); WCAG contrast and focus states'),
+ ('Visual design', 'layout, typography, color, brand identity and guidelines, motion'),
+ ('Collaboration', 'cross-functional work with product, engineering, marketing, sales and editorial; developer handoff; '
+  'Git and GitHub through Claude Code'),
+ ('Tools', 'Figma, Claude Code, Playwright, Git, Photoshop, Illustrator, After Effects')]
+VARIANTS['athena'] = ('Erick_Teixeira_CV_UX_Engineer_Athena', ux)
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
     for key in sys.argv[1:] or VARIANTS:
