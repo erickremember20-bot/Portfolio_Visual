@@ -810,6 +810,78 @@ ad['skills'] = [
  ('Tools', 'Figma, Photoshop, Illustrator, After Effects, Premiere Pro, Higgsfield, Claude Code')]
 VARIANTS['aidesigner'] = ('Erick_Teixeira_CV_AI_Designer', ad)
 
+# --------------------------------------------------------------- WeFit · Designer híbrido (UX/serviço + IA + produto + back-end), PT
+from base_cv import PT
+w = copy.deepcopy(PT)
+w['headline'] = ('Senior Product Designer · UX, Design de Serviço e Gestão de Produto com IA · '
+                 'Pesquisa, jornadas, protótipos com IA, APIs e back-end')
+w['sum'] = ('Product Designer sênior com 13 anos em design e produtos digitais, num perfil híbrido entre negócio, experiência '
+            'e tecnologia. Conduzo o produto de ponta a ponta: discovery, pesquisa com usuários, mapeamento de jornada e de '
+            'processo, protótipo, priorização do escopo, métrica de sucesso e medição depois do lançamento. Uso IA todos os dias '
+            'como ferramenta de trabalho: crio interfaces e protótipos com o Claude Code e o Figma via MCP, escrevi uma skill de IA '
+            'que desdobra campanhas inteiras dentro do Figma (30 peças em 11 minutos, aprovadas sem ajuste) e concebi o fluxo de IA '
+            'generativa adotado pelos times de design e de vídeo do Canaltech (Grupo Magalu). Converso com engenharia sobre '
+            'arquitetura: integrei APIs (Gemini, PhotoRoom, Google Agenda) e entreguei front-ends publicados, testados com '
+            'Playwright. Traduzo regras comerciais e contratos em requisitos de produto, alinhando clientes, anunciantes, '
+            'lideranças e times de Marketing, Comercial, Vídeo, Jornalismo e Tecnologia. Resultado medido: agendamentos de 16 para '
+            '40 por mês em um produto que desenhei e codifiquei. Profissional do Ano em Inovação e Tecnologia 2026 no Canaltech '
+            '(Grupo Magalu), pelo trabalho com IA.')
+cw = w['jobs'][0]
+cw[2] = ('Atuação transversal entre Marketing, Comercial, Vídeo, Jornalismo e Tecnologia, no time de Growth: do problema de '
+         'negócio à entrega e à medição.')
+cw[3] = [
+ '<b>Reconhecimento:</b> Profissional do Ano em Inovação e Tecnologia 2026 (dezembro) e Destaque do mês (setembro de 2026), '
+ 'pelo trabalho com IA que mudou a forma como o meu time e os times ao redor produzem.',
+ '<b>ThumbDrop, produto interno com IA (dono de ponta a ponta):</b> escolhi o problema (toda thumb dependia da fila do time de '
+ 'design), defini a métrica de sucesso (tempo até a thumb publicada) e o primeiro escopo. Duas versões iterativas, cada uma '
+ 'validada em testes de usabilidade com 6 pessoas; a V1 mostrou que a interface exigia saber design, e a V2 refez o fluxo para '
+ 'quem não é designer. Protótipo e front-end feitos com IA, integrando as APIs Gemini e PhotoRoom, com custo em créditos visível '
+ 'antes de cada chamada e estados de carregamento, falha e nova tentativa. Resultado: thumb pronta em 3 minutos em uma produção '
+ 'registrada, contra média de 30 minutos antes.',
+ '<b>Skill de IA para o processo do time (Claude Code + Figma MCP):</b> mapeei o processo de desdobramento de campanha do time '
+ 'de design (specs, regras de qualidade e histórico de revisão) e o transformei em uma skill reutilizável que trabalha no arquivo '
+ 'real do Figma, com componentes, variáveis e estilos. Medido: 30 peças em 11 min 9 s, gravado em tela, contra 5 a 7,5 h '
+ 'estimadas na mão; campanha de Black Friday da JOVI Y21 aprovada pelo cliente sem nenhum pedido de ajuste. Cada achado de '
+ 'revisão vira uma regra nova.',
+ '<b>IA no fluxo de outros times:</b> concebi por iniciativa própria o fluxo de produção com IA generativa (Higgsfield), hoje '
+ 'adotado pelos times de design e de vídeo: manipulações que levavam horas no Photoshop passaram a cerca de 30 minutos.',
+ '<b>CT em Campo, patrocínio Canaltech × Netshoes:</b> traduzi o contrato de patrocínio em requisitos e redesenhei a jornada de '
+ 'compra de seis passos para três, com cupom já aplicado e CTA fixo; marca, design system em 2 modos, 18 peças e um protótipo '
+ 'interativo em HTML entregue ao time de tecnologia. Entrega solo em 15 dias, adotada como padrão para patrocínios. Medido na '
+ 'página: tempo médio +63% (de cerca de 51 s) e quem chegou decidido comprou 27% mais rápido (antes, 42 s).',
+ '<b>Canaltech Link Hub:</b> defini os eventos first-party (clique, inscrição, escolha de consentimento) para ler o funil depois '
+ 'do lançamento; painel de consentimento acessível (LGPD), sem servidor de aplicação, validado por 176 asserções automatizadas em '
+ 'Playwright.',
+ '<b>Clientes e stakeholders:</b> traduzi regras comerciais e contratos de patrocínio em requisitos e interfaces, alinhando '
+ 'anunciantes, lideranças e time técnico, em campanhas para Apple, Samsung, Huawei, Motorola e JOVI; criei as identidades Podcast '
+ 'Canaltech e CT News a pedido do time de jornalismo, escaladas com IA no Figma e aprovadas.']
+pw = w['jobs'][1]
+pw[3] = [
+ '<b>Nega Nagô, produto de agendamento (dono de ponta a ponta, no ar em neganago.com):</b> mapeei o processo real do negócio '
+ '(catálogo em imagem no direct, cada dúvida uma conversa de ida e volta) e as cinco restrições da operação, conduzi pesquisa '
+ 'com 4 perfis em 2 rodadas (wireframe cinza e protótipo de alta fidelidade) e redesenhei a jornada de 6 passos com espera para '
+ '3 sem espera. Design system documentado (9 conjuntos, 36 variantes) e front-end publicado; depois do lançamento, a '
+ 'disponibilidade passou a vir da agenda do Google que a dona já usava (API freeBusy, PHP), sem painel novo para aprender.',
+ '<b>Resultado medido:</b> agendamentos de 16 para 40 por mês (2,5×; IC 95% 1,37–4,78; p = 0,002), em análise quantitativa antes '
+ 'e depois; fidelidade Figma × código verificada com Playwright nos dois breakpoints.',
+ '<b>Vitrine do Artesanato:</b> landing pages semanais para as campanhas do cliente na RedeTV.']
+w['skills'] = [
+ ('IA como ferramenta de trabalho', 'Claude e Claude Code (agentes, skills reutilizáveis), MCP com o Figma e o Higgsfield, Gemini, '
+  'design de prompt e de contexto, protótipos e interfaces criados com IA, APIs de IA generativa (Gemini, PhotoRoom), QA do '
+  'resultado de IA (checagem automática + revisão humana)'),
+ ('UX e pesquisa', 'discovery, pesquisa qualitativa e quantitativa, testes de usabilidade, personas, mapeamento de jornada e de '
+  'fluxo, mapeamento de processo e restrições do negócio, arquitetura da informação, UX writing'),
+ ('Gestão de produto', 'definição de problema e escopo, priorização, métricas de sucesso, iteração por versões, medição antes e '
+  'depois, eventos personalizados no GA4 e telemetria first-party'),
+ ('Tecnologia', 'integração de APIs REST (Gemini, PhotoRoom, Google Agenda freeBusy, ViaCEP), HTML, CSS, JavaScript, noções de '
+  'PHP, sites estáticos sem servidor de aplicação, testes automatizados com Playwright, handoff para engenharia'),
+ ('Design system e UI', 'Figma (componentes, variantes, variáveis com modos, auto layout), tokens e mapeamento para CSS, '
+  'documentação, acessibilidade (WCAG)'),
+ ('Comunicação', 'apresentações para clientes, anunciantes e lideranças; workshop de ferramentas de IA para designers; colaboração '
+  'com Marketing, Comercial, Vídeo, Jornalismo e Tecnologia'),
+ ('Ferramentas', 'Figma, Figma Motion, Claude Code, Higgsfield, Playwright, Photoshop, Illustrator, After Effects, Premiere Pro')]
+VARIANTS['wefit'] = ('Erick_Teixeira_CV_WeFit', w)
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
     for key in sys.argv[1:] or VARIANTS:
