@@ -941,6 +941,70 @@ ux['skills'] = [
  ('Tools', 'Figma, Claude Code, Playwright, Git, Photoshop, Illustrator, After Effects')]
 VARIANTS['athena'] = ('Erick_Teixeira_CV_UX_Engineer_Athena', ux)
 
+# --------------------------------------------------------------- Concentrix · Senior Digital Designer (web, landing pages, campaigns, brand on web)
+cx = copy.deepcopy(EN)
+cx['headline'] = ('Senior Digital Designer · Websites, Landing Pages &amp; Campaign Experiences · '
+                  'Brand on the Web, Figma Component Libraries, CRO, AI Workflows')
+cx['sum'] = ('Senior digital designer with 13 years in web, campaign and marketing design, on the Growth team at Canaltech '
+             '(Magalu Group), working daily with Marketing, Sales, Video, Journalism and a technology team. I own web work end to '
+             'end: audit what blocks the visitor, build each page around one goal, design it on brand, hand it off built to spec '
+             'and measure the result. My booking flow for neganago.com cut the journey from 6 steps to 3 and took bookings from 16 '
+             'to 40 per month (2.5×; p = 0.002); a sponsored campaign page I designed raised average time on page by 63%. I build '
+             'Figma component libraries with variables, modes, tokens and documentation that marketing and engineering can rely on, '
+             'and I have turned brand guidelines into full rollouts across web, social, site takeovers and decks. I champion AI in '
+             'the workflow: I built an AI skill in Claude Code that rolls a campaign out inside Figma via MCP (30 pieces in 11 '
+             'minutes, approved with zero change requests), and designed the generative AI workflow now used by the design and '
+             'video teams. Named Professional of the Year in Innovation and Technology 2026 at Canaltech (Magalu Group) for this work.')
+cc = cx['jobs'][0]
+cc[2] = ('Growth team. Campaign experiences, sponsored landing pages and brand rollouts for advertisers, plus internal products, '
+         'from brief to live page.')
+cc[3] = [
+ '<b>CT em Campo, sponsored campaign page (Canaltech × Netshoes):</b> audited the reader\'s path and removed everything that led '
+ 'away from the goal (network ads, recommendations, competing brands), cutting the journey from six steps to three: single column, '
+ 'sticky CTA, pre-applied coupon and live countdown. Brand, 2-mode design system, 18 assets across 6 placements and a live HTML '
+ 'prototype handed to the technology team; delivered solo in 15 days and adopted as the standard for sponsorship projects. '
+ 'Measured: average time on page up 63% (from about 51 s), and visitors who arrived ready to buy completed the purchase 27% faster.',
+ '<b>Campaign rollout system for the whole team (Claude Code + Figma MCP):</b> turned the design team\'s specs, brand and quality '
+ 'rules and review history into a reusable AI skill that rolls a key visual out into every format (site takeover, Meta, Google '
+ 'Display, Performance Max) inside Figma with real components, variables and text styles. 30 pieces in 11 min 9 s vs an '
+ 'estimated 5–7.5 h by hand; JOVI Black Friday site takeover in 27 min, approved by the client with zero change requests. The '
+ '426×100 mobile takeover from that campaign became a Canaltech standard.',
+ '<b>Brand guidelines brought to life:</b> created the Podcast Canaltech and CT News identities (requested by the journalism team) '
+ 'and rolled them out consistently across patterns, social pieces, site takeovers and presentation decks, scaled with AI in Figma '
+ 'and reviewed piece by piece; animated web takeovers in Figma Motion. Both approved, launching in early 2027.',
+ '<b>AI champion:</b> designed, on my own initiative, the generative AI production workflow (Higgsfield) now adopted by the '
+ 'design and video teams; image work that took hours in Photoshop takes about 30 minutes. Taught an AI tools workshop for designers.',
+ '<b>Canaltech Link Hub:</b> owned web page with a clear hierarchy across eight destinations, accessible LGPD consent and '
+ 'first-party click events, a single 55 KB HTML file validated by 176 automated tests.',
+ '<b>Campaigns and content:</b> campaign creative for Apple, Samsung, Huawei, Motorola and JOVI across YouTube (3.7M), Instagram '
+ '(500K+) and WhatsApp (400K+); content I directed has passed 50 million views.',
+ '<b>Recognition:</b> Professional of the Year in Innovation and Technology 2026 (December) and Highlight of the Month '
+ '(September 2026).']
+cp = cx['jobs'][1]
+cp[3] = [
+ '<b>Nega Nagô, website and booking flow (live at neganago.com):</b> audited the client\'s sales path (an image price list sent in '
+ 'DMs, every question a round trip) and replaced it with a site built around one goal, a confirmed booking: clear service and '
+ 'price discovery, the deposit shown upfront, only free days from the owner\'s Google Calendar. Research with 4 user profiles in 2 '
+ 'rounds, brand-led design system (9 sets, 36 variants) documented in Figma (map, states, anatomy, do and don\'t, token to code) '
+ 'and the published front-end. Bookings rose from 16 to 40 per month (2.5×; 95% CI 1.37–4.78; p = 0.002).',
+ '<b>Vitrine do Artesanato:</b> weekly landing pages for the client\'s TV campaigns on RedeTV, turning TV audience into qualified traffic.',
+ '<b>Portfolio site (erickteixeira.art):</b> designed and built bilingual (EN/PT), with GA4 custom events for contact, CV download, '
+ 'video play and scroll depth.']
+cx['skills'] = [
+ ('Web and campaign design', 'websites, landing pages built around one goal (leads, sign-ups, purchases), campaign experiences, '
+  'site takeovers, Meta, Google Display and Performance Max assets, content hierarchy, navigation, responsive design'),
+ ('Conversion and analytics', 'page audits, conversion paths, friction reduction, before-and-after impact measurement, Google '
+  'Analytics 4 custom events, first-party click tracking'),
+ ('Figma and component libraries', 'Figma (components, variants, variables with modes, auto layout, text styles), design tokens '
+  'mapped to CSS, page sections and templates, usage documentation, developer handoff'),
+ ('Brand', 'visual identity, brand guidelines and rollout across web, social, takeovers and decks, typography, colour, layout'),
+ ('AI in design', 'Claude Code, reusable AI skills, Figma via MCP, Higgsfield (image and video), Figma Motion; QA of AI output '
+  'against brand rules; teaching AI tools to designers'),
+ ('Front-end and accessibility', 'HTML, CSS, JavaScript, WCAG (contrast, focus states), page weight and image optimization '
+  '(WebP), automated testing with Playwright'),
+ ('Tools', 'Figma, Figma Motion, Claude Code, Higgsfield, Photoshop, Illustrator, After Effects, Premiere Pro')]
+VARIANTS['concentrix'] = ('Erick_Teixeira_CV_Senior_Digital_Designer_Concentrix', cx)
+
 if __name__ == '__main__':
     os.makedirs('out', exist_ok=True)
     for key in sys.argv[1:] or VARIANTS:
