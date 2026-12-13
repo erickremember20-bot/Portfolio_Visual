@@ -67,6 +67,14 @@ also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
 - QA script pattern (Playwright, 1440/1280/390, EN+PT): overflow, text ≥ 12 px, logos not clipped or squashed, links and anchors,
   EN/PT switch, resume language, LinkedIn, button contrast, reduced motion, lightbox.
 
+## TASTE test version of the Home (Dec 2026, awaiting Erick)
+- `v2.html` / `pt/v2.html`: same copy, structure and colours as the Home, new UI layer from the tasteskill 2.5.1 rules
+  (skill "design-taste-frontend"; only its SKILL.md was synced, so its kit scripts/gate never ran; QA is ours).
+  `home_body(..., v2=True)` + `build/v2/v2.css`, `v2.js` (copied to `site/assets/`); noindex, not in the sitemap.
+  Kind = service: first screen = hero + brand band alone, hero enters once on load, no scroll reveals, each case a chapter
+  with the cover film at full content width, hover layer (underlines draw, buttons step/press, case media lift + zoom),
+  two moments: picture-develops (About photos) and word-highlight (closing line). The official Home is untouched.
+
 ## Site v5 (Dec 2026)
 - (Home order of v5 superseded by the 2027 upgrade above.)
 - Branding case page `canaltech-branding.html` (page key `brand`): desktop = Figma draft `4133:91`, mobile = `4183:114`

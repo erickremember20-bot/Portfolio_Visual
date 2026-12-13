@@ -242,7 +242,8 @@ def _icon(svg):
     return '<span class="i24" aria-hidden="true">%s</span>' % svg
 
 
-def home_body(lang, prefix, icons, page_url, cv_url):
+def home_body(lang, prefix, icons, page_url, cv_url, v2=False):
+    """v2=True: the TASTE test version (v2.html): same copy and colours, new UI layer (assets/v2.css, v2.js)."""
     c = COPY[lang]
     L = lambda s: E(s, quote=False)
     vid = lambda name: (prefix + 'video/capas/' + name + ('-en' if lang == 'en' and os.path.exists(
@@ -255,6 +256,8 @@ def home_body(lang, prefix, icons, page_url, cv_url):
     links = ''.join('<a href="%s" class="hnav-l">%s</a>' % (h, L(t)) for t, h in c['nav'])
     links += '<a href="%s" class="hnav-l" target="_blank" rel="noopener">%s</a>' % (E(cv_url), L(c['nav_cv']))
     en, pt = page_url('home', 'en'), page_url('home', 'pt')
+    if v2:
+        en, pt = prefix + 'v2.html', prefix + 'pt/v2.html'
     lang_sel = ('<div class="langsel hlang" role="group" aria-label="Language">'
                 '<a href="%s" hreflang="en" lang="en" class="lang%s"%s>EN</a>'
                 '<a href="%s" hreflang="pt-BR" lang="pt-BR" class="lang%s"%s>PT</a></div>') % (
@@ -268,11 +271,13 @@ def home_body(lang, prefix, icons, page_url, cv_url):
 
     # -- hero (no reveal: visible at first paint)
     out.append('<main class="home" id="top">')
+    if v2:
+        out.append('<div class="first">')
     out.append(
         '<section class="hero wrap rule">'
         '<div class="hero-l">'
         '<p class="hero-kick">%(role)s %(rolex)s</p>'
-        '<h1 class="hero-name">ERICK<br>TEIXEIRA</h1>'
+        '%(name)s'
         '<p class="hero-sub">%(sub)s</p>'
         '<div class="award"><span class="award-i" aria-hidden="true">%(trophy)s</span>'
         '<p><strong>%(at)s</strong><span>%(as)s</span></p></div>'
@@ -287,6 +292,8 @@ def home_body(lang, prefix, icons, page_url, cv_url):
         'fetchpriority="high" decoding="async"></div>'
         '<p class="hero-bio">%(bio)s</p>'
         '</div></section>' % dict(
+            name=('<h1 class="hero-name"><span class="ln"><span>ERICK</span></span> <span class="ln"><span>TEIXEIRA</span></span></h1>'
+                  if v2 else '<h1 class="hero-name">ERICK<br>TEIXEIRA</h1>'),
             role=L(c['role']), rolex=L(c['role_x']), sub=L(c['sub']), trophy=ic_trophy, at=L(c['award_t']),
             **{'as': L(c['award_s'])}, cw=L(c['cta_work']), cv=E(cv_url), ccv=L(c['cta_cv']), cl=E(c['copy_label']),
             icopy=ic_copy, ipin=ic_pin, loc=L(c['loc']), p=prefix, alt=E(c['photo_alt']), bio=L(c['bio'])))
@@ -300,6 +307,8 @@ def home_body(lang, prefix, icons, page_url, cv_url):
                      'loading="lazy" decoding="async"></li>' % (w, h, prefix, key, ext, E(name), w, h))
     out.append('<section class="brands wrap" aria-labelledby="brands-t"><h2 class="kicker" id="brands-t">%s</h2>'
                '<ul class="brands-row">%s</ul></section>' % (L(c['brands']), ''.join(items)))
+    if v2:  # first screen = hero + brand band, alone
+        out.append('</div>')
 
     # -- work
     rows = []
@@ -360,7 +369,10 @@ def home_body(lang, prefix, icons, page_url, cv_url):
                '</div></footer></main>' % (
                    L(c['avail']), L(c['contact_t']), L(c['contact_s']), ic_copy, L(c['copy']), E(cv_url),
                    ic_cv, L(c['cv']), ic_in, L(c['copyright'])))
-    return ''.join(out)
+    html_ = ''.join(out)
+    if v2:  # no scroll reveals in v2 (TASTE: nothing fades in on scroll; the hero enters once, two dealt moments)
+        html_ = html_.replace(' reveal', '').replace('class="reveal"', '')
+    return html_
 
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site')

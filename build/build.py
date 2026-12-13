@@ -1129,6 +1129,19 @@ def build():
                 d = OUT if lang == 'en' else os.path.join(OUT, 'pt')
                 os.makedirs(d, exist_ok=True)
                 open(os.path.join(d, meta['file']), 'w', encoding='utf-8').write(doc)
+                # TASTE test version of the Home (v2.html): same copy and colours, new UI layer; noindex, not in the sitemap
+                body2 = home.home_body(lang, prefix, icons, r.page_url, prefix + LINKS['cv'][lang], v2=True)
+                doc2 = page_html(key, lang, body2, None, reg, icons, prefix, tr)
+                v2url = (SITE_URL or prefix) + ('pt/' if lang == 'pt' else '') + 'v2.html'
+                doc2 = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % v2url, doc2)
+                doc2 = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', '', doc2)
+                doc2 = doc2.replace('<html lang=', '<html data-type="service" lang=', 1).replace(
+                    '<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="page-type" content="service">\n'
+                    '<meta name="site-kind" content="other">\n<meta name="theme-color"', 1).replace(
+                    'assets/site.css">', 'assets/site.css">\n<link rel="stylesheet" href="%sassets/v2.css">' % prefix, 1).replace(
+                    '<body>', '<body class="v2">', 1).replace(
+                    'assets/site.js" defer></script>', 'assets/site.js" defer></script>\n<script src="%sassets/v2.js" defer></script>' % prefix, 1)
+                open(os.path.join(d, 'v2.html'), 'w', encoding='utf-8').write(doc2)
                 continue
             parts = []
             for view in ('d', 'm'):
@@ -1143,6 +1156,8 @@ def build():
     css = BASE_CSS % {'p': '../', 'zoom_steps': zoom_steps()} + '\n' + reg.css() + '\n' + home.HOME_CSS + '\n'
     open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8').write(css)
     open(os.path.join(OUT, 'assets', 'site.js'), 'w', encoding='utf-8').write(SITE_JS.strip() + '\n')
+    for f in ('v2.css', 'v2.js'):  # TASTE test layer, source in build/v2/
+        shutil.copy(os.path.join(ROOT, 'build', 'v2', f), os.path.join(OUT, 'assets', f))
     write_sitemap()
     uniq = list(dict.fromkeys(missing))
     json.dump(uniq, open(os.path.join(ROOT, 'build', 'missing-en.json'), 'w', encoding='utf-8'),
