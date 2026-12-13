@@ -27,7 +27,7 @@ COPY = {
         'photo_alt': 'Erick Teixeira holding his Canaltech award in front of the company’s wall of plaques, including the YouTube Gold Play Button',
         'bio': ('13 years bridging product, brand, and engineering — the last 5 at Canaltech (Magalu Group, one of LatAm’s '
                 'largest retail and media ecosystems). I build agentic AI tools with Claude Code + Figma MCP and ship '
-                'production front-end. Six end-to-end case studies below — including where AI decided nothing.'),
+                'production front-end. Five end-to-end case studies below — including where AI decided nothing.'),
         'brands': 'Brands & ecosystems',
         'work': 'Selected work',
         'cases': {
@@ -79,9 +79,9 @@ COPY = {
             ('avdc', 'Short Film · Generative AI',
              'Experimental short film testing a complete AI production pipeline. Concept generation with Nano Banana 2 '
              'and animation with Kling 3.0.'),
-            ('tyler', '3D Character Study · Unreal Engine 5',
-             'An aesthetic and 3D render study built in Unreal Engine 5, inspired by the art direction of Tyler, The '
-             'Creator’s album launch.'),
+            ('gold-life', 'AI Animation · Gold Life Brand Content',
+             'Gold Life brand storytelling and logo exploration with AI. Nano Banana 2 and Kling 3.0 combined to create '
+             'dynamic visual narratives.'),
             ('will', 'Physical Craft · Layered Paper Art',
              'A handmade piece cut from layers of paper with a craft knife. A portrait of Will Smith as a study in volume '
              'and physical art.'),
@@ -183,9 +183,9 @@ COPY = {
             ('avdc', 'Short Film · IA Generativa',
              'Short film experimental testando o pipeline completo de produção em IA. Geração de conceito com Nano Banana 2 '
              'e animação via Kling 3.0.'),
-            ('tyler', 'Estudo de personagem 3D · Unreal Engine 5',
-             'Estudo de estética e render 3D desenvolvido na Unreal Engine 5, inspirado na direção de arte do lançamento do '
-             'álbum de Tyler, The Creator.'),
+            ('gold-life', 'Animação com IA · Conteúdo de marca Gold Life',
+             'Storytelling de marca e exploração do logo da Gold Life com IA. Combinação de Nano Banana 2 e Kling 3.0 '
+             'para criar narrativas visuais dinâmicas.'),
             ('will', 'Craft físico · Arte em camadas de papel',
              'Quadro artesanal feito à mão com recorte em camadas de papel e estilete. Retrato do Will Smith em um estudo de '
              'volume e arte física.'),
@@ -222,7 +222,7 @@ COPY = {
     },
 }
 
-ORDER = ['thumb', 'jovi', 'ct', 'nega', 'brand', 'links']
+ORDER = ['thumb', 'jovi', 'ct', 'nega', 'brand']   # Hub de links unpublished (Erick, Jan 2027)
 COVER = {'thumb': 'thumbdrop', 'jovi': 'jovi', 'ct': 'ct-em-campo', 'nega': 'nega-nago',
          'brand': 'canaltech-branding', 'links': 'ct-links'}
 

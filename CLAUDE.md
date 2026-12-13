@@ -40,7 +40,8 @@ also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
 ## Portfolio 2027 upgrade (Jan 2027, international remote roles)
 - **The Home is a handwritten single responsive page, `build/home.py`** (one DOM for every width; `COPY` holds PT and EN).
   `d_home.jsx` / `m_home.jsx` are no longer used and stay only as reference. Case pages keep the Figma JSX two-view build.
-- Home order: ThumbDrop, JOVI, CT em Campo, Nega Nagô, Branding, Canaltech Hub de links (compact 6th card). Copy, metrics
+- Home order: ThumbDrop, JOVI, CT em Campo, Nega Nagô, Branding ("five end-to-end case studies"). **Hub de links is unpublished**
+  (Erick, Jan 2027): out of the Home, not built (commented out in `PAGES`), its media not copied (`assets.py`); source kept. Copy, metrics
   and tags per case in `COPY`; metrics in tabular numbers; tags are plain text (no pills).
 - Sticky blurred nav: role label "SENIOR PRODUCT DESIGNER · GROWTH, SYSTEMS & AI" / "…GROWTH, SISTEMAS & IA", links
   Work/Playground/About/Resume (PT Cases/Playground/Sobre/Currículo) + EN/PT. Hero CTAs "Selected work ↓" / "View Resume".
@@ -49,7 +50,8 @@ also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
   row, optical heights in `BRANDS`; PNGs from `build/logos_mono.py`, `jovi.svg` = official wordmark from the JOVI Figma
   (`v6usTb6kkYVZR6bszMThq1`, component "Logo / JOVI", node 7:23), letters only: no blue box, no "SMARTPHONE" line. Mobile: centered wrap (2 + 3).
 - Playground (5 items): Lu do Magalu (wide tile; "one of the world's largest virtual influencers, 8M+ Instagram followers"),
-  Gold Life UE5, Short Film AI, Tyler 3D character study, physical paper craft. The school T-shirt illustration is gone; don't bring it back.
+  Gold Life UE5 (rich-boy video), Short Film AI, Gold Life AI brand content (gold-life video, the "G" logo explorations;
+  replaced the Tyler study at Erick's request), physical paper craft. The school T-shirt illustration is gone; don't bring it back.
 - About: "Built for cross-functional scale." / "Feito para escalar entre times.", disciplines row, journey, 3 photos with distinct alts.
   Footer: "© 2026–2027 Erick Teixeira" on every page; subtext = remote availability (same text on the case pages).
 - Metadata "solo" always carries the real collaboration context (CT: aligned with sales, marketing and technology; JOVI: built on

@@ -18,7 +18,9 @@ try:
 except ImportError:
     FFMPEG = 'ffmpeg'
 
-CASES = ['nega-nago', 'thumbdrop', 'ct-em-campo', 'canaltech-link-hub', 'jovi', 'canaltech-branding']
+# canaltech-link-hub (and its cover video/capas/ct-links) is unpublished since Jan 2027 (Erick): media not copied
+UNPUBLISHED_COVERS = ('ct-links',)
+CASES = ['nega-nago', 'thumbdrop', 'ct-em-campo', 'jovi', 'canaltech-branding']
 FONTS = {
     'sofia-sans-latin.woff2': 'https://fonts.gstatic.com/s/sofiasans/v20/Yq6R-LCVXSLy9uPBwlATrOF6kg.woff2',
     'sofia-sans-latin-ext.woff2': 'https://fonts.gstatic.com/s/sofiasans/v20/Yq6R-LCVXSLy9uPBwlATrO96kigt.woff2',
@@ -143,6 +145,8 @@ def main():
     capas = os.path.join(h, 'capas')
     if os.path.isdir(capas):
         for f in sorted(os.listdir(capas)):
+            if f.startswith(UNPUBLISHED_COVERS):
+                continue
             if f.endswith('.mp4'):
                 poster = os.path.join(capas, f[:-4] + '-poster.jpg')
                 video(os.path.join(capas, f), os.path.join(OUT, 'video/capas', f[:-4]), 1300, 24, poster)

@@ -32,7 +32,8 @@ PAGES = {
     'nega': {'file': 'nega-nago.html', 'title': 'Nega Nagô · Erick Teixeira'},
     'thumb': {'file': 'thumbdrop.html', 'title': 'ThumbDrop · Erick Teixeira'},
     'ct': {'file': 'ct-em-campo.html', 'title': 'CT em Campo · Erick Teixeira'},
-    'links': {'file': 'canaltech-link-hub.html', 'title': 'Canaltech · Hub de links · Erick Teixeira'},
+    # 'links' (canaltech-link-hub.html) is unpublished since Jan 2027 (Erick): source kept, page not built.
+    # 'links': {'file': 'canaltech-link-hub.html', 'title': 'Canaltech · Hub de links · Erick Teixeira'},
     'brand': {'file': 'canaltech-branding.html', 'title': 'Podcast Canaltech e CT News · Identidade visual · Erick Teixeira'},
 }
 
