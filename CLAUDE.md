@@ -54,6 +54,7 @@ also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
 - Branding case slot `02-origem` plays the approved cover (`video/canaltech-branding/02-origem.mp4`, from `00-capa.mp4`).
 - Home skills row (6 cards): Produto, Design system, IA aplicada (Figma + Higgsfield via MCP), Marca e campanha, Motion, Protótipo em código.
 - Erick works alongside marketing, sales (comercial), video and **journalism**; Podcast Canaltech and CT News were requests from the journalism team.
+- **Resume 2027 (international, ATS):** source `resume/build_resume.py` (EN + PT, 1 column, Inter TTF embedded so the PDF has TrueType text, never Type 3) → `node resume/render.js` → `resume/out/`; `build.py` copies them to `site/Erick-Teixeira-Resume.pdf` and `site/pt/Erick-Teixeira-Curriculo.pdf`. Validate: 2 pages, `AI` never extracted as `Al`, 4 links (mailto, site, LinkedIn, neganago.com).
 - CV: base in `cv/base_cv.py` → `cv/out/Erick_Teixeira_CV_Base_{PT,EN}.pdf` (2 pages each; `node cv/render.js`).
 
 ## Motion standard: AAA ("padrão FIFA do motion design")

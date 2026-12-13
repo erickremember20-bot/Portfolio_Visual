@@ -1104,5 +1104,17 @@ def build():
     print('pages ok; css rules:', len(reg.rules), '; untranslated strings:', len(uniq))
 
 
+def copy_resume():
+    """Public resume PDFs (source: resume/, `python3 resume/build_resume.py && node resume/render.js`)."""
+    src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'resume', 'out')
+    for name, dest in (('Erick-Teixeira-Resume.pdf', 'Erick-Teixeira-Resume.pdf'),
+                       ('Erick-Teixeira-Curriculo.pdf', os.path.join('pt', 'Erick-Teixeira-Curriculo.pdf'))):
+        f = os.path.join(src, name)
+        if os.path.exists(f):
+            os.makedirs(os.path.dirname(os.path.join(OUT, dest)), exist_ok=True)
+            shutil.copyfile(f, os.path.join(OUT, dest))
+
+
 if __name__ == '__main__':
     build()
+    copy_resume()
