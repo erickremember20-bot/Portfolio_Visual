@@ -1,7 +1,8 @@
-/* v7 (test page; plan: build/v2/PLANO-v7.md). Loaded after v2.css and v6.css; v7.js replaces v6.js.
+/* v7, the official Home since Dec 2026 (plan: build/v2/PLANO-v7.md). Loaded after v2.css and v6.css; v7.js replaces v6.js.
    1 · case theatre: a still thumbnail per index row (the approved cover frame) and the progress of the film on stage.
    2 · Playground as a screening room: the room goes dark edge to edge; on wide screens v7.js builds a 5:4 screen with
-       ambient light, a reel of the five pieces and credits like a title card; otherwise stacked screenings. */
+       ambient light, a reel of the five pieces that runs on its own and credits like a title card; otherwise stacked
+       screenings. */
 
 /* ---------- 1 · theatre index with thumbnails ---------- */
 .v7 .th.thv .case-a,.v7 .th.thv .case:first-of-type .case-a{position:relative;padding:10px 0}

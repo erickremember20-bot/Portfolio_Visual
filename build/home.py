@@ -256,11 +256,11 @@ def _icon(svg):
     return '<span class="i24" aria-hidden="true">%s</span>' % svg
 
 
-def home_body(lang, prefix, icons, page_url, cv_url, variant='v6'):
-    """The official Home (v6, Dec 2026): the TASTE layer of v2 (build/v2/v2.css, v2.js: hero entrance, hover layer, closing
-    line) + the case theatre (build/v2/v6.css, v6.js; plan in build/v2/PLANO-v6.md). No scroll reveals.
-    variant='v7' (test page, plan in build/v2/PLANO-v7.md): case rows carry a still thumbnail (data-thumb) and the
-    Playground is the screening room markup (stacked screenings; build/v2/v7.js mounts the room on wide screens)."""
+def home_body(lang, prefix, icons, page_url, cv_url):
+    """The official Home (v7, Dec 2026): the TASTE layer of v2 (build/v2/v2.css, v2.js: hero entrance, hover layer, closing
+    line) + the case theatre of v6 (build/v2/v6.css; plan in build/v2/PLANO-v6.md) + v7 (build/v2/v7.css, v7.js; plan in
+    build/v2/PLANO-v7.md): case rows carry a still thumbnail (data-thumb), pointer-guided scroll, and the Playground is the
+    screening room (stacked screenings in the markup; v7.js mounts the room on wide screens). No scroll reveals."""
     c = COPY[lang]
     L = lambda s: E(s, quote=False)
     vid = lambda name: (prefix + 'video/capas/' + name + ('-en' if lang == 'en' and os.path.exists(
@@ -339,41 +339,28 @@ def home_body(lang, prefix, icons, page_url, cv_url, variant='v6'):
             '<ul class="case-tags">%s</ul></div>'
             '<div class="case-media"><video class="fill" muted loop playsinline autoplay preload="none" data-src="%s.mp4" '
             'poster="%s.jpg" aria-hidden="true"></video></div></div></article>' % (
-                small, ' data-thumb="%svideo/capas/%s-thumb.jpg"' % (prefix, COVER[key]) if variant == 'v7' else '',
+                small, ' data-thumb="%svideo/capas/%s-thumb.jpg"' % (prefix, COVER[key]),
                 page_url(key), title, L(d), L(n), L(cap), ''.join('<li>%s</li>' % L(x) for x in tags), v, v))
     out.append('<section class="work wrap" id="work" aria-labelledby="work-t"%s><h2 class="kicker work-k" id="work-t">%s</h2>%s</section>'
                % (' data-view="%s"' % E(c['view_case']), L(c['work']), ''.join(rows)))
 
-    # -- playground (5 pieces: a wide first tile + a 2x2 grid, no holes)
-    if variant == 'v7':
-        # the screening room: stacked screenings (film 5:4 + credits) that v7.js turns into a screen + reel on wide screens
-        pcs, n = [], len(c['tiles'])
-        for i, (v, t, d) in enumerate(c['tiles']):
-            pv = prefix + 'video/playground/' + v
-            cat, name = c['pg7'][v]
-            pcs.append('<article class="pc" data-still="%s-still.jpg"><div class="pc-media"><video class="fill" muted loop playsinline '
-                       'autoplay preload="none" data-src="%s.mp4" poster="%s.jpg" aria-hidden="true"></video></div>'
-                       '<div class="pc-cr"><p class="pc-k"><span class="pc-n">%02d / %02d</span><span class="pc-sep" aria-hidden="true">·</span>'
-                       '<span>%s</span></p><h3 class="pc-t">%s</h3><p class="pc-d">%s</p>'
-                       '<p class="pc-w"><span class="pc-wk">%s</span> <span>%s</span></p></div></article>' % (
-                           pv, pv, pv, i + 1, n, L(cat), L(name), L(d), L(c['pg7_made']), L(c['pg7_with'][v])))
-        out.append('<section class="pg pg7" id="playground" aria-labelledby="pg-t" data-pause="%s" data-play="%s" data-list="%s">'
-                   '<div class="wrap"><div class="pg-head"><div><h2 class="kicker kicker-d" id="pg-t">%s</h2><p class="pg-title">%s</p></div>'
-                   '<p class="pg-lead">%s</p></div><div class="pg-list">%s</div></div></section>' % (
-                       E(c['pg7_pause']), E(c['pg7_play']), E(c['pg7_list']),
-                       L(c['pg_kicker']), c['pg_title'], L(c['pg_lead']), ''.join(pcs)))
-    else:
-      tiles = []
-      for i, (v, t, d) in enumerate(c['tiles']):
+    # -- playground, the screening room: stacked screenings (film 5:4 + credits) that v7.js turns into a screen + reel
+    # (running on its own) on wide screens
+    pcs, n = [], len(c['tiles'])
+    for i, (v, t, d) in enumerate(c['tiles']):
         pv = prefix + 'video/playground/' + v
-        tiles.append('<article class="tile reveal%s"><div class="tile-media"><video class="fill" muted loop playsinline autoplay '
-                     'preload="none" data-src="%s.mp4" poster="%s.jpg" aria-hidden="true"></video></div>'
-                     '<div class="tile-txt"><h3>%s</h3><p>%s</p></div></article>' % (
-                         ' tile-xl' if i == 0 else '', pv, pv, L(t), L(d)))
-      out.append('<section class="pg wrap" id="playground" aria-labelledby="pg-t"><div class="pg-in">'
-               '<div class="pg-head reveal"><div><h2 class="kicker kicker-d" id="pg-t">%s</h2><p class="pg-title">%s</p></div>'
-               '<p class="pg-lead">%s</p></div><div class="pg-grid">%s</div></div></section>' % (
-                   L(c['pg_kicker']), c['pg_title'], L(c['pg_lead']), ''.join(tiles)))
+        cat, name = c['pg7'][v]
+        pcs.append('<article class="pc" data-still="%s-still.jpg"><div class="pc-media"><video class="fill" muted loop playsinline '
+                   'autoplay preload="none" data-src="%s.mp4" poster="%s.jpg" aria-hidden="true"></video></div>'
+                   '<div class="pc-cr"><p class="pc-k"><span class="pc-n">%02d / %02d</span><span class="pc-sep" aria-hidden="true">·</span>'
+                   '<span>%s</span></p><h3 class="pc-t">%s</h3><p class="pc-d">%s</p>'
+                   '<p class="pc-w"><span class="pc-wk">%s</span> <span>%s</span></p></div></article>' % (
+                       pv, pv, pv, i + 1, n, L(cat), L(name), L(d), L(c['pg7_made']), L(c['pg7_with'][v])))
+    out.append('<section class="pg pg7" id="playground" aria-labelledby="pg-t" data-pause="%s" data-play="%s" data-list="%s">'
+               '<div class="wrap"><div class="pg-head"><div><h2 class="kicker kicker-d" id="pg-t">%s</h2><p class="pg-title">%s</p></div>'
+               '<p class="pg-lead">%s</p></div><div class="pg-list">%s</div></div></section>' % (
+                   E(c['pg7_pause']), E(c['pg7_play']), E(c['pg7_list']),
+                   L(c['pg_kicker']), c['pg_title'], L(c['pg_lead']), ''.join(pcs)))
 
     # -- about
     disc = ''.join('<li><strong>%s</strong><span>%s</span></li>' % (L(a), L(b)) for a, b in c['disc'])

@@ -1,12 +1,13 @@
-/* v7 (test page; plan: build/v2/PLANO-v7.md). Two parts.
-   1 · The case theatre of v6 (same rules; forked from v6.js) plus a still thumbnail in each index row, with the progress
+/* v7, the official Home since Dec 2026 (plan: build/v2/PLANO-v7.md). Two parts.
+   1 · The case theatre of v6 (same rules; forked from the former v6.js, now removed) plus a still thumbnail in each index row, with the progress
        of the film on stage under the active one, and pointer-guided scroll: a row under the pointer is previewed at once
        (as in v6) and the page then glides to that chapter on a critically damped spring, so the knob rides the rail as if
        the visitor had scrolled. Wheel, touch, keys or a click take over at once. From the last case, the next scroll
        leaves the theatre. Rows entered only because the page scrolled under a still pointer do nothing.
    2 · The screening room (Playground): a 5:4 screen with ambient light taken from the film, credits like a title card,
-       a reel of the five pieces (tabs). Changing piece is a cut to black and a slow push-in. Mounted on wide screens when
-       screen + reel fit the height; otherwise the stacked screenings stay. */
+       a reel of the five pieces (tabs) that runs on its own: when a piece has had its time, the next comes on (Pause stops
+       it). Changing piece is a cut to black and a slow push-in. Mounted on wide screens when screen + reel fit the height;
+       otherwise the stacked screenings stay. */
 (function () {
   var work = document.querySelector('.work'); if (!work) return;
   var cases = [].slice.call(work.querySelectorAll('.case')), N = cases.length; if (!N) return;
@@ -308,9 +309,13 @@
   var list = sec.querySelector('.pg-list'), pcs = [].slice.call(sec.querySelectorAll('.pc')), N = pcs.length; if (!N) return;
   var wide = matchMedia('(min-width:1024px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
   var PAD = 32, SGAP = 16, TGAP = 12, BAR = 10, MINW = 480, MINP = 300, INTENT = 220;
+  // the reel runs on its own (Erick, Dec 2026: "uma esteira", like Netflix's trailers): when the film on the screen ends,
+  // the next piece comes on. The films are 6-7 s loops, so each piece stays at least SHOW seconds (whole passes of
+  // its film, 2 for every current piece) to give the credits time to be read; Pause stops the reel (WCAG 2.2.2)
+  var SHOW = 10;
   var homes = pcs.map(function (p) { return { media: p.querySelector('.pc-media'), cr: p.querySelector('.pc-cr') }; });
   var on = false, room, left, scr, amb, ctx, screen, reel, panel, pp, layers = [], vids = [], tabs = [], bars = [], creds = [];
-  var cur = -1, paused = false, inView = false, raf = 0, ambT = 0, hoverT = 0, offT = 0, io = null;
+  var cur = -1, pass = 0, paused = false, inView = false, raf = 0, ambT = 0, hoverT = 0, offT = 0, io = null;
   var ICON_PAUSE = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10" rx=".6" fill="currentColor"/><rect x="7.5" y="1" width="3" height="10" rx=".6" fill="currentColor"/></svg>';
   var ICON_PLAY = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 1.2v9.6c0 .5.5.8.9.5l7.6-4.8a.6.6 0 0 0 0-1L3.4.7c-.4-.3-.9 0-.9.5z" fill="currentColor"/></svg>';
 
@@ -332,7 +337,8 @@
     layers = []; vids = []; tabs = []; bars = []; creds = [];
     homes.forEach(function (h, i) {
       var L = el('div', 'pg-layer', screen); L.appendChild(h.media); layers.push(L);
-      var v = h.media.querySelector('video'); vids.push(v); if (v) v.addEventListener('play', guard);
+      var v = h.media.querySelector('video'); vids.push(v);
+      if (v) { v.loop = false; v.addEventListener('play', guard); v.addEventListener('ended', ended); }
       stack.appendChild(h.cr); creds.push(h.cr);
       var t = el('button', 'pg-tab', reel); t.type = 'button'; t.id = 'pg-tab-' + (i + 1);
       t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', 'pg-panel');
@@ -361,7 +367,11 @@
     homes.forEach(function (h, i) {
       pcs[i].insertBefore(h.media, pcs[i].firstChild); pcs[i].appendChild(h.cr);
       h.cr.classList.remove('on');
-      if (vids[i]) vids[i].removeEventListener('play', guard);
+      var v = vids[i];
+      if (v) {
+        v.removeEventListener('play', guard); v.removeEventListener('ended', ended); v.loop = true;
+        if (v.ended) { try { v.currentTime = 0; } catch (e) { /* not seekable */ } var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      }
     });
     if (room) room.remove();
     list.hidden = false; sec.classList.remove('room', 'cut');
@@ -399,7 +409,7 @@
 
   function pick(i) {
     if (i === cur) return;
-    var prev = cur; cur = i;
+    var prev = cur; cur = i; pass = 0;
     tabs.forEach(function (t, k) { var s = k === i; t.setAttribute('aria-selected', s ? 'true' : 'false'); t.tabIndex = s ? 0 : -1; t.classList.toggle('on', s); });
     panel.setAttribute('aria-labelledby', tabs[i].id);
     creds.forEach(function (c, k) { c.classList.toggle('on', k === i); });
@@ -411,6 +421,26 @@
     bars.forEach(function (b) { b._v = ''; b.style.transform = 'scaleX(0)'; });
     paint(true);
     sync();
+  }
+  // the film ended: another pass of the same film until it has had SHOW seconds, then the next piece (from the last,
+  // back to the first). A keyboard user moving through the reel holds it (WAI carousel pattern): the film loops
+  function passes(v) { return v && v.duration ? Math.max(1, Math.ceil((SHOW - .25) / v.duration)) : 1; }
+  function held() {
+    var a = document.activeElement;
+    if (tabs.indexOf(a) < 0) return false;
+    try { return a.matches(':focus-visible'); } catch (e) { return true; }
+  }
+  function ended(e) {
+    var v = e.target;
+    if (!on || vids.indexOf(v) !== cur || paused || !inView) return;
+    pass++;
+    if (pass < passes(v) || held()) {
+      pass = Math.min(pass, passes(v) - 1);
+      try { v.currentTime = 0; } catch (x) { /* not seekable */ }
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      return;
+    }
+    pick((cur + 1) % N);
   }
   function pickEv(e) { clearTimeout(hoverT); pick(e.currentTarget._i); }
   // the pointer resting on a poster for a moment chooses it (intent, not a sweep)
@@ -444,7 +474,8 @@
       ambT = now; ctx.globalAlpha = .2; ctx.drawImage(v, 0, 0, 40, 32);
     }
     for (var k = 0; k < N; k++) {
-      var b = bars[k], p = k === cur && v && v.duration ? v.currentTime / v.duration : 0;
+      // the poster's line fills over the piece's whole time on screen, so it shows when the next one comes on
+      var b = bars[k], p = k === cur && v && v.duration ? Math.min(1, (pass * v.duration + v.currentTime) / (passes(v) * v.duration)) : 0;
       var val = 'scaleX(' + p.toFixed(4) + ')';
       if (b._v !== val) { b._v = val; b.style.transform = val; }
     }

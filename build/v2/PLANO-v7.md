@@ -54,7 +54,8 @@ quem parar no último case e rolar para baixo sai direto no Playground;
 - Créditos à direita, como cartela de filme: "02 / 05 · ANIMAÇÃO 3D", título grande, descrição, "FEITO COM" + ferramentas
   (tudo tirado do texto atual, nada inventado) e, no pé, o controle Pausar/Reproduzir (WCAG 2.2.2, botão de verdade).
 - Rolo: as 5 capas sob a tela (tablist com setas, Home/End). Escolha por clique, teclado ou ponteiro parado ~220 ms
-  sobre a capa (intenção, como a prévia da Netflix). Sem troca automática (TASTE: sem abas temporizadas).
+  sobre a capa (intenção, como a prévia da Netflix). Primeira versão sem troca automática (TASTE: sem abas temporizadas);
+  depois da aprovação o Erick pediu a esteira (ver "Depois da aprovação").
   Capa ativa: acesa, contorno creme fino e barra de progresso do loop; as outras, apagadas.
 - Troca = corte de cinema: a peça atual apaga para o preto (0,2 s), a nova acende do preto com um leve push-in
   (escala 1,045 → 1 em 1,2 s) e começa do início; a cartela troca com o "pulozinho" (linhas sobem 12 px, 70 ms entre
@@ -84,3 +85,16 @@ de pixels), contraste dos créditos ≥ 4,5:1, fallback empilhado em 820/390/360
   ≤ 1/255 atrás do cabeçalho (1920/1440/1366/1024, as 5 peças); créditos #a39383 sobre #202020 = 5,5:1.
 - Nav escura sobre a sala: o ícone do "voltar ao topo" vem do Figma com cor inline, então a regra escura usa !important;
   a faixa da barra de rolagem e o gutter também escurecem (scrollbar-color + fundo do html; o body pinta o creme).
+
+## Depois da aprovação (Dez 2026): v7 vira a Home oficial + esteira no Playground
+- Erick: "Incrível, sensacional… vamos fechar ele como novo padrão." `index.html` / `pt/index.html` = v7; páginas de teste
+  `v7.html` removidas; `v6.js` removido (o `v7.js` é o fork dele).
+- Pedido: "quando acaba o vídeo da Lu, já vai para o próximo… como uma esteira de vídeos, como é na Netflix".
+  Feito: quando a peça termina o seu tempo, entra a próxima (5 → 1 volta ao começo), com o mesmo corte para o preto.
+  Os filmes têm só 6-7 s; trocar a cada passada mudaria a cartela antes de dar para ler (~30-40 palavras). Então cada peça
+  roda passadas inteiras até completar 10 s na tela (2 passadas, ~12-14,5 s; `SHOW` no `v7.js`), e a linha sob a capa enche
+  ao longo desse tempo todo, mostrando quando vem a próxima.
+- Continua: hover/clique/teclado escolhem uma peça e a esteira segue dali; Pausar para tudo (WCAG 2.2.2); movimento reduzido
+  começa pausado; foco de teclado dentro do rolo segura a peça (padrão de carrossel da WAI); fora da tela, pausa.
+- QA da esteira com os vídeos a 8× (o servidor local não aceita "range", então pular para o fim volta para 0 s): sequência
+  1→2→3→4→5→1 a cada 2 passadas, pausa segura, clique segue, teclado segura, fora da tela pausa, 0 erros.

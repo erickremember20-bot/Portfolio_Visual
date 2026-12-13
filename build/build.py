@@ -1241,37 +1241,19 @@ def build():
                 r = Renderer(key, 'd', lang, reg, icons, tr, prefix)
                 body = home.home_body(lang, prefix, icons, r.page_url, prefix + LINKS['cv'][lang])
                 doc = page_html(key, lang, body, None, reg, icons, prefix, tr)
-                # the official Home is v6 (Erick, Dec 2026): TASTE layer (v2.css/js) + the case theatre (v6.css/js)
+                # the official Home is v7 (Erick, Dec 2026: "vamos fechar ele como novo padrão"): TASTE layer (v2.css/js) + the case
+                # theatre of v6 (v6.css) + v7 (v7.css/js: row thumbnails, pointer-guided scroll, the screening room)
                 doc = doc.replace('<html lang=', '<html data-type="service" lang=', 1).replace(
                     '<meta name="theme-color"', '<meta name="page-type" content="service">\n<meta name="site-kind" content="other">\n'
                     '<meta name="theme-color"', 1).replace(
-                    'assets/site.css">', 'assets/site.css">\n<link rel="stylesheet" href="%sassets/v2.css">\n'
-                    '<link rel="stylesheet" href="%sassets/v6.css">' % (prefix, prefix), 1).replace(
-                    '<body>', '<body class="v2 v6">', 1).replace(
-                    'assets/site.js" defer></script>', 'assets/site.js" defer></script>\n<script src="%sassets/v2.js" defer></script>\n'
-                    '<script src="%sassets/v6.js" defer></script>' % (prefix, prefix), 1)
-                d = OUT if lang == 'en' else os.path.join(OUT, 'pt')
-                os.makedirs(d, exist_ok=True)
-                open(os.path.join(d, meta['file']), 'w', encoding='utf-8').write(doc)
-                # test version v7 (plan: build/v2/PLANO-v7.md): v6 + row thumbnails, pointer-guided scroll and the
-                # screening room; noindex, canonical to itself, no hreflang, not in the sitemap, until Erick approves
-                body7 = home.home_body(lang, prefix, icons, r.page_url, prefix + LINKS['cv'][lang], variant='v7')
-                doc7 = page_html(key, lang, body7, None, reg, icons, prefix, tr)
-                vurl = (SITE_URL or prefix) + ('pt/' if lang == 'pt' else '') + 'v7.html'
-                doc7 = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % vurl, doc7)
-                doc7 = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', '', doc7)
-                doc7 = doc7.replace('<html lang=', '<html data-type="service" lang=', 1).replace(
-                    '<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="page-type" content="service">\n'
-                    '<meta name="site-kind" content="other">\n<meta name="theme-color"', 1).replace(
                     'assets/site.css">', 'assets/site.css">\n<link rel="stylesheet" href="%sassets/v2.css">\n'
                     '<link rel="stylesheet" href="%sassets/v6.css">\n<link rel="stylesheet" href="%sassets/v7.css">' % (prefix, prefix, prefix), 1).replace(
                     '<body>', '<body class="v2 v6 v7">', 1).replace(
                     'assets/site.js" defer></script>', 'assets/site.js" defer></script>\n<script src="%sassets/v2.js" defer></script>\n'
                     '<script src="%sassets/v7.js" defer></script>' % (prefix, prefix), 1)
-                # the EN/PT switch stays inside the test version
-                doc7 = doc7.replace('<a href="%s" hreflang="en"' % r.page_url('home', 'en'), '<a href="%sv7.html" hreflang="en"' % prefix, 1).replace(
-                    '<a href="%s" hreflang="pt-BR"' % r.page_url('home', 'pt'), '<a href="%spt/v7.html" hreflang="pt-BR"' % prefix, 1)
-                open(os.path.join(d, 'v7.html'), 'w', encoding='utf-8').write(doc7)
+                d = OUT if lang == 'en' else os.path.join(OUT, 'pt')
+                os.makedirs(d, exist_ok=True)
+                open(os.path.join(d, meta['file']), 'w', encoding='utf-8').write(doc)
                 continue
             parts = []
             for view in ('d', 'm'):
@@ -1287,7 +1269,7 @@ def build():
     open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8').write(css)
     open(os.path.join(OUT, 'assets', 'site.js'), 'w', encoding='utf-8').write(SITE_JS.strip() + '\n')
     # the Home's TASTE layer + case theatre, and the case pages' fluidity layer; source in build/v2/
-    for f in ('v2.css', 'v2.js', 'v6.css', 'v6.js', 'v7.css', 'v7.js', 'case.css', 'case.js'):
+    for f in ('v2.css', 'v2.js', 'v6.css', 'v7.css', 'v7.js', 'case.css', 'case.js'):
         shutil.copy(os.path.join(ROOT, 'build', 'v2', f), os.path.join(OUT, 'assets', f))
     write_sitemap()
     uniq = list(dict.fromkeys(missing))

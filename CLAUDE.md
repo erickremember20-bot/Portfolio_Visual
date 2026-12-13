@@ -61,52 +61,54 @@ also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
 - Metadata "solo" always carries the real collaboration context (CT: aligned with sales, marketing and technology; JOVI: built on
   the design team's rules; ThumbDrop: being validated with marketing, sales and video; Hub: handed to the team that publishes).
 - JOVI case says JOVI is a smartphone brand. Branding EN uses US spelling and "The breaking-news palette" (PT "Paleta de notícia urgente").
-- `build.py` writes `site/sitemap.xml` (EN + PT with hreflang) and `site/robots.txt`. The old Home reveal on scroll is gone (v6 strips
-  `.reveal`; see the v6 section); case pages: 2 px reading progress, scrollspy, 65ch paragraphs, accessible lightbox
+- `build.py` writes `site/sitemap.xml` (EN + PT with hreflang) and `site/robots.txt`. The old Home reveal on scroll is gone (the Home strips
+  `.reveal`; see the v7 section); case pages: 2 px reading progress, scrollspy, 65ch paragraphs, accessible lightbox
   (focus moves in, Tab trapped, Esc closes, focus returns).
 - QA script pattern (Playwright, 1440/1280/390, EN+PT): overflow, text ≥ 12 px, logos not clipped or squashed, links and anchors,
   EN/PT switch, resume language, LinkedIn, button contrast, reduced motion, lightbox.
 
-## The official Home is v6 (Dec 2026, approved: "Incrível, gostei muito")
+## The official Home is v7 (Dec 2026, approved: "Incrível, sensacional… vamos fechar ele como novo padrão")
+v7 = v6 (below, approved "Incrível, gostei muito") + row thumbnails, pointer-guided scroll and the screening-room Playground.
 - No visible "Selected work" label or rule on the Home (Erick, Dec 2026: redundant; the cases start right under the brand band).
   The h2 stays for screen readers (visually hidden) and `#work` stays the anchor.
-- `index.html` / `pt/index.html` = **v6** = the TASTE hero (v2, "perfeita") + the "case theatre". `home_body(lang, prefix, icons,
-  page_url, cv_url)` always writes it (no `variant` any more); `build.py` adds `data-type="service"`, the page-type/site-kind metas,
-  `body.v2.v6` and links `build/v2/v2.css`, `v2.js`, `v6.css`, `v6.js` (copied to `site/assets/`). Plan and research:
-  `build/v2/PLANO-v6.md`. The test pages v2-v5 and `v3.css`, `v4.css/js`, `v5.css/js` were removed (Erick: "não precisa gerar mais
-  nenhuma outra versão"); if old `v2.html`…`v6.html` were uploaded to Hostinger they can be deleted there.
+- `index.html` / `pt/index.html` = **v7**. `home_body(lang, prefix, icons, page_url, cv_url)` always writes it (no `variant`);
+  `build.py` adds `data-type="service"`, the page-type/site-kind metas, `body.v2.v6.v7` and links `build/v2/v2.css`, `v2.js`,
+  `v6.css`, `v7.css`, `v7.js` (copied to `site/assets/`; `v7.js` is a fork of the former `v6.js`, which was removed). Plans and
+  research: `build/v2/PLANO-v6.md`, `build/v2/PLANO-v7.md`. No other test pages exist any more (v2-v7 test pages removed; Erick:
+  "não precisa gerar mais nenhuma outra versão"); if old `v2.html`…`v7.html` were uploaded to Hostinger they can be deleted there.
 - TASTE layer (tasteskill 2.5.1, skill "design-taste-frontend"; only its SKILL.md is synced, so its kit scripts/gate never ran; QA
   is ours): kind = service; first screen = hero + brand band alone; hero enters once on load; no scroll reveals; hover layer
   (underlines draw, buttons step/press, case media lift + zoom); moments: the theatre + word-highlight on the closing line.
-- Case theatre (`v6.css` + `v6.js`): the work section pins (native scroll, no scroll-jacking); the first film opens at full content
-  width and steps aside while the index comes in; the index is a fixed table (number, title, result, discipline) as tall as the film
-  and never grows (the first version opened the active row and spilled into the Playground: don't bring that back); the active
+- Case theatre (`v6.css` + `v7.js`): the work section pins (native scroll, no scroll-jacking); the first film opens at full content
+  width and steps aside while the index comes in; the index is a fixed table (thumbnail, title, result, discipline) as tall as the
+  film and never grows (the first version opened the active row and spilled into the Playground: don't bring that back); the active
   case's facts (01 / 05, summary, result + caption, tags, "View case study →") sit under the film; chapter change = clip-path curtain
   with a cream light blade, outgoing film recedes 5% and darkens; a knob on the rail rides to the active row; pointer or keyboard
   focus on a row previews its film and facts; the whole row opens the case; only the visible film plays. Mounts at >= 1024 x 620
   only when the measured layout fits (short screens such as 1366 x 657 get compact facts: summary + result); otherwise, and with
   reduced motion, the v2 chapters. The case focus ring shows for keyboard focus only (`.case:has(.case-link:focus-visible)`).
-
-## Home test v7 (Dec 2026, awaiting Erick's approval; `index.html` stays v6 until then)
-`v7.html` / `pt/v7.html`: noindex, canonical to itself, no hreflang, not in the sitemap; its EN/PT switch stays inside v7.
-Built by `home_body(..., variant='v7')` + the v7 block in `build.py`; layers `build/v2/v7.css` + `v7.js` (v7.js is a fork of
-v6.js, so the page loads v6.css but not v6.js). Plan, market references and decisions: `build/v2/PLANO-v7.md`.
-- Theatre index: a still thumbnail per row (approved cover poster at 256 x 144, `video/capas/<slug>-thumb.jpg` from `assets.py`)
+- Theatre index (v7): a still thumbnail per row (approved cover poster at 256 x 144, `video/capas/<slug>-thumb.jpg` from `assets.py`)
   takes the place of the row number (the count stays in the facts, "02 / 05"), so the index keeps the film's height; the row of
   the film on stage is lit and carries a progress line. Running thumbnails were proposed by Erick and declined with reasons
   (they compete with the big film, duplicate it and cost CPU/bandwidth; Netflix/Apple TV lists are still).
-- Pointer-guided scroll: a row under the pointer previews at once (as v6), then after 90 ms the page glides to that chapter on a
+- Pointer-guided scroll (v7): a row under the pointer previews at once, then after 90 ms the page glides to that chapter on a
   critically damped spring, so the knob rides the rail; target = end of the chapter's still stretch, and for the last case the
   end of the theatre (the next scroll leaves into the Playground). Wheel/touch/scroll keys/click take over at once and release the
   preview; rows entered only because the page scrolled under a still pointer do nothing; keyboard focus on a row glides too.
-- Playground = "screening room": full-bleed #202020; header unchanged; on >= 1024 when screen + reel fit the height: 5:4 screen
-  (native format of the pieces, never cropped) with ambient light (40 x 32 canvas from the film, smoothed, blurred, kept off the
-  text: measured <= 2/255 behind the header and credits), credits as a title card (count · category, title, description,
+- Playground = "screening room" (v7): full-bleed #202020; header unchanged; on >= 1024 when screen + reel fit the height: 5:4
+  screen (native format of the pieces, never cropped) with ambient light (40 x 32 canvas from the film, smoothed, blurred, kept off
+  the text: measured <= 2/255 behind the header and credits), credits as a title card (count · category, title, description,
   "Made with" from the existing copy: `pg7`, `pg7_with` in `COPY`), a reel of 5 hand-picked artwork stills (`PG_STILLS` in
   `assets.py`, `video/playground/<v>-still.jpg`) as tabs (click, arrows/Home/End, or the pointer resting 220 ms), change = cut to
-  black + push-in + credits rise; Pause/Play button (WCAG 2.2.2), paused state persists, reduced motion starts paused; no timed
-  changes. Below 1024 or when it does not fit: stacked screenings (film + credits). The sticky nav and the back-to-top button take
-  the room's colours while the dark section is under the nav (`body.dk`).
+  black + push-in + credits rise. **The reel runs on its own** (Erick, Dec 2026: "uma esteira de vídeos", like Netflix trailers):
+  when the piece has had its time the next comes on, 5 → 1 wraps; the films are 6-7 s loops, so each piece plays whole passes
+  until it has had `SHOW` = 10 s (2 passes, ~12-14.5 s; one number in `v7.js` if Erick wants it faster); the poster's line fills
+  over the piece's whole time. Pause/Play button (WCAG 2.2.2) stops it, paused state persists, reduced motion starts paused;
+  keyboard focus inside the reel holds it (WAI carousel pattern); a mouse click or hover pick does not. Below 1024 or when it does
+  not fit: stacked screenings (film + credits, each looping). The sticky nav, the back-to-top button (its icon has an inline fill,
+  hence `!important`), the scrollbar and the gutter take the room's colours while the dark section is under the nav (`body.dk`).
+- Testing videos locally: `python3 -m http.server` has no HTTP range support, so seeking a video jumps back to 0 s; test timing
+  with `playbackRate` instead (Hostinger serves ranges).
 
 ## Case pages: the fluidity layer (Dec 2026)
 Erick asked for the Home's fluidity (the text "pulozinho" of the theatre) inside the cases, "no que faz sentido". Plan and audit:
