@@ -70,7 +70,17 @@ also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
 ## TASTE test versions of the Home (Dec 2026, awaiting Erick)
 - No visible "Selected work" label or rule on any Home (Erick, Dec 2026: redundant; the cases start right under the brand band).
   The h2 stays for screen readers (visually hidden) and `#work` stays the anchor.
-- Four test pages (`TEST_VARIANTS` in build.py, `home_body(..., variant=)`, layers in `build/v2/`): `v2` = the approved TASTE base;
+- Erick (Dec 2026): the **v2 hero is approved ("perfeita")**; he liked the v4 index and the big v2 films. **`v6` = v2 hero + the
+  "case theatre"** (plan and research in `build/v2/PLANO-v6.md`, `v6.css` + `v6.js`): the work section pins (native scroll, no
+  scroll-jacking); the first film opens at full content width and steps aside while the index comes in; the index is a fixed
+  table (number, title, result, discipline) as tall as the film and never grows (the first version opened the active row and
+  spilled into the Playground: don't bring that back); the active case's facts (01 / 05, summary, result + caption, tags,
+  "View case study →") sit under the film; chapter change = clip-path curtain with a cream light blade, outgoing film recedes 5%
+  and darkens; a knob on the rail rides to the active row; pointer or keyboard focus on a row previews its film and facts; the whole
+  row opens the case; only the visible film plays. Mounts at >= 1024 x 620 only when the measured layout fits (short screens such
+  as 1366 x 657 get compact facts: summary + result); otherwise, and with reduced motion, the v2 chapters. v6 drops the
+  picture-develops moment (two moments: theatre + closing line).
+- Five test pages (`TEST_VARIANTS` in build.py, `home_body(..., variant=)`, layers in `build/v2/`): `v2` = the approved TASTE base;
   `v3` bold (dark first screen, poster-size name, surname in warm grey, big outlined case index, larger About/close);
   `v4` new path (statement-led hero with the name as a wordmark and the photo left; Work as an index of rows with one sticky
   preview pane that plays the case under the pointer/focus/reading line, `v4.js`, desktop only); `v5` senior refinements

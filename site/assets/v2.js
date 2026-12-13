@@ -17,7 +17,8 @@
       line.appendChild(s); words.push(s);
     });
   }
-  var photos = [].slice.call(document.querySelectorAll('.ph img'));
+  // v6 keeps two moments (the case theatre + this line), so its About photos stay in colour
+  var photos = b.classList.contains('v6') ? [] : [].slice.call(document.querySelectorAll('.ph img'));
   var tick = false;
   function frame() {
     tick = false;

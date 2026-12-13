@@ -29,7 +29,7 @@ COPY = {
                 'largest retail and media ecosystems). I build agentic AI tools with Claude Code + Figma MCP and ship '
                 'production front-end. Five end-to-end case studies below — including where AI decided nothing.'),
         'brands': 'Brands & ecosystems',
-        'work': 'Selected work',
+        'work': 'Selected work', 'view_case': 'View case study',
         'cases': {
             'thumb': ('ThumbDrop',
                       'Built and piloted an internal AI thumbnail editor so Canaltech’s teams can make on-brand YouTube '
@@ -132,7 +132,7 @@ COPY = {
                 'ferramentas e agentes de IA com Claude Code + Figma MCP e entrego front-end em produção. Abaixo, os cases '
                 'documentados de ponta a ponta — inclusive onde a IA não decidiu nada.'),
         'brands': 'Marcas e ecossistemas',
-        'work': 'Cases selecionados',
+        'work': 'Cases selecionados', 'view_case': 'Ver o case',
         'cases': {
             'thumb': ('ThumbDrop',
                       'Editor interno de thumbnails com IA, criado e em piloto no Canaltech, para os times fazerem a thumb '
@@ -330,8 +330,8 @@ def home_body(lang, prefix, icons, page_url, cv_url, variant=None):
             'poster="%s.jpg" aria-hidden="true"></video></div></div></article>' % (
                 small, page_url(key), title, L(d), L(n), L(cap),
                 ''.join('<li>%s</li>' % L(x) for x in tags), v, v))
-    out.append('<section class="work wrap" id="work" aria-labelledby="work-t"><h2 class="kicker work-k" id="work-t">%s</h2>%s</section>'
-               % (L(c['work']), ''.join(rows)))
+    out.append('<section class="work wrap" id="work" aria-labelledby="work-t"%s><h2 class="kicker work-k" id="work-t">%s</h2>%s</section>'
+               % (' data-view="%s"' % E(c['view_case']) if variant == 'v6' else '', L(c['work']), ''.join(rows)))
 
     # -- playground (5 pieces: a wide first tile + a 2x2 grid, no holes)
     tiles = []

@@ -1,0 +1,83 @@
+/* v6 · the v2 hero + the case theatre (plan: build/v2/PLANO-v6.md).
+   Desktop (>= 1024 x 620, no reduced motion): v6.js pins the work section. The first film opens at full content
+   width, then steps aside while the index of the five cases comes in. The index is a fixed table (it never grows,
+   so nothing moves under the pointer) exactly as tall as the film; the active case's facts (summary, result, tags,
+   link) sit under the film and change with it. Scrolling plays the chapters (clip-path curtain with a cream light
+   blade, outgoing film recedes and darkens, a knob on the rail travels to the active row); pointer or keyboard focus
+   on a row previews its film and facts; a click opens the case. Everything else (tablet, phone, short screens,
+   reduced motion, or a layout that would not fit) keeps the v2 chapters. */
+.v6 .work.th{padding-top:0;padding-bottom:0}
+.v6 .th-pin{position:sticky;top:var(--nav,61px);height:calc(100svh - var(--nav,61px));display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-content:center;align-items:start}
+.v6 .th-index{grid-column:1/span 4;grid-row:1;position:relative;display:flex;flex-direction:column;min-height:var(--fh,auto);padding-left:24px}
+.v6 .th-side{grid-column:5/span 8;grid-row:1;position:relative}
+
+/* rail: progress through the five chapters, with a knob that travels to the active row */
+.v6 .th-rail{position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px;background:rgba(208,205,202,.85)}
+.v6 .th-fill{position:absolute;left:0;top:0;width:2px;height:100%;border-radius:2px;background:#232323;transform-origin:50% 0;transform:scaleY(var(--f,0))}
+.v6 .th-knob{position:absolute;left:-3px;top:-4px;width:8px;height:8px;border-radius:50%;background:#232323;box-shadow:0 0 0 4px #fbf7f4;transform:translateY(var(--y,0))}
+
+/* index rows: number, title, result and discipline; the rest of each case stays in the DOM for screen readers */
+.v6 .th .case{flex:1 1 0;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.v6 .th .case:first-of-type{border-top:1px solid var(--line)}
+.v6 .th .case-a,.v6 .th .case:first-of-type .case-a{display:block;width:100%;padding:12px 0}
+.v6 .th .case-txt{position:static;display:block;padding-left:36px}
+.v6 .th .case-top,.v6 .th .case-m{display:contents}
+.v6 .th .case-t{font-size:19px;line-height:1.3;letter-spacing:.1px;color:#675d54;transition:color .35s var(--ease)}
+.v6 .th .case-t::before{display:inline-block;width:36px;margin:0 0 0 -36px;font-size:13px;color:#99928c;transition:color .35s var(--ease)}
+.v6 .th .case-link{background-size:0 1.5px}
+.v6 .th .case.on .case-t,.v6 .th .case.hv .case-t,.v6 .th .case.on .case-t::before,.v6 .th .case.hv .case-t::before{color:#232323}
+.v6 .th .case.hv .case-link,.v6 .th .case:focus-within .case-link{background-size:100% 1.5px}
+.v6 .th .case-arr{display:inline-block;transition:transform .4s var(--ease)}
+.v6 .th .case.hv .case-arr,.v6 .th .case:focus-within .case-arr{transform:translateX(4px)}
+.v6 .th .case-n{display:inline;margin:0;font-size:15px;line-height:1.5;letter-spacing:.3px;white-space:nowrap;color:#39332e}
+.v6 .th .case-tags{display:inline;margin:0 0 0 12px;padding:0}
+.v6 .th .case-tags li{display:inline}
+.v6 .th .case-t{margin-bottom:4px}
+.v6 .th .case-d,.v6 .th .case-c,.v6 .th .case-tags li:nth-child(n+2){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* stage */
+.v6 .th-stage{position:relative;z-index:2;display:block;width:var(--sw,100%);aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#d0cdca;transform-origin:0 0;will-change:transform;cursor:pointer;box-shadow:0 30px 60px -40px rgba(35,35,35,.5)}
+.v6 .th-layer{position:absolute;inset:0;overflow:hidden}
+.v6 .th-layer .case-media{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;transform:none!important;box-shadow:none!important}
+.v6 .th-layer .case-media video{transform:scale(var(--kb,1));transition:none!important}
+.v6 .th-dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.v6 .th-blade{position:absolute;left:0;right:0;top:0;height:2px;margin-top:-1px;background:#fbf7f4;box-shadow:0 0 14px 2px rgba(251,247,244,.6),0 0 40px 6px rgba(251,247,244,.25);opacity:0;pointer-events:none;z-index:30}
+.v6 .th-layer.pk,.v6 .th-layer.pko{z-index:20!important;clip-path:none!important;visibility:visible!important;transform:none!important}
+.v6 .th-layer.pk .th-dim,.v6 .th-layer.pko .th-dim{opacity:0!important}
+.v6 .th-layer.pk{animation:thIn .3s var(--ease)}
+.v6 .th-layer.pko{animation:thOut .3s var(--ease) forwards}
+@keyframes thIn{from{opacity:0}}
+@keyframes thOut{to{opacity:0}}
+
+/* facts under the film: one block per case, stacked in one cell, the active one rises in */
+.v6 .th-facts{position:relative;z-index:1;display:grid;width:var(--sw,100%);margin-top:24px}
+.v6 .th-fact{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);grid-template-areas:"k k" "d m" "g l";column-gap:40px;align-items:start;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s var(--ease),transform .45s var(--ease),visibility 0s linear .45s}
+.v6 .th-fact.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease) .06s,transform .55s var(--ease) .06s,visibility 0s}
+.v6 .th-k{grid-area:k;margin-bottom:10px;font-weight:700;font-size:13px;line-height:1.5;letter-spacing:.26px;color:#99928c;font-variant-numeric:tabular-nums}
+.v6 .th-d{grid-area:d;max-width:62ch;font-weight:300;font-size:16px;line-height:1.6;letter-spacing:.16px;color:#39332e;text-wrap:pretty}
+.v6 .th-m{grid-area:m}
+.v6 .th-n{font-weight:900;font-size:32px;line-height:1.1;letter-spacing:.6px;color:#232323;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v6 .th-c{margin-top:6px;font-weight:300;font-size:14px;line-height:1.5;letter-spacing:.28px;color:#4d453e;font-variant-numeric:tabular-nums}
+.v6 .th-g{grid-area:g;margin-top:16px;font-size:12px;line-height:1.5;letter-spacing:.72px;text-transform:uppercase;color:#675d54}
+.v6 .th-g span{display:inline-block;white-space:nowrap}
+.v6 .th-g span:not(:last-child)::after{content:"·";margin:0 10px;color:#99928c}
+.v6 .th-go{grid-area:l;justify-self:start;align-self:end;margin-top:16px;font-weight:700;font-size:14px;line-height:1.5;letter-spacing:.28px;color:#232323;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .45s var(--ease)}
+.v6 .th-go span{display:inline-block;margin-left:6px;transition:transform .4s var(--ease)}
+.v6 .th-go:hover,.v6 .th-stage:hover~.th-facts .th-go{background-size:100% 1.5px}
+.v6 .th-go:hover span,.v6 .th-stage:hover~.th-facts .th-go span{transform:translateX(4px)}
+
+/* short screens (e.g. 1366 x 657 laptop viewports): the facts keep the summary and the result; the counter and the
+   full tag list step out (the rail and the row already say which case it is and its discipline) */
+.v6 .th-pin.tight .th-k,.v6 .th-pin.tight .th-g{display:none}
+.v6 .th-pin.tight .th-fact{grid-template-areas:"d m" "d l"}
+.v6 .th-pin.tight .th-facts{margin-top:20px}
+
+@media (max-width:1199.98px){
+  .v6 .th-index{grid-column:1/span 5}
+  .v6 .th-side{grid-column:6/span 7}
+  .v6 .th .case-t{font-size:18px}
+  .v6 .th-fact{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k k" "d d" "m l" "g g";column-gap:24px}
+  .v6 .th-m{margin-top:16px}
+  .v6 .th-n{font-size:28px}
+  .v6 .th-pin.tight .th-fact{grid-template-areas:"d d" "m l"}
+}

@@ -1056,7 +1056,8 @@ def page_html(key, lang, desk, mob, reg, icons, prefix, tr):
 
 
 DEBUG = os.environ.get('DEBUG') == '1'
-TEST_VARIANTS = ('v2', 'v3', 'v4', 'v5')  # TASTE test Homes: v2 = approved base, v3 bold, v4 new path, v5 senior refinements
+TEST_VARIANTS = ('v2', 'v3', 'v4', 'v5', 'v6')  # TASTE test Homes: v2 = approved base, v3 bold, v4 new path, v5 senior refinements,
+# v6 = v2 hero + the case theatre (build/v2/PLANO-v6.md)
 SITE_URL = os.environ.get('SITE_URL', 'https://erickteixeira.art/')  # e.g. https://yourdomain.com/ — absolute URLs for canonical/hreflang/og
 
 DESCRIPTIONS = {
@@ -1161,7 +1162,9 @@ def build():
     css = BASE_CSS % {'p': '../', 'zoom_steps': zoom_steps()} + '\n' + reg.css() + '\n' + home.HOME_CSS + '\n'
     open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8').write(css)
     open(os.path.join(OUT, 'assets', 'site.js'), 'w', encoding='utf-8').write(SITE_JS.strip() + '\n')
-    for f in os.listdir(os.path.join(ROOT, 'build', 'v2')):  # TASTE test layers, source in build/v2/
+    for f in sorted(os.listdir(os.path.join(ROOT, 'build', 'v2'))):  # TASTE test layers (css/js), source in build/v2/
+        if not f.endswith(('.css', '.js')):
+            continue
         shutil.copy(os.path.join(ROOT, 'build', 'v2', f), os.path.join(OUT, 'assets', f))
     write_sitemap()
     uniq = list(dict.fromkeys(missing))
