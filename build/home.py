@@ -230,9 +230,9 @@ COVER = {'thumb': 'thumbdrop', 'jovi': 'jovi', 'ct': 'ct-em-campo', 'nega': 'neg
 # (Magalu, Canaltech, KaBuM!), Netshoes (CT em Campo) and JOVI (JOVI Y21 case). Heights are optical (area-balanced),
 # in px at desktop size; PNGs from build/logos_mono.py, jovi.svg = official wordmark from the campaign Figma.
 BRANDS = [('magalu', 'Magalu', 'png', 22), ('canaltech', 'Canaltech', 'png', 24), ('kabum', 'KaBuM!', 'png', 25),
-          ('netshoes', 'Netshoes', 'png', 18), ('jovi', 'JOVI', 'svg', 32)]
+          ('netshoes', 'Netshoes', 'png', 18), ('jovi', 'JOVI', 'svg', 22)]
 BRAND_SIZE = {'magalu': (613, 132), 'canaltech': (616, 131), 'kabum': (616, 147), 'netshoes': (616, 97),
-              'jovi': (527.92, 237.4)}
+              'jovi': (526.21, 141.73)}
 
 
 def _icon(svg):
@@ -532,7 +532,7 @@ HOME_CSS = r"""
   .contact-in{padding:32px}
 }
 @media (max-width:767.98px){
-  .brands-row{flex-wrap:wrap;gap:16px 40px;padding-left:8px;padding-right:8px}
+  .brands-row{flex-wrap:wrap;gap:18px 22px}
   .brands-row img{width:calc(var(--w)*.9);height:calc(var(--h)*.9)}
   .pg-grid{grid-template-columns:1fr}
   .disc{grid-template-columns:1fr 1fr}

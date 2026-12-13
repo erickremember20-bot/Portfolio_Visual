@@ -47,7 +47,7 @@ also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
 - Logo bar "BRANDS & ECOSYSTEMS": **only brands documented in the portfolio** (Erick, Jan 2027): Magalu, Canaltech, KaBuM!,
   Netshoes, JOVI. No Apple, Samsung, Google, Nike or Motorola logos. Monochrome #39332e at .65 opacity (1 on hover), centered
   row, optical heights in `BRANDS`; PNGs from `build/logos_mono.py`, `jovi.svg` = official wordmark from the JOVI Figma
-  (`v6usTb6kkYVZR6bszMThq1`, component "Logo / JOVI", node 7:23) without the blue box. Mobile: centered wrap (2 + 3).
+  (`v6usTb6kkYVZR6bszMThq1`, component "Logo / JOVI", node 7:23), letters only: no blue box, no "SMARTPHONE" line. Mobile: centered wrap (2 + 3).
 - Playground (5 items): Lu do Magalu (wide tile; "one of the world's largest virtual influencers, 8M+ Instagram followers"),
   Gold Life UE5, Short Film AI, Tyler 3D character study, physical paper craft. The school T-shirt illustration is gone; don't bring it back.
 - About: "Built for cross-functional scale." / "Feito para escalar entre times.", disciplines row, journey, 3 photos with distinct alts.

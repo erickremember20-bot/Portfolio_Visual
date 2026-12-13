@@ -652,7 +652,7 @@ body.lb-open{overflow:hidden}
   .contact-in{padding:32px}
 }
 @media (max-width:767.98px){
-  .brands-row{flex-wrap:wrap;gap:16px 40px;padding-left:8px;padding-right:8px}
+  .brands-row{flex-wrap:wrap;gap:18px 22px}
   .brands-row img{width:calc(var(--w)*.9);height:calc(var(--h)*.9)}
   .pg-grid{grid-template-columns:1fr}
   .disc{grid-template-columns:1fr 1fr}
