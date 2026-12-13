@@ -66,6 +66,13 @@ COPY = {
                       '55 KB', 'single HTML · 176 Playwright assertions · 0 dependencies',
                       ['Design System', 'Accessibility', 'Telemetry', 'Front-end']),
         },
+        'pg7': {'lu_magalu': ('AI Campaign', 'Lu do Magalu'), 'rich-boy': ('3D Animation', 'Gold Life · Black Flag'),
+                'avdc': ('Short Film', 'Generative AI'), 'gold-life': ('AI Animation', 'Gold Life Brand Content'),
+                'will': ('Physical Craft', 'Layered Paper Art')},
+        'pg7_made': 'Made with',
+        'pg7_with': {'lu_magalu': 'Seedance · Higgsfield', 'rich-boy': 'Unreal Engine 5', 'avdc': 'Nano Banana 2 · Kling 3.0',
+                     'gold-life': 'Nano Banana 2 · Kling 3.0', 'will': 'Paper · craft knife'},
+        'pg7_pause': 'Pause', 'pg7_play': 'Play', 'pg7_list': 'Choose a piece',
         'pg_kicker': 'Playground', 'pg_title': 'Lab &<br>Experiments',
         'pg_lead': 'Testing the limits between digital and tactile. From cut paper to AI animation, the repertoire behind my design vision.',
         'tiles': [
@@ -170,6 +177,13 @@ COPY = {
                       '55 KB', 'HTML único · 176 asserções em Playwright · 0 dependências',
                       ['Design system', 'Acessibilidade', 'Telemetria', 'Front-end']),
         },
+        'pg7': {'lu_magalu': ('Campanha com IA', 'Lu do Magalu'), 'rich-boy': ('Animação 3D', 'Gold Life · Black Flag'),
+                'avdc': ('Short film', 'IA generativa'), 'gold-life': ('Animação com IA', 'Conteúdo de marca Gold Life'),
+                'will': ('Craft físico', 'Arte em camadas de papel')},
+        'pg7_made': 'Feito com',
+        'pg7_with': {'lu_magalu': 'Seedance · Higgsfield', 'rich-boy': 'Unreal Engine 5', 'avdc': 'Nano Banana 2 · Kling 3.0',
+                     'gold-life': 'Nano Banana 2 · Kling 3.0', 'will': 'Papel · estilete'},
+        'pg7_pause': 'Pausar', 'pg7_play': 'Reproduzir', 'pg7_list': 'Escolha uma peça',
         'pg_kicker': 'Playground', 'pg_title': 'Laboratório &<br>Experimentos',
         'pg_lead': 'Testando limites entre o digital e o tátil. Do papel recortado à animação por inteligência artificial, o repertório que sustenta minha visão de design.',
         'tiles': [
@@ -242,9 +256,11 @@ def _icon(svg):
     return '<span class="i24" aria-hidden="true">%s</span>' % svg
 
 
-def home_body(lang, prefix, icons, page_url, cv_url):
+def home_body(lang, prefix, icons, page_url, cv_url, variant='v6'):
     """The official Home (v6, Dec 2026): the TASTE layer of v2 (build/v2/v2.css, v2.js: hero entrance, hover layer, closing
-    line) + the case theatre (build/v2/v6.css, v6.js; plan in build/v2/PLANO-v6.md). No scroll reveals."""
+    line) + the case theatre (build/v2/v6.css, v6.js; plan in build/v2/PLANO-v6.md). No scroll reveals.
+    variant='v7' (test page, plan in build/v2/PLANO-v7.md): case rows carry a still thumbnail (data-thumb) and the
+    Playground is the screening room markup (stacked screenings; build/v2/v7.js mounts the room on wide screens)."""
     c = COPY[lang]
     L = lambda s: E(s, quote=False)
     vid = lambda name: (prefix + 'video/capas/' + name + ('-en' if lang == 'en' and os.path.exists(
@@ -316,27 +332,45 @@ def home_body(lang, prefix, icons, page_url, cv_url):
         head, _, last = t.rpartition(' ')
         title = (L(head) + ' ' if head else '') + '<span class="nw">%s <span class="case-arr" aria-hidden="true">→</span></span>' % L(last)
         rows.append(
-            '<article class="case reveal%s"><div class="case-a">'
+            '<article class="case reveal%s"%s><div class="case-a">'
             '<div class="case-txt"><div class="case-top"><h3 class="case-t"><a class="case-link" href="%s">%s</a></h3>'
             '<p class="case-d">%s</p></div>'
             '<div class="case-m"><p class="case-n">%s</p><p class="case-c">%s</p></div>'
             '<ul class="case-tags">%s</ul></div>'
             '<div class="case-media"><video class="fill" muted loop playsinline autoplay preload="none" data-src="%s.mp4" '
             'poster="%s.jpg" aria-hidden="true"></video></div></div></article>' % (
-                small, page_url(key), title, L(d), L(n), L(cap),
-                ''.join('<li>%s</li>' % L(x) for x in tags), v, v))
+                small, ' data-thumb="%svideo/capas/%s-thumb.jpg"' % (prefix, COVER[key]) if variant == 'v7' else '',
+                page_url(key), title, L(d), L(n), L(cap), ''.join('<li>%s</li>' % L(x) for x in tags), v, v))
     out.append('<section class="work wrap" id="work" aria-labelledby="work-t"%s><h2 class="kicker work-k" id="work-t">%s</h2>%s</section>'
                % (' data-view="%s"' % E(c['view_case']), L(c['work']), ''.join(rows)))
 
     # -- playground (5 pieces: a wide first tile + a 2x2 grid, no holes)
-    tiles = []
-    for i, (v, t, d) in enumerate(c['tiles']):
+    if variant == 'v7':
+        # the screening room: stacked screenings (film 5:4 + credits) that v7.js turns into a screen + reel on wide screens
+        pcs, n = [], len(c['tiles'])
+        for i, (v, t, d) in enumerate(c['tiles']):
+            pv = prefix + 'video/playground/' + v
+            cat, name = c['pg7'][v]
+            pcs.append('<article class="pc" data-still="%s-still.jpg"><div class="pc-media"><video class="fill" muted loop playsinline '
+                       'autoplay preload="none" data-src="%s.mp4" poster="%s.jpg" aria-hidden="true"></video></div>'
+                       '<div class="pc-cr"><p class="pc-k"><span class="pc-n">%02d / %02d</span><span class="pc-sep" aria-hidden="true">·</span>'
+                       '<span>%s</span></p><h3 class="pc-t">%s</h3><p class="pc-d">%s</p>'
+                       '<p class="pc-w"><span class="pc-wk">%s</span> <span>%s</span></p></div></article>' % (
+                           pv, pv, pv, i + 1, n, L(cat), L(name), L(d), L(c['pg7_made']), L(c['pg7_with'][v])))
+        out.append('<section class="pg pg7" id="playground" aria-labelledby="pg-t" data-pause="%s" data-play="%s" data-list="%s">'
+                   '<div class="wrap"><div class="pg-head"><div><h2 class="kicker kicker-d" id="pg-t">%s</h2><p class="pg-title">%s</p></div>'
+                   '<p class="pg-lead">%s</p></div><div class="pg-list">%s</div></div></section>' % (
+                       E(c['pg7_pause']), E(c['pg7_play']), E(c['pg7_list']),
+                       L(c['pg_kicker']), c['pg_title'], L(c['pg_lead']), ''.join(pcs)))
+    else:
+      tiles = []
+      for i, (v, t, d) in enumerate(c['tiles']):
         pv = prefix + 'video/playground/' + v
         tiles.append('<article class="tile reveal%s"><div class="tile-media"><video class="fill" muted loop playsinline autoplay '
                      'preload="none" data-src="%s.mp4" poster="%s.jpg" aria-hidden="true"></video></div>'
                      '<div class="tile-txt"><h3>%s</h3><p>%s</p></div></article>' % (
                          ' tile-xl' if i == 0 else '', pv, pv, L(t), L(d)))
-    out.append('<section class="pg wrap" id="playground" aria-labelledby="pg-t"><div class="pg-in">'
+      out.append('<section class="pg wrap" id="playground" aria-labelledby="pg-t"><div class="pg-in">'
                '<div class="pg-head reveal"><div><h2 class="kicker kicker-d" id="pg-t">%s</h2><p class="pg-title">%s</p></div>'
                '<p class="pg-lead">%s</p></div><div class="pg-grid">%s</div></div></section>' % (
                    L(c['pg_kicker']), c['pg_title'], L(c['pg_lead']), ''.join(tiles)))

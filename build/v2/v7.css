@@ -1,0 +1,138 @@
+/* v7 (test page; plan: build/v2/PLANO-v7.md). Loaded after v2.css and v6.css; v7.js replaces v6.js.
+   1 · case theatre: a still thumbnail per index row (the approved cover frame) and the progress of the film on stage.
+   2 · Playground as a screening room: the room goes dark edge to edge; on wide screens v7.js builds a 5:4 screen with
+       ambient light, a reel of the five pieces and credits like a title card; otherwise stacked screenings. */
+
+/* ---------- 1 · theatre index with thumbnails ---------- */
+.v7 .th.thv .case-a,.v7 .th.thv .case:first-of-type .case-a{position:relative;padding:10px 0}
+/* the thumbnail takes the place of the row number (the count stays in the facts under the film: "02 / 05"), so the
+   index keeps the film's height, as approved in v6 */
+.v7 .th.thv .case-txt{padding-left:88px;min-height:52px}
+.v7 .th.thv .case-t{font-size:18px;line-height:1.3}
+.v7 .th.thv .case-t::before{content:none}
+.v7 .th.thv .case-n{font-size:14px}
+.v7 .th-thumb{position:absolute;left:0;top:12px;width:72px}
+.v7 .th-tf{position:relative;display:block;width:72px;height:40.5px;border-radius:4px;overflow:hidden;background:#d0cdca}
+.v7 .th-tf::after{content:"";position:absolute;inset:0;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(35,35,35,.08);pointer-events:none}
+.v7 .th-thumb img{display:block;width:100%;height:100%;object-fit:cover;opacity:.5;filter:saturate(.7);transform:scale(1);transition:opacity .35s var(--ease),filter .35s var(--ease),transform .5s var(--ease)}
+.v7 .th .case.on .th-thumb img,.v7 .th .case.hv .th-thumb img,.v7 .th .case.lit .th-thumb img{opacity:1;filter:none}
+.v7 .th .case.hv .th-thumb img{transform:scale(1.04)}
+.v7 .th-bar{display:block;position:relative;height:2px;margin-top:5px;border-radius:2px;background:rgba(208,205,202,.9);opacity:0;transition:opacity .3s var(--ease)}
+.v7 .th-bar i{position:absolute;inset:0;border-radius:2px;background:#232323;transform-origin:0 50%;transform:scaleX(0)}
+.v7 .th .case.lit .th-bar{opacity:1}
+@media (max-width:1399.98px){
+  .v7 .th.thv .case-t{font-size:17px}
+}
+
+/* ---------- 2 · the screening room ---------- */
+.v7 .pg7{padding:120px 0;background:#202020;color:#fbf7f4}
+.v7 .pg7 .pg-head{margin-bottom:64px}
+.v7 .pg7 .pg-title{color:#fbf7f4}
+
+/* credits (title card): the same blocks serve the stacked screenings and the room */
+.v7 .pc-k{display:flex;flex-wrap:wrap;align-items:baseline;font-weight:700;font-size:12px;line-height:1.5;letter-spacing:.16em;text-transform:uppercase;color:#a39383}
+.v7 .pc-n{color:#fbf7f4;font-variant-numeric:tabular-nums;letter-spacing:.12em}
+.v7 .pc-sep{margin:0 10px;color:#a39383}
+.v7 .pc-t{margin-top:14px;font-weight:800;font-size:clamp(28px,2.9vw,44px);line-height:1.08;letter-spacing:.01em;color:#fbf7f4;text-wrap:balance}
+.v7 .pc-d{margin-top:16px;max-width:42ch;font-size:16px;line-height:1.6;letter-spacing:.32px;color:#a39383;text-wrap:pretty}
+.v7 .pc-w{margin-top:24px;padding-top:16px;border-top:1px solid rgba(251,247,244,.12);font-size:14px;line-height:1.5;letter-spacing:.28px;color:#fbf7f4}
+.v7 .pc-wk{display:block;margin-bottom:4px;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a39383}
+
+/* stacked screenings (no JS, tablets, phones, short screens) */
+.v7 .pg-list{display:grid;gap:72px}
+.v7 .pg-list[hidden]{display:none}
+.v7 .pc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
+.v7 .pc-media{grid-column:1/span 7;position:relative;aspect-ratio:5/4;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 40px 80px -48px rgba(0,0,0,.9)}
+.v7 .pc-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v7 .pc-cr{grid-column:9/span 4}
+@media (max-width:1023.98px){
+  .v7 .pg7{padding:96px 0}
+  .v7 .pc-media{grid-column:1/span 6}
+  .v7 .pc-cr{grid-column:7/span 6}
+  .v7 .pc-t{font-size:28px}
+}
+@media (max-width:767.98px){
+  .v7 .pg7{padding:72px 0}
+  .v7 .pg7 .pg-head{margin-bottom:40px}
+  .v7 .pg-list{gap:56px}
+  .v7 .pc{display:block}
+  .v7 .pc-cr{margin-top:20px}
+  .v7 .pc-t{margin-top:10px;font-size:26px}
+}
+
+/* the room (wide screens, mounted by v7.js) */
+.v7 .pg7.room .pg-head{margin-bottom:96px}
+.v7 .pg-room{display:grid;grid-template-columns:var(--sw,minmax(0,2fr)) minmax(0,1fr);column-gap:clamp(48px,5.6vw,80px);align-items:stretch}
+.v7 .pg-left{position:relative;min-width:0}
+.v7 .pg-scr{position:relative}
+.v7 .pg-amb{position:absolute;left:-8%;top:-2%;width:104%;height:109%;z-index:0;filter:blur(44px) saturate(1.35);opacity:.55;pointer-events:none}
+.v7 .pg-screen{position:relative;z-index:1;aspect-ratio:5/4;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(251,247,244,.05),0 50px 90px -50px rgba(0,0,0,.95)}
+.v7 .pg-layer{position:absolute;inset:0;opacity:0;visibility:hidden}
+.v7 .pg-layer .pc-media{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.v7 .pg-layer.on{opacity:1;visibility:visible;transition:opacity .6s var(--ease) .18s}
+.v7 .pg-layer.off{visibility:visible;opacity:0;transition:opacity .2s linear}
+.v7 .pg-layer.on video{animation:pgPush 1.3s var(--ease) .18s both}
+@keyframes pgPush{from{transform:scale(1.045)}}
+
+/* the reel: five posters, the chosen one lit, framed and carrying the loop's progress */
+.v7 .pg-reel{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
+.v7 .pg-tab{display:block;padding:0;border:0;background:none;color:inherit;cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:transparent}
+.v7 .pg-tf{position:relative;display:block;aspect-ratio:5/4;border-radius:8px;overflow:hidden;background:#141414}
+.v7 .pg-tf img{display:block;width:100%;height:100%;object-fit:cover;opacity:.42;filter:saturate(.65);transform:scale(1);transition:opacity .4s var(--ease),filter .4s var(--ease),transform .6s var(--ease)}
+.v7 .pg-tf::after{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(251,247,244,.06);transition:box-shadow .35s var(--ease);pointer-events:none}
+.v7 .pg-tab:hover .pg-tf img{opacity:.8;filter:saturate(.9);transform:scale(1.03)}
+.v7 .pg-tab.on .pg-tf img{opacity:1;filter:none}
+.v7 .pg-tab.on .pg-tf::after{box-shadow:inset 0 0 0 1.5px rgba(251,247,244,.92)}
+.v7 .pg-bar{display:block;position:relative;height:2px;margin-top:8px;border-radius:2px;background:rgba(251,247,244,.14);opacity:0;transition:opacity .3s var(--ease)}
+.v7 .pg-bar i{position:absolute;inset:0;border-radius:2px;background:#fbf7f4;transform-origin:0 50%;transform:scaleX(0)}
+.v7 .pg-tab.on .pg-bar{opacity:1}
+.v7 .pg-tab:focus{outline:none}
+.v7 .pg-tab:focus-visible{outline:2px solid #fbf7f4;outline-offset:4px}
+
+/* the credits of the piece on screen; changing piece, the lines rise in (the site's "pulozinho") */
+.v7 .pg-panel{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.v7 .pg-creds{display:grid}
+.v7 .pg-room .pc-cr{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .18s linear,visibility 0s linear .18s}
+.v7 .pg-room .pc-cr.on{opacity:1;visibility:visible;transition:none}
+.v7 .pg-room .pc-cr.on>*{animation:pgRise .75s var(--ease) both;animation-delay:calc(.2s + var(--i,0) * 70ms)}
+.v7 .pg-room .pc-cr>:nth-child(2){--i:1}
+.v7 .pg-room .pc-cr>:nth-child(3){--i:2}
+.v7 .pg-room .pc-cr>:nth-child(4){--i:3}
+@keyframes pgRise{from{opacity:0;transform:translateY(12px)}}
+.v7 .pg-room .pc-t{font-size:clamp(28px,2.9vw,44px)}
+
+/* pause / play: a real control (WCAG 2.2.2), a text button like the site's links */
+.v7 .pg-pp{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:44px;margin-top:24px;padding:0;border:0;background:none;color:#fbf7f4;font:inherit;font-weight:700;font-size:14px;line-height:1.5;letter-spacing:.28px;cursor:pointer}
+.v7 .pg-pp svg{display:block;flex:none}
+.v7 .pg-pp span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .45s var(--ease)}
+.v7 .pg-pp:hover span{background-size:100% 1.5px}
+.v7 .pg-pp:active{transform:translateY(1px)}
+.v7 .pg-pp:focus{outline:none}
+.v7 .pg-pp:focus-visible{outline:2px solid #fbf7f4;outline-offset:4px;border-radius:2px}
+
+/* first paint of the room and resizes: no animation */
+.v7 .pg7.cut .pg-layer,.v7 .pg7.cut .pg-layer video,.v7 .pg7.cut .pc-cr,.v7 .pg7.cut .pc-cr>*{animation:none!important;transition:none!important}
+
+@media (hover:none){
+  .v7 .pg-tab:hover .pg-tf img{opacity:.42;filter:saturate(.65);transform:none}
+  .v7 .pg-tab.on:hover .pg-tf img{opacity:1;filter:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .v7 .pg-layer,.v7 .pg-layer video,.v7 .pg-room .pc-cr,.v7 .pg-room .pc-cr>*,.v7 .pg-tf img,.v7 .th-thumb img{animation:none!important;transition:none!important}
+  .v7 .pg-tab:hover .pg-tf img{transform:none}
+}
+
+/* the room's lights reach the header: while the dark room is under the sticky nav, the nav and the back-to-top
+   button switch to the room's colours (a colour change, nothing moves) */
+.v7 .hnav-role,.v7 .hnav-l,.v7 .hlang,.v7 .hlang .lang,.v7 .totop svg path{transition:color .25s,background-color .25s,border-color .25s,fill .25s}
+.v7.dk .hnav{background:rgba(32,32,32,.9);border-bottom-color:rgba(251,247,244,.08)}
+.v7.dk .hnav-role{color:#fbf7f4}
+.v7.dk .hnav-l{color:#b9aea3}
+.v7.dk .hnav-l:hover,.v7.dk .hnav-l[aria-current="true"]{color:#fbf7f4}
+.v7.dk .hlang{border-color:rgba(251,247,244,.22)}
+.v7.dk .hlang .lang{color:#b9aea3}
+.v7.dk .hlang .lang:hover{color:#fbf7f4}
+.v7.dk .hlang .lang.lang-on{background:#fbf7f4;color:#232323}
+.v7.dk .totop{background:#fbf7f4;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.v7.dk .totop:hover{background:#fff}
+.v7.dk .totop svg path{fill:#232323}

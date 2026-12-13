@@ -87,6 +87,27 @@ also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
   only when the measured layout fits (short screens such as 1366 x 657 get compact facts: summary + result); otherwise, and with
   reduced motion, the v2 chapters. The case focus ring shows for keyboard focus only (`.case:has(.case-link:focus-visible)`).
 
+## Home test v7 (Dec 2026, awaiting Erick's approval; `index.html` stays v6 until then)
+`v7.html` / `pt/v7.html`: noindex, canonical to itself, no hreflang, not in the sitemap; its EN/PT switch stays inside v7.
+Built by `home_body(..., variant='v7')` + the v7 block in `build.py`; layers `build/v2/v7.css` + `v7.js` (v7.js is a fork of
+v6.js, so the page loads v6.css but not v6.js). Plan, market references and decisions: `build/v2/PLANO-v7.md`.
+- Theatre index: a still thumbnail per row (approved cover poster at 256 x 144, `video/capas/<slug>-thumb.jpg` from `assets.py`)
+  takes the place of the row number (the count stays in the facts, "02 / 05"), so the index keeps the film's height; the row of
+  the film on stage is lit and carries a progress line. Running thumbnails were proposed by Erick and declined with reasons
+  (they compete with the big film, duplicate it and cost CPU/bandwidth; Netflix/Apple TV lists are still).
+- Pointer-guided scroll: a row under the pointer previews at once (as v6), then after 90 ms the page glides to that chapter on a
+  critically damped spring, so the knob rides the rail; target = end of the chapter's still stretch, and for the last case the
+  end of the theatre (the next scroll leaves into the Playground). Wheel/touch/scroll keys/click take over at once and release the
+  preview; rows entered only because the page scrolled under a still pointer do nothing; keyboard focus on a row glides too.
+- Playground = "screening room": full-bleed #202020; header unchanged; on >= 1024 when screen + reel fit the height: 5:4 screen
+  (native format of the pieces, never cropped) with ambient light (40 x 32 canvas from the film, smoothed, blurred, kept off the
+  text: measured <= 2/255 behind the header and credits), credits as a title card (count · category, title, description,
+  "Made with" from the existing copy: `pg7`, `pg7_with` in `COPY`), a reel of 5 hand-picked artwork stills (`PG_STILLS` in
+  `assets.py`, `video/playground/<v>-still.jpg`) as tabs (click, arrows/Home/End, or the pointer resting 220 ms), change = cut to
+  black + push-in + credits rise; Pause/Play button (WCAG 2.2.2), paused state persists, reduced motion starts paused; no timed
+  changes. Below 1024 or when it does not fit: stacked screenings (film + credits). The sticky nav and the back-to-top button take
+  the room's colours while the dark section is under the nav (`body.dk`).
+
 ## Case pages: the fluidity layer (Dec 2026)
 Erick asked for the Home's fluidity (the text "pulozinho" of the theatre) inside the cases, "no que faz sentido". Plan and audit:
 `build/v2/PLANO-cases.md`; code `build/v2/case.css` + `case.js` (linked on case pages only) plus shared parts in `build.py`.

@@ -20,6 +20,8 @@ except ImportError:
 
 # canaltech-link-hub (and its cover video/capas/ct-links) is unpublished since Jan 2027 (Erick): media not copied
 UNPUBLISHED_COVERS = ('ct-links',)
+# frame (s) of each Playground piece used as its artwork in the v7 screening room reel (expressive face / finished piece)
+PG_STILLS = {'lu_magalu': 3.0, 'rich-boy': 0.2, 'avdc': 0.5, 'gold-life': 0.5, 'will': 6.8}
 CASES = ['nega-nago', 'thumbdrop', 'ct-em-campo', 'jovi', 'canaltech-branding']
 FONTS = {
     'sofia-sans-latin.woff2': 'https://fonts.gstatic.com/s/sofiasans/v20/Yq6R-LCVXSLy9uPBwlATrOF6kg.woff2',
@@ -152,6 +154,19 @@ def main():
                 video(os.path.join(capas, f), os.path.join(OUT, 'video/capas', f[:-4]), 1300, 24, poster)
             elif f.endswith(('-poster.png', '-poster.jpg')) and not os.path.exists(os.path.join(capas, f.rsplit('-poster', 1)[0] + '.mp4')):
                 img(os.path.join(capas, f), os.path.join(OUT, 'video/capas', f.rsplit('-poster', 1)[0] + '.jpg'), 'jpg', 88, 1300)
+
+    # v7 test Home: small stills of the approved cover posters for the case index (256 x 144), and the hand-picked
+    # artwork frame of each Playground piece for the screening room's reel (480 x 384; Netflix: artwork drives choice)
+    for slug in ('thumbdrop', 'jovi', 'ct-em-campo', 'nega-nago', 'canaltech-branding'):
+        src = os.path.join(OUT, 'video/capas', slug + '.jpg')
+        if os.path.exists(src):
+            img(src, os.path.join(OUT, 'video/capas', slug + '-thumb.jpg'), 'jpg', 84, 256)
+    for v, t in PG_STILLS.items():
+        src, dst = os.path.join(pg, v + '.mp4'), os.path.join(OUT, 'video/playground', v + '-still.jpg')
+        if need(src, dst):
+            subprocess.run([FFMPEG, '-y', '-loglevel', 'error', '-ss', str(t), '-i', src, '-frames:v', '1',
+                            '-vf', 'scale=480:-2:flags=lanczos', '-q:v', '3', dst], check=True)
+            print('still', os.path.relpath(dst, OUT))
 
 
 if __name__ == '__main__':
