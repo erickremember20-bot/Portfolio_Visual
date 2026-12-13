@@ -102,7 +102,7 @@ EN = {
     '<b>CT em Campo (Canaltech × Netshoes Sponsorship Product):</b> Replaced a cluttered shared portal template with a dedicated commercial '
     'surface — delivering brandbook, 2-mode tokenized design system (fixing WCAG AA contrast at the token level), motion, and a live coded '
     'landing-page prototype for Engineering in 15&nbsp;days. Increased average time on campaign page by <b>+63%</b> (from ~51s); visitors who '
-    'arrived ready to buy completed the purchase <b>27% faster</b> (from&nbsp;42s); established Canaltech\'s standard sponsorship model.',
+    'arrived ready to buy reached the buy click <b>27% faster</b> (from&nbsp;42s); established Canaltech\'s standard sponsorship model.',
     '<b>Generative AI Video Pipeline &amp; Global Brand Campaigns:</b> Designed the Higgsfield generative AI production workflow adopted by '
     'Design and Video teams (reducing complex image manipulations from hours to ~30&nbsp;min and shipping the Black Friday AI campaign featuring '
     'virtual influencer <i>Lu do Magalu</i>). Directed visual storytelling passing <b>50M+ views</b> across campaigns for <b>Apple, Samsung, '
@@ -176,7 +176,7 @@ PT = {
     '<b>CT em Campo (produto do patrocínio Canaltech × Netshoes):</b> troquei um template genérico e poluído do portal por uma superfície '
     'comercial dedicada — com brandbook, design system tokenizado em 2 modos (contraste WCAG AA corrigido no token), motion e um protótipo '
     'vivo da landing em código para a Engenharia, em 15&nbsp;dias. O tempo médio na página da campanha subiu <b>63%</b> (de ~51&nbsp;s); quem chegou '
-    'decidido concluiu a compra <b>27% mais rápido</b> (antes, 42&nbsp;s); virou o modelo padrão de patrocínio do Canaltech.',
+    'decidido chegou ao clique de compra <b>27% mais rápido</b> (antes, 42&nbsp;s); virou o modelo padrão de patrocínio do Canaltech.',
     '<b>Pipeline de vídeo com IA generativa e campanhas de marcas globais:</b> concebi o fluxo de produção com IA generativa (Higgsfield) '
     'adotado pelos times de Design e Vídeo (manipulações complexas de imagem passaram de horas para ~30&nbsp;min) e fiz a campanha de Black '
     'Friday com IA estrelada pela influenciadora virtual <i>Lu do Magalu</i>. Dirigi narrativas visuais que passam de <b>50 milhões de '

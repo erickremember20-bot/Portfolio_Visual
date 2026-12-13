@@ -39,7 +39,7 @@ T = {
     'Do balão do Canaltech à identidade inteira.':
         'From the Canaltech balloon to a whole identity.',
     'Tudo começa no símbolo do Canaltech, um balão de conversa dentro do CT. Dele saiu o núcleo de cada marca, desenhado à mão por mim: logo, cores e fontes. Com o núcleo pronto, a IA, o Claude dentro do Figma via MCP, desdobrou a identidade inteira. No Podcast, o balão mantém a geometria do logo oficial; no CT News, o braço do balão vira o travessão do T.':
-        'It all starts with the Canaltech symbol, a speech balloon inside the CT. From it came the core of each brand, drawn by hand by me: logo, colours and fonts. With the core ready, AI, Claude inside Figma via MCP, unfolded the whole identity. In the Podcast, the balloon keeps the geometry of the official logo; in CT News, the balloon’s tail becomes the crossbar of the T.',
+        'It all starts with the Canaltech symbol, a speech balloon inside the CT. From it came the core of each brand, drawn by hand by me: logo, colors and fonts. With the core ready, AI, Claude inside Figma via MCP, unfolded the whole identity. In the Podcast, the balloon keeps the geometry of the official logo; in CT News, the balloon’s tail becomes the crossbar of the T.',
     'Canaltech → projeto → marca':
         'Canaltech → project → brand',
     '01 · O DESAFIO':
@@ -74,8 +74,8 @@ T = {
         'CT News',
     'CT NEWS · A CONVERSA QUE VIRA TECNOLOGIA':
         'CT NEWS · THE CONVERSATION THAT BECOMES TECH',
-    'O balão vira a letra C e um cursor vermelho completa o T: CT. Paleta Plantão, vermelho com preto tinta, e Barlow no texto.':
-        'The balloon becomes the letter C and a red cursor completes the T: CT. The Plantão palette, red with ink black, and Barlow for text.',
+    'O balão vira a letra C e um cursor vermelho completa o T: CT. Paleta de notícia urgente, vermelho com preto tinta, e Barlow no texto.':
+        'The balloon becomes the letter C and a red cursor completes the T: CT. The breaking-news palette, red with ink black, and Barlow for text.',
     'Sem clichê na marca: microfone e fone ficam só no material de apoio.':
         'No clichés in the brand: microphone and headphones only appear in supporting material.',
     '03 · DNA COMPARTILHADO':
@@ -103,13 +103,13 @@ T = {
     'Um sistema que cria identidade visual com IA.':
         'A system that creates visual identity with AI.',
     'Com o núcleo pronto, levei as duas marcas para o Figma com o Claude via MCP. O método foi o mesmo nas duas: patterns, regras de fonte e cor, aplicações e motion. Mudou o conceito, não o processo.':
-        'With the core ready, I took both brands into Figma with Claude via MCP. The method was the same for both: patterns, font and colour rules, applications and motion. The concept changed, not the process.',
+        'With the core ready, I took both brands into Figma with Claude via MCP. The method was the same for both: patterns, font and color rules, applications and motion. The concept changed, not the process.',
     'o mesmo sistema nas duas marcas':
         'the same system in both brands',
     'Núcleo à mão. Símbolo, logo, versões, paleta e tipografia de cada marca saíram do meu desenho.':
         'Core by hand. Each brand’s symbol, logo, versions, palette and typography came from my drawing.',
     'Regras para a IA. Patterns, regras de fonte e cor e os tamanhos de cada formato viram instrução escrita.':
-        'Rules for the AI. Patterns, font and colour rules and the sizes of each format become written instructions.',
+        'Rules for the AI. Patterns, font and color rules and the sizes of each format become written instructions.',
     'Aplicações via MCP. O Claude monta social, envelopamento e apresentação dentro do Figma, e eu reviso peça por peça.':
         'Applications via MCP. Claude builds social, site takeover and presentation inside Figma, and I review piece by piece.',
     'etapas iguais nas duas marcas, do núcleo ao motion':
@@ -127,13 +127,13 @@ T = {
     'Envelopamento, redes sociais e motion, nas duas marcas.':
         'Site takeover, social media and motion, for both brands.',
     'O mesmo mockup do site do Canaltech recebe as duas marcas: topo 768×250, laterais 140×350 e topo mobile 426×100, com borda chapada na cor de cada uma.':
-        'The same Canaltech site mockup carries both brands: top 768×250, side panels 140×350 and mobile top 426×100, with a flat border in each brand’s colour.',
+        'The same Canaltech site mockup carries both brands: top 768×250, side panels 140×350 and mobile top 426×100, with a flat border in each brand’s color.',
     'social das duas marcas':
         'both brands’ social pieces',
     'Mesmo mockup, duas marcas.':
         'Same mockup, two brands.',
     'O mockup do site do Canaltech é o mesmo nas duas aplicações. O que muda é só o que cada marca define: cor, símbolo, tipo e ilustração.':
-        'The Canaltech site mockup is the same in both applications. The only things that change are what each brand defines: colour, symbol, type and illustration.',
+        'The Canaltech site mockup is the same in both applications. The only things that change are what each brand defines: color, symbol, type and illustration.',
     '06 · MOTION':
         '06 · MOTION',
     'Motion no Figma, com o Claude via MCP.':

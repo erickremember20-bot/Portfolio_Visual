@@ -69,7 +69,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
           </div>
         </div>
         <div className="[word-break:break-word] content-stretch flex gap-[48px] items-start leading-[1.5] overflow-clip relative shrink-0 w-full" data-node-id="J2230:7408" data-name="chamada + aviso">
-          <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#675d54] text-[18px] tracking-[0.36px] w-[592px]" data-node-id="J2230:7409">Toda campanha que chega ao Canaltech vira dezenas de peças: envelopamento do site, Meta, Google Display e Performance Max. Na mão, isso tomava cerca de um dia de designer. Escrevi o nosso time de design como uma skill de IA que trabalha dentro do Figma, com o nosso design system, e validei na campanha de Black Friday da JOVI Y21, aprovada sem nenhum ajuste.</p>
+          <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#675d54] text-[18px] tracking-[0.36px] w-[592px]" data-node-id="J2230:7409">Toda campanha que chega ao Canaltech vira dezenas de peças: envelopamento do site, Meta, Google Display e Performance Max. Na mão, isso tomava cerca de um dia de designer. Escrevi o nosso time de design como uma skill de IA que trabalha dentro do Figma, com o nosso design system, e validei na campanha de Black Friday do JOVI Y21 (a JOVI é uma marca de smartphones), aprovada sem nenhum ajuste.</p>
           <div className="bg-[#eeeae2] content-stretch flex flex-col gap-[12px] items-start overflow-clip p-[24px] relative rounded-[12px] shrink-0 text-[14px] tracking-[0.28px] w-[520px]" data-node-id="J2230:7410" data-name="aviso · sobre os números">
             <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[#675d54] w-full" data-node-id="J2230:7411">
               Sobre os números.
@@ -106,7 +106,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
             <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#232323] text-[16px] tracking-[0.32px] w-full" data-node-id="J2230:7427">
               PERÍODO
             </p>
-            <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="J2230:7428"><p className="leading-[1.5] mb-0">2026 · Black Friday</p><p className="leading-[1.5]">solo</p></div>
+            <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="J2230:7428"><p className="leading-[1.5] mb-0">2026 · Black Friday</p><p className="leading-[1.5]">execução solo, com as regras do time de design</p></div>
           </div>
         </div>
       </div>
@@ -360,7 +360,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
           </p>
         </div>
         <p className="[word-break:break-word] font-['Sofia_Sans:ExtraBold'] font-extrabold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[64px] tracking-[1.28px] w-[820px]" data-node-id="J2230:7590">Desenho, prototipo com IA e digo o que não deu certo.</p>
-        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#d0cdca] text-[20px] tracking-[0.4px] w-[700px]" data-node-id="J2230:7591">Treze anos de design, cinco deles no Canaltech entre design system, marketing, comercial, vídeo e jornalismo. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.</p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#d0cdca] text-[20px] tracking-[0.4px] w-[700px]" data-node-id="J2230:7591">Disponível para projetos e oportunidades remotas (Brasil e internacional) em Design de Produto, Growth, Sistemas e IA.</p>
         <div className="content-stretch flex gap-[12px] items-start overflow-clip pt-[22px] relative shrink-0 w-full" data-node-id="J2230:7592" data-name="ações">
           <div className="bg-[#fbf7f4] content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="J2230:7593" data-name="botão">
             <div className="relative shrink-0 size-[24px]" data-node-id="J2230:7594" data-name="Copy">
@@ -375,7 +375,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgReadCvLogo} />
             </div>
             <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] whitespace-nowrap" data-node-id="J2230:7600">
-              Ver o currículo
+              Ver Currículo
             </p>
           </div>
           <div className="border border-[#675d54] border-solid content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="J2230:7601" data-name="botão">
@@ -389,7 +389,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
         </div>
         <div className="[word-break:break-word] border-[#39332e] border-solid border-t content-stretch flex font-['Sofia_Sans:Regular'] font-normal items-start justify-between leading-[1.5] overflow-clip pt-[36px] relative shrink-0 text-[#675d54] text-[12px] tracking-[0.24px] w-full" data-node-id="J2230:7607" data-name="base">
           <p className="relative shrink-0 whitespace-nowrap" data-node-id="J2230:7608">
-            © 2026 Erick Teixeira
+            © 2026–2027 Erick Teixeira
           </p>
           <p className="relative shrink-0 whitespace-pre" data-node-id="J2230:7609">{`oerickteixeira@gmail.com  ·  São Paulo`}</p>
         </div>

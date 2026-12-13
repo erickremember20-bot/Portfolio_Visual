@@ -622,7 +622,7 @@ export default function CaseNegaNagoV3Mobile360() {
           </p>
         </div>
         <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[32px] tracking-[0.64px] w-full" data-node-id="2247:2107">Desenho, prototipo com IA e digo o que não deu certo.</p>
-        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#d0cdca] text-[18px] tracking-[0.36px] w-full" data-node-id="2247:2108">Treze anos de design, cinco deles no Canaltech entre design system, marketing, comercial, vídeo e jornalismo. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.</p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#d0cdca] text-[18px] tracking-[0.36px] w-full" data-node-id="2247:2108">Disponível para projetos e oportunidades remotas (Brasil e internacional) em Design de Produto, Growth, Sistemas e IA.</p>
         <div className="content-start flex flex-wrap gap-[12px] items-start overflow-clip pt-[22px] relative shrink-0 w-full" data-node-id="2247:2109" data-name="ações">
           <div className="bg-[#fbf7f4] content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="2247:2110" data-name="botão">
             <div className="relative shrink-0 size-[24px]" data-node-id="2247:2111" data-name="Copy">
@@ -637,7 +637,7 @@ export default function CaseNegaNagoV3Mobile360() {
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgReadCvLogo} />
             </div>
             <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] w-[106px]" data-node-id="2247:2117">
-              Ver o currículo
+              Ver Currículo
             </p>
           </div>
           <div className="border border-[#675d54] border-solid content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="2247:2118" data-name="botão">
@@ -651,7 +651,7 @@ export default function CaseNegaNagoV3Mobile360() {
         </div>
         <div className="[word-break:break-word] border-[#39332e] border-solid border-t content-stretch flex flex-col font-['Sofia_Sans:Regular'] font-normal gap-[6px] items-start leading-[1.5] overflow-clip pt-[36px] relative shrink-0 text-[#675d54] text-[12px] tracking-[0.24px] w-full" data-node-id="2247:2124" data-name="base">
           <p className="relative shrink-0 whitespace-nowrap" data-node-id="2247:2125">
-            © 2026 Erick Teixeira
+            © 2026–2027 Erick Teixeira
           </p>
           <p className="relative shrink-0 whitespace-pre" data-node-id="2247:2126">{`oerickteixeira@gmail.com  ·  São Paulo`}</p>
         </div>

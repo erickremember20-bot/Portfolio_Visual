@@ -16,10 +16,9 @@ T = {
     'Treze anos de design, cinco deles no Canaltech entre design system, marketing, comercial, vídeo e jornalismo. Se você tem uma superfície que precisa sair pronta e medida, e não especificada, me chama.':
         'Thirteen years in design, five of them at Canaltech across design systems, marketing, sales, video and journalism. If you have a surface that needs to ship finished and measured, not just specified, get in touch.',
     'Copiar e-mail': 'Copy email',
-    'Ver o currículo': 'View résumé',
-    'Ver Currículo': 'View Résumé',
+    'Ver Currículo': 'View Resume',
     'LinkedIn': 'LinkedIn',
-    '© 2026 Erick Teixeira': '© 2026 Erick Teixeira',
+    '© 2026–2027 Erick Teixeira': '© 2026–2027 Erick Teixeira',
     'oerickteixeira@gmail.com': 'oerickteixeira@gmail.com',
     'oerickteixeira@gmail.com  ·  São Paulo': 'oerickteixeira@gmail.com  ·  São Paulo',
     'Outros projetos': 'Other projects',
@@ -111,9 +110,6 @@ T = {
     'Experimentos': 'Experiments',
     'Testando limites entre o digital e o tátil. Do papel recortado à animação por inteligência artificial, o repertório que sustenta minha visão de design.':
         'Testing the limits between digital and tactile. From cut paper to AI animation, the repertoire behind my design vision.',
-    'Ilustração 2D · Apparel & Print': '2D Illustration · Apparel & Print',
-    'Ilustração vetorial criada no Photoshop para a camiseta de formatura do 3º ano de uma escola local. Foco em estamparia e colorização. ':
-        'Vector illustration created in Photoshop for a local school’s senior-year graduation T-shirt. Focused on print and coloring. ',
     'Short Film · IA Generativa': 'Short Film · Generative AI',
     'Short film experimental testando o pipeline completo de produção em IA. Geração de conceito com Nano Banana 2 e animação via Kling 3.0.':
         'Experimental short film testing a complete AI production pipeline. Concept generation with Nano Banana 2 and animation with Kling 3.0.',
@@ -139,9 +135,11 @@ T = {
     'Direção de arte': 'Art direction',
     'Produto e UX/UI': 'Product and UX/UI',
     'Front-end com IA': 'Front-end with AI',
-    'Foto 1 · trabalhando': 'Photo · at work',
     'Treze anos de design. Marca, campanha, produto, design system e front-end na mesma entrega, com IA no meio do processo.':
         'Thirteen years in design. Brand, campaign, product, design system and front-end in the same delivery, with AI in the middle of the process.',
+    # Jan 2027 update
+    'Senior Product Designer · Growth, sistemas e IA. Desenho produtos digitais, sistemas de marca e fluxos de IA em escala — do conceito ao código testado.':
+        'Senior Product Designer · Growth, systems & AI. I design digital products, brand systems, and AI workflows at scale — from concept to tested code.',
     # v5 (Dec 2026)
     'mais tempo na página da campanha':
         'more time on the campaign page',

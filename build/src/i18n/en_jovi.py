@@ -36,8 +36,8 @@ T = {
     'Prototipagem com IA': 'Prototyping with AI',
     'Skills de IA': 'AI skills',
     'Desenho, prototipo com IA e digo o que não deu certo.': 'I design, I prototype with AI, and I tell you what didn’t work.',
-    'Treze anos de design, cinco deles no Canaltech entre design system, marketing, comercial, vídeo e jornalismo. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.':
-        'Thirteen years in design, five of them at Canaltech across design systems, marketing, sales, video and journalism. If you have a product to design or a workflow that needs to scale with AI, get in touch.',
+    'Disponível para projetos e oportunidades remotas (Brasil e internacional) em Design de Produto, Growth, Sistemas e IA.':
+        'Open to international remote roles (Senior Product, Growth, Design Systems & AI) starting Q1 2027. Based in São Paulo (UTC-3 · US Eastern overlap).',
     'e protótipo em código': 'and prototyping in code',
     'Uma skill de IA que desdobra campanhas inteiras dentro do Figma, via MCP e com o design system. 30 peças em 11 minutos, aprovadas sem ajuste.':
         'An AI skill that rolls out full campaigns inside Figma, via MCP and with the design system. 30 pieces in 11 minutes, approved with no changes.',
@@ -58,8 +58,8 @@ T = {
     'PROJETO REAL · SKILL DE IA, DESIGN SYSTEM E MCP · BLACK FRIDAY 2026': 'REAL PROJECT · AI SKILL, DESIGN SYSTEM AND MCP · BLACK FRIDAY 2026',
     'Uma skill. Uma campanha de Black Friday inteira, desdobrada no Figma.': 'One skill. A whole Black Friday campaign, rolled out in Figma.',
     'o KV e as peças': 'the key visual and the pieces',
-    'Toda campanha que chega ao Canaltech vira dezenas de peças: envelopamento do site, Meta, Google Display e Performance Max. Na mão, isso tomava cerca de um dia de designer. Escrevi o nosso time de design como uma skill de IA que trabalha dentro do Figma, com o nosso design system, e validei na campanha de Black Friday da JOVI Y21, aprovada sem nenhum ajuste.':
-        'Every campaign that reaches Canaltech turns into dozens of pieces: site takeover, Meta, Google Display and Performance Max. By hand, that took about a designer’s day. I wrote our design team down as an AI skill that works inside Figma, with our design system, and validated it on the JOVI Y21 Black Friday campaign, approved with no changes.',
+    'Toda campanha que chega ao Canaltech vira dezenas de peças: envelopamento do site, Meta, Google Display e Performance Max. Na mão, isso tomava cerca de um dia de designer. Escrevi o nosso time de design como uma skill de IA que trabalha dentro do Figma, com o nosso design system, e validei na campanha de Black Friday do JOVI Y21 (a JOVI é uma marca de smartphones), aprovada sem nenhum ajuste.':
+        'Every campaign that reaches Canaltech turns into dozens of pieces: site takeover, Meta, Google Display and Performance Max. By hand, that took about a designer’s day. I wrote our design team down as an AI skill that works inside Figma, with our design system, and validated it on the Black Friday campaign for the JOVI Y21 (JOVI is a smartphone brand), approved with no changes.',
     'Os tempos da skill foram medidos e gravados em tela. O tempo na mão (5 a 7,5 h) é estimativa para um designer experiente, e as horas livres por mês são projeção. A seção 06 separa uma coisa da outra.':
         'The skill’s times were measured and screen-recorded. The by-hand time (5 to 7.5 h) is an estimate for an experienced designer, and the hours saved per month are a projection. Section 06 keeps the two apart.',
     'Canaltech × JOVI': 'Canaltech × JOVI', 'via Magalu': 'via Magalu',
@@ -141,4 +141,6 @@ T = {
     'design system → receitas': 'design system → recipes',
     'com a skill · 30 peças': 'with the skill · 30 pieces',
     'Google Ads · Display e PMax': 'Google Ads · Display and PMax',
+    'execução solo, com as regras do time de design':
+        'solo execution, built on our design team’s rules',
 }

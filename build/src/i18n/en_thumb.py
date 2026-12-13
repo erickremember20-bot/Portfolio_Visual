@@ -24,7 +24,8 @@ T = {
     'design system · produto em uso': 'design system · product in use',
     'Claude Design · Claude Code ⇄ Figma via MCP': 'Claude Design · Claude Code ⇄ Figma via MCP',
     'APIs do Gemini e do PhotoRoom': 'Gemini and PhotoRoom APIs',
-    '2026 · solo': '2026 · solo',
+    '2026 · execução solo, em validação com marketing, comercial e vídeo':
+        '2026 · solo execution, being validated with Marketing, Sales & Video',
     '2 versões, 6 pessoas por rodada': '2 versions, 6 people per round',
     'A thumb não podia esperar o designer.': 'The thumbnail couldn’t wait for the designer.',
     'Thumbnail decide o clique, e o canal publica todo dia. Quando só o design sabe fazer uma com a cara da casa, cada vídeo entra numa fila.':

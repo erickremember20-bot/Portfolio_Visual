@@ -104,7 +104,7 @@ export default function CaseCanaltechLinkHubV3Mobile360() {
               PERÍODO
             </p>
             <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2247:2163">
-              <p className="leading-[1.5] mb-0">2026 · solo</p>
+              <p className="leading-[1.5] mb-0">2026 · design e código solo, entregue ao time que publica</p>
               <p className="leading-[1.5]">3ª geração da página</p>
             </div>
           </div>
@@ -504,7 +504,7 @@ export default function CaseCanaltechLinkHubV3Mobile360() {
           </p>
         </div>
         <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[32px] tracking-[0.64px] w-full" data-node-id="2247:2331">Desenho, prototipo com IA e digo o que não deu certo.</p>
-        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#d0cdca] text-[18px] tracking-[0.36px] w-full" data-node-id="2247:2332">Treze anos de design, cinco deles no Canaltech entre design system, marketing, comercial, vídeo e jornalismo. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.</p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#d0cdca] text-[18px] tracking-[0.36px] w-full" data-node-id="2247:2332">Disponível para projetos e oportunidades remotas (Brasil e internacional) em Design de Produto, Growth, Sistemas e IA.</p>
         <div className="content-start flex flex-wrap gap-[12px] items-start overflow-clip pt-[22px] relative shrink-0 w-full" data-node-id="2247:2333" data-name="ações">
           <div className="bg-[#fbf7f4] content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="2247:2334" data-name="botão">
             <div className="relative shrink-0 size-[24px]" data-node-id="2247:2335" data-name="Copy">
@@ -519,7 +519,7 @@ export default function CaseCanaltechLinkHubV3Mobile360() {
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgReadCvLogo} />
             </div>
             <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] w-[106px]" data-node-id="2247:2341">
-              Ver o currículo
+              Ver Currículo
             </p>
           </div>
           <div className="border border-[#675d54] border-solid content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="2247:2342" data-name="botão">
@@ -533,7 +533,7 @@ export default function CaseCanaltechLinkHubV3Mobile360() {
         </div>
         <div className="[word-break:break-word] border-[#39332e] border-solid border-t content-stretch flex flex-col font-['Sofia_Sans:Regular'] font-normal gap-[6px] items-start leading-[1.5] overflow-clip pt-[36px] relative shrink-0 text-[#675d54] text-[12px] tracking-[0.24px] w-full" data-node-id="2247:2348" data-name="base">
           <p className="relative shrink-0 whitespace-nowrap" data-node-id="2247:2349">
-            © 2026 Erick Teixeira
+            © 2026–2027 Erick Teixeira
           </p>
           <p className="relative shrink-0 whitespace-pre" data-node-id="2247:2350">{`oerickteixeira@gmail.com  ·  São Paulo`}</p>
         </div>

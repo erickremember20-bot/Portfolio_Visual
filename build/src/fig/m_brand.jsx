@@ -226,7 +226,7 @@ export default function CaseCanaltechBrandingV5Mobile360() {
                 CT NEWS · A CONVERSA QUE VIRA TECNOLOGIA
               </p>
               <p className="font-['Sofia_Sans:Light'] font-light relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] w-full" data-node-id="4183:196">
-                O balão vira a letra C e um cursor vermelho completa o T: CT. Paleta Plantão, vermelho com preto tinta, e Barlow no texto.
+                O balão vira a letra C e um cursor vermelho completa o T: CT. Paleta de notícia urgente, vermelho com preto tinta, e Barlow no texto.
               </p>
               <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#a39383] text-[14px] tracking-[0.28px] w-full" data-node-id="4183:197">
                 Sem clichê na marca: microfone e fone ficam só no material de apoio.
@@ -572,7 +572,7 @@ export default function CaseCanaltechBrandingV5Mobile360() {
           Desenho, prototipo com IA e digo o que não deu certo.
         </p>
         <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#d0cdca] text-[18px] tracking-[0.36px] w-full" data-node-id="4184:123">
-          Treze anos de design, cinco deles no Canaltech entre design system, marketing, comercial, vídeo e jornalismo. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.
+          Disponível para projetos e oportunidades remotas (Brasil e internacional) em Design de Produto, Growth, Sistemas e IA.
         </p>
         <div className="content-start flex flex-wrap gap-[12px] items-start overflow-clip pt-[22px] relative shrink-0 w-full" data-node-id="4184:124" data-name="ações">
           <div className="bg-[#fbf7f4] content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="4184:125" data-name="botão">
@@ -588,7 +588,7 @@ export default function CaseCanaltechBrandingV5Mobile360() {
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgReadCvLogo} />
             </div>
             <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] whitespace-nowrap" data-node-id="4184:132">
-              Ver o currículo
+              Ver Currículo
             </p>
           </div>
           <div className="border border-[#675d54] border-solid content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="4184:133" data-name="botão">
@@ -602,7 +602,7 @@ export default function CaseCanaltechBrandingV5Mobile360() {
         </div>
         <div className="[word-break:break-word] border-[#39332e] border-solid border-t content-stretch flex flex-col font-['Sofia_Sans:Regular'] font-normal gap-[6px] items-start leading-[1.5] overflow-clip pt-[36px] relative shrink-0 text-[#675d54] text-[12px] tracking-[0.24px] w-full" data-node-id="4184:139" data-name="base">
           <p className="relative shrink-0 whitespace-nowrap" data-node-id="4184:140">
-            © 2026 Erick Teixeira
+            © 2026–2027 Erick Teixeira
           </p>
           <p className="relative shrink-0 whitespace-pre" data-node-id="4184:141">{`oerickteixeira@gmail.com  ·  São Paulo`}</p>
         </div>

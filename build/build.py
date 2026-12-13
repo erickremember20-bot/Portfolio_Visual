@@ -19,6 +19,9 @@ import shutil
 import sys
 import xml.etree.ElementTree as ET
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import home  # noqa: E402  (Home page: single responsive markup)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'build', 'src')
 OUT = os.path.join(ROOT, 'site')
@@ -36,7 +39,8 @@ PAGES = {
 CASE_SLUG = {'jovi': 'jovi', 'nega': 'nega-nago', 'thumb': 'thumbdrop', 'ct': 'ct-em-campo', 'links': 'canaltech-link-hub', 'brand': 'canaltech-branding'}
 
 LINKS = {
-    'cv': 'https://drive.google.com/file/d/1mZw9yVKrNZ0_J1DJngmNKSUkGXpfxWwy/view?usp=sharing',
+    # resume PDFs built from resume/ (copy_resume); the old Drive CV link is no longer used on the site
+    'cv': {'en': 'Erick-Teixeira-Resume.pdf', 'pt': 'pt/Erick-Teixeira-Curriculo.pdf'},
     'linkedin': 'https://www.linkedin.com/in/erick-teixeira-031b3a213/',
     'email': 'oerickteixeira@gmail.com',
     'figma': {
@@ -545,6 +549,10 @@ class Renderer:
                     pn = (self.parent.get(el).get('data-name') or '') if self.parent.get(el) is not None else ''
                     keep = [] if pn.startswith(('chip', 'pill')) else None
                     decl = [x for k, v in decl for x in (([('width', 'max-content')] + ([('min-width', v)] if keep is None else [])) if k == 'width' and v.endswith('px') else [(k, v)])]
+        if self.view == 'd' and el.tag == 'p' and len(text_of(el)) > 40 and ('white-space', 'nowrap') in decl:
+            # a sentence that was one line in Figma hugs its width while it fits, and wraps instead of
+            # running past the column when the copy (or a translation) gets longer
+            decl = [(k, 'normal') if k == 'white-space' else (k, v) for k, v in decl] + [('max-width', '100%'), ('text-wrap', 'balance')]
         if self.view == 'm' and el.tag == 'p' and len(text_of(el)) > 24:
             # long single-line labels may wrap on narrow phones
             decl = [(k, 'normal') if k == 'white-space' and v == 'nowrap' else (k, v) for k, v in decl]
@@ -568,6 +576,12 @@ class Renderer:
             k = round((pw + g) / (cw + g)) if cw else 0
             if k >= 2 and abs(k * cw + (k - 1) * g - pw) < 2 and any(kk == 'width' and v.endswith('px') for kk, v in decl):
                 decl = [(kk, v) for kk, v in decl if kk != 'width'] + [('width', 'calc((100%% - %gpx) / %d)' % ((k - 1) * g, k))]
+        if el.tag == 'p' and self.page != 'home':
+            txt = text_of(el)
+            if len(txt) <= 24 and re.match(r'[~≈+−-]?\d', txt):
+                decl.append(('font-variant-numeric', 'tabular-nums'))
+            elif self.view == 'd' and len(txt) >= 200 and not any(k == 'max-width' for k, _ in decl):
+                decl.append(('max-width', '65ch'))
         if nid in TEXT_SLACK:
             px = TEXT_SLACK[nid]
             decl = [('width', 'calc(%s + %dpx)' % (v, px)) if k == 'width' else (k, v) for k, v in decl if k != 'max-width']
@@ -675,7 +689,7 @@ class Renderer:
             if kind == 'copy':
                 return '<button type="button" data-copy="%s"%s%s>%s</button>' % (
                     LINKS['email'], self.attrs(el, extra_cls=['btn']), attrs, self.children(el))
-            ext = target.startswith('http')
+            ext = target.startswith('http') or target.endswith('.pdf')
             return '<a href="%s"%s%s%s>%s</a>' % (
                 html.escape(target), ' target="_blank" rel="noopener"' if ext else '',
                 self.attrs(el, extra_cls=['menu-link' if kind == 'anchor' else 'lnk']), attrs, self.children(el))
@@ -761,7 +775,7 @@ class Renderer:
             return ('url', LINKS['figma'][self.page])
         if name in ('e-mail', 'botão'):
             if 'Currículo' in txt or 'currículo' in txt:
-                return ('url', LINKS['cv'])
+                return ('url', self.prefix + LINKS['cv'][self.lang])
             if txt == 'LinkedIn':
                 return ('url', LINKS['linkedin'])
             if 'e-mail' in txt or '@' in txt:
@@ -829,7 +843,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #232323;outline-offset:3p
 img[data-zoom]{cursor:zoom-in}
 img[data-zoom]:focus-visible{outline:2px solid #232323;outline-offset:-4px}
 .lb{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:56px 24px;background:rgba(35,35,35,.92);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;cursor:zoom-out}
-.lb.on{opacity:1;visibility:visible}
+.lb.on{opacity:1;visibility:visible;transition:opacity .25s}
 .lb img{max-width:100%%;max-height:100%%;width:auto;height:auto;object-fit:contain;border-radius:12px;cursor:default;transform:scale(.97);transition:transform .25s}
 .lb.on img{transform:none}
 .lb-x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:999px;background:#fbf7f4;display:flex;align-items:center;justify-content:center}
@@ -837,6 +851,7 @@ img[data-zoom]:focus-visible{outline:2px solid #232323;outline-offset:-4px}
 .lb-x svg{width:18px;height:18px}
 @media (max-width:1023.98px){.lb{padding:64px 12px}}
 body.lb-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.lb,.lb img{transition:none}.lb img{transform:none}}
 .zbadge{display:none}
 .mnav,.mbar{display:none}
 @media (max-width:1023.98px){
@@ -860,6 +875,8 @@ body.lb-open{overflow:hidden}
 .lb-hint{display:none}
 .toast{position:fixed;left:50%%;bottom:24px;transform:translate(-50%%,8px);z-index:60;background:#232323;color:#fbf7f4;font-size:14px;line-height:1.5;letter-spacing:.28px;padding:10px 18px;border-radius:999px;opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%%,0)}
+.rprog{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;background:#675d54;transform-origin:0 50%%;transform:scaleX(var(--p,0));pointer-events:none}
+@media (max-width:1023.98px){.rprog{display:none}}
 """
 
 
@@ -876,6 +893,7 @@ def zoom_steps():
 
 SITE_JS = r"""
 (function(){
+  window.__rv=1;
   var root=document.documentElement;
   function fit(){var w=window.innerWidth;root.style.setProperty('--z',w>=1024&&w<1400?(w/1400).toFixed(4):1)}
   fit();window.addEventListener('resize',fit);
@@ -906,25 +924,36 @@ SITE_JS = r"""
     vids.forEach(function(v){io.observe(v)});
   }else{vids.forEach(function(v){v.src=v.getAttribute('data-src');if(still)v.removeAttribute('autoplay')})}
 
+  // scroll reveal (Home): 14px rise, 480ms, 60ms stagger for items entering together, once
+  var rv=[].slice.call(document.querySelectorAll('.reveal'));
+  if(rv.length){
+    if(still||!('IntersectionObserver' in window)){rv.forEach(function(el){el.classList.add('in')})}
+    else{var ro=new IntersectionObserver(function(es){var n=0;es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;
+        el.style.setProperty('--rd',Math.min(n++,4)*60+'ms');el.classList.add('in');ro.unobserve(el)})},{rootMargin:'0px 0px -6% 0px',threshold:0.06});
+      rv.forEach(function(el){ro.observe(el)})}
+  }
+
   // image lightbox (case pages)
   var lb=document.querySelector('.lb');
   var zooms=[].slice.call(document.querySelectorAll('img[data-zoom]'));
   if(lb&&zooms.length){
     var big=lb.querySelector('img'),x=lb.querySelector('.lb-x'),last=null;
     function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;lb.hidden=false;
-      requestAnimationFrame(function(){lb.classList.add('on')});document.body.classList.add('lb-open');x.focus();
+      document.body.classList.add('lb-open');
+      requestAnimationFrame(function(){lb.classList.add('on');x.focus()});
       function center(){lb.scrollLeft=Math.max(0,(lb.scrollWidth-lb.clientWidth)/2)}big.complete?center():big.onload=center}
     function close(){lb.classList.remove('on');document.body.classList.remove('lb-open');
       setTimeout(function(){lb.hidden=true;big.removeAttribute('src')},250);last&&last.focus()}
-    zooms.forEach(function(img){img.setAttribute('tabindex','0');img.setAttribute('role','button');
+    zooms.forEach(function(img){img.setAttribute('tabindex','0');img.setAttribute('role','button');img.setAttribute('aria-haspopup','dialog');
       img.addEventListener('click',function(){open(img)});
       img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img)}})});
     lb.addEventListener('click',function(e){if(e.target!==big)close()});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))close()});
+    document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();
+      else if(e.key==='Tab'){e.preventDefault();x.focus()}});
   }
 
   // current section in the menus (desktop row and mobile strip)
-  var links=[].slice.call(document.querySelectorAll('.menu-link,.mnav-link'));
+  var links=[].slice.call(document.querySelectorAll('.menu-link,.mnav-link,.hnav-l[href^="#"]'));
   if(links.length&&'IntersectionObserver' in window){
     var byId={};links.forEach(function(a){var id=a.getAttribute('href').slice(1);(byId[id]=byId[id]||[]).push(a)});
     var so=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
@@ -937,8 +966,13 @@ SITE_JS = r"""
 
   // reading progress (mobile case strip) and compact bar (mobile Home)
   var prog=document.querySelector('.mnav-progress'),mbar=document.querySelector('.mbar'),mhead=document.querySelector('.view-m header');
+  var rprog=document.querySelector('.rprog'),hnav=document.querySelector('.hnav'),work=document.getElementById('work');
   function onScroll2(){
-    if(prog){var h=document.documentElement.scrollHeight-innerHeight;prog.style.setProperty('--p',h>0?Math.min(1,scrollY/h):0)}
+    var hh=document.documentElement.scrollHeight-innerHeight,pp=hh>0?Math.min(1,scrollY/hh):0;
+    if(prog)prog.style.setProperty('--p',pp);
+    if(rprog)rprog.style.setProperty('--p',pp);
+    if(hnav){hnav.classList.toggle('on',scrollY>8);
+      if(work&&scrollY<work.offsetTop-innerHeight*.5)hnav.querySelectorAll('[aria-current]').forEach(function(a){if(a.classList.contains('hnav-l'))a.removeAttribute('aria-current')})}
     if(mbar&&mhead){mbar.classList.toggle('on',scrollY>mhead.offsetTop+mhead.offsetHeight)}
   }
   window.addEventListener('scroll',onScroll2,{passive:true});onScroll2();
@@ -950,7 +984,7 @@ SITE_JS = r"""
     var h=a.getAttribute('href')||'';
     if(h.indexOf('linkedin.com')>-1)track('click_linkedin');
     else if(a.hasAttribute('data-copy')||h.indexOf('mailto:')===0)track('click_contato');
-    else if(h.indexOf('drive.google.com')>-1)track('download_curriculo');
+    else if(h.indexOf('drive.google.com')>-1||/\.pdf($|[?#])/.test(h))track('download_curriculo');
   },true);
   if(CASE){
     // the cover video is the first video of each layout (desktop / mobile); count its first play once
@@ -998,12 +1032,12 @@ def page_html(key, lang, desk, mob, reg, icons, prefix, tr):
 <link rel="icon" href="%(p)sfavicon.svg" type="image/svg+xml">
 <link rel="preload" href="%(p)sfonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="%(p)sassets/site.css">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__rv)document.documentElement.classList.remove('js')},2500)</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TM34J12CLE"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TM34J12CLE');</script>
 </head>
 <body%(case)s>
-<div class="view view-d">%(desk)s</div>
-<div class="view view-m">%(mob)s</div>
+%(body)s
 <button type="button" class="totop" aria-label="%(totop)s"><span class="ico">%(caret)s</span></button>
 <div class="toast" role="status" aria-live="polite">%(copied)s</div>
 <div class="lb" role="dialog" aria-modal="true" aria-label="%(zoomlabel)s" hidden><button type="button" class="lb-x" aria-label="%(close)s"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#232323" stroke-width="2" stroke-linecap="round"/></svg></button><img alt=""><span class="lb-hint">%(hint)s</span></div>
@@ -1012,7 +1046,9 @@ def page_html(key, lang, desk, mob, reg, icons, prefix, tr):
 </html>
 """ % dict(htmllang='en' if lang == 'en' else 'pt-BR', title=html.escape(title), desc=html.escape(desc),
            canon=purl(key, lang), en=purl(key, 'en'), pt=purl(key, 'pt'), og=(SITE_URL or prefix) + 'og-image.jpg',
-           oglocale='en_US' if lang == 'en' else 'pt_BR', p=prefix, desk=desk, mob=mob,
+           oglocale='en_US' if lang == 'en' else 'pt_BR', p=prefix,
+           body=desk if mob is None else ('<span class="rprog" aria-hidden="true"></span>'
+                                          '<div class="view view-d">%s</div>\n<div class="view view-m">%s</div>' % (desk, mob)),
            case=CASE_SLUG.get(key) and ' data-case="%s"' % CASE_SLUG[key] or '',
            totop=tr('Voltar ao topo'), copied=tr('E-mail copiado'), caret=caret,
            zoomlabel=tr('Imagem ampliada'), close=tr('Fechar'), hint=tr('Arraste para ver a imagem inteira'))
@@ -1022,7 +1058,7 @@ DEBUG = os.environ.get('DEBUG') == '1'
 SITE_URL = os.environ.get('SITE_URL', 'https://erickteixeira.art/')  # e.g. https://yourdomain.com/ — absolute URLs for canonical/hreflang/og
 
 DESCRIPTIONS = {
-    'home': 'Senior Product Designer. Treze anos de design: produto, design system e campanha em escala, com skills de IA dentro do fluxo.',
+    'home': 'Senior Product Designer · Growth, sistemas e IA. Desenho produtos digitais, sistemas de marca e fluxos de IA em escala — do conceito ao código testado.',
     'jovi': 'Uma skill de IA que desdobra campanhas inteiras dentro do Figma, via MCP e com o design system. 30 peças em 11 minutos.',
     'nega': 'O catálogo de uma trancista virou agendamento sem sair do WhatsApp. Pesquisa, design system e front-end.',
     'thumb': 'Ferramenta interna que tirou a thumbnail da fila do time de design, com IA dentro do editor.',
@@ -1085,6 +1121,14 @@ def build():
         tr = Translator(lang)
         prefix = '' if lang == 'en' else '../'
         for key, meta in PAGES.items():
+            if key == 'home':
+                r = Renderer(key, 'd', lang, reg, icons, tr, prefix)
+                body = home.home_body(lang, prefix, icons, r.page_url, prefix + LINKS['cv'][lang])
+                doc = page_html(key, lang, body, None, reg, icons, prefix, tr)
+                d = OUT if lang == 'en' else os.path.join(OUT, 'pt')
+                os.makedirs(d, exist_ok=True)
+                open(os.path.join(d, meta['file']), 'w', encoding='utf-8').write(doc)
+                continue
             parts = []
             for view in ('d', 'm'):
                 r = Renderer(key, view, lang, reg, icons, tr, prefix)
@@ -1095,13 +1139,32 @@ def build():
             os.makedirs(d, exist_ok=True)
             open(os.path.join(d, meta['file']), 'w', encoding='utf-8').write(doc)
         missing += tr.missing
-    css = BASE_CSS % {'p': '../', 'zoom_steps': zoom_steps()} + '\n' + reg.css() + '\n'
+    css = BASE_CSS % {'p': '../', 'zoom_steps': zoom_steps()} + '\n' + reg.css() + '\n' + home.HOME_CSS + '\n'
     open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8').write(css)
     open(os.path.join(OUT, 'assets', 'site.js'), 'w', encoding='utf-8').write(SITE_JS.strip() + '\n')
+    write_sitemap()
     uniq = list(dict.fromkeys(missing))
     json.dump(uniq, open(os.path.join(ROOT, 'build', 'missing-en.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     print('pages ok; css rules:', len(reg.rules), '; untranslated strings:', len(uniq))
+
+
+def write_sitemap():
+    """sitemap.xml (every page in EN and PT, with hreflang alternates) and robots.txt."""
+    base = SITE_URL or 'https://erickteixeira.art/'
+    urls = []
+    for key, meta in PAGES.items():
+        f = '' if meta['file'] == 'index.html' else meta['file']
+        en, pt = base + f, base + 'pt/' + f
+        alt = ('<xhtml:link rel="alternate" hreflang="en" href="%s"/><xhtml:link rel="alternate" hreflang="pt-BR" href="%s"/>'
+               '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>') % (en, pt, en)
+        for loc in (en, pt):
+            urls.append('<url><loc>%s</loc>%s</url>' % (loc, alt))
+    open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n%s\n</urlset>\n' % '\n'.join(urls))
+    open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write(
+        'User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n' % base)
 
 
 def copy_resume():

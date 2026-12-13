@@ -83,7 +83,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
             <p className="font-['Sofia_Sans:Bold'] font-bold relative shrink-0 text-[#675d54] w-full" data-node-id="2230:7411">
               Sobre os números.
             </p>
-            <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#232323] w-full" data-node-id="2230:7412">Campanha entregue e publicada. Os números de resultado vêm da página da campanha e estão na seção 07: as pessoas ficaram 63% mais tempo na página, e quem já chegou decidido concluiu a compra 27% mais rápido. O resto é medido no produto: contraste, tokens, escopo e prazo.</p>
+            <p className="font-['Sofia_Sans:Regular'] font-normal relative shrink-0 text-[#232323] w-full" data-node-id="2230:7412">Campanha entregue e publicada. Os números de resultado vêm da página da campanha e estão na seção 07: o tempo médio na página subiu 63% (antes, cerca de 51 s), e quem já vinha decidido chegou ao clique de compra 27% mais rápido (antes, 42 s). Medimos o tempo na página e o tempo até o clique de compra na página da campanha, nosso objetivo como mídia. O checkout pós-clique ocorre no domínio da Netshoes, fora do nosso analytics — por isso não estimamos taxa de conversão final. O resto é medido no produto: contraste, tokens, escopo e prazo.</p>
           </div>
         </div>
         <div className="[word-break:break-word] bg-[#f3f0eb] border border-[#d0cdca] border-solid content-stretch flex items-start overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7413" data-name="disciplinas">
@@ -123,7 +123,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
             </p>
             <div className="font-['Sofia_Sans:Regular'] font-normal leading-[0] relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] w-full" data-node-id="2230:7428">
               <p className="leading-[1.5] mb-0">2026 · 15 dias</p>
-              <p className="leading-[1.5]">solo</p>
+              <p className="leading-[1.5]">execução solo, alinhada com comercial, marketing e tecnologia</p>
             </div>
           </div>
         </div>
@@ -406,7 +406,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
       <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-start overflow-clip pt-[48px] relative shrink-0 w-full" data-node-id="2230:7534" data-name="07 · Resultado">
         <div className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-full" data-node-id="2230:7535" data-name="cabeçalho">
           <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.5] min-w-full relative shrink-0 text-[#675d54] text-[14px] tracking-[0.28px] uppercase w-[min-content]" data-node-id="2230:7536">07 · RESULTADO</p>
-          <p className="font-['Sofia_Sans:Black'] font-black leading-[1.1] relative shrink-0 text-[#232323] text-[40px] tracking-[0.8px] w-[900px]" data-node-id="2230:7537">Mais tempo na página, compra mais rápida, e um esqueleto que ficou.</p>
+          <p className="font-['Sofia_Sans:Black'] font-black leading-[1.1] relative shrink-0 text-[#232323] text-[40px] tracking-[0.8px] w-[900px]" data-node-id="2230:7537">Mais tempo na página, clique de compra mais rápido e um esqueleto que ficou.</p>
           <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#675d54] text-[18px] tracking-[0.36px] w-[820px]" data-node-id="2230:7538">Os dois primeiros números vêm da página da campanha. O terceiro resultado não é número: o wireframe da página virou o template de outras campanhas especiais do Canaltech.</p>
         </div>
 <div className="bg-[#675d54] content-stretch flex flex-col h-[550px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-node-id="R2230:7515" data-name="[mockup] o resultado · números e o wireframe reaproveitado">
@@ -453,7 +453,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
           <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#a39383] text-[20px] tracking-[0.4px] w-full" data-node-id="2230:7554">
             570 mil+ seguidores · 400 mil+ membros · R$ 0 em mídia paga.
           </p>
-          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:7555">São audiências: o tamanho dos canais onde a campanha circulou, não quantas pessoas compraram. O que a página mediu está acima: o tempo médio na página subiu 63%, de cerca de 51 s, e quem já chegou decidido comprou 27% mais rápido, contra 42 s antes. E o resultado interno: o esqueleto da página passou a ser reaproveitado em outras campanhas especiais do Canaltech. Deixou de ser peça pontual e virou produto.</p>
+          <p className="font-['Sofia_Sans:Regular'] font-normal leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] w-full" data-node-id="2230:7555">São audiências: o tamanho dos canais onde a campanha circulou, não quantas pessoas compraram. O que a página mediu está acima: o tempo médio na página subiu 63% (antes, cerca de 51 s), e quem já vinha decidido chegou ao clique de compra 27% mais rápido (antes, 42 s). O checkout acontece no domínio da Netshoes, fora do nosso analytics, então não há taxa de conversão final a mostrar. E o resultado interno: o esqueleto da página passou a ser reaproveitado em outras campanhas especiais do Canaltech. Deixou de ser peça pontual e virou produto.</p>
         </div>
         <div className="bg-[#232323] content-stretch flex flex-col gap-[16px] items-start overflow-clip px-[40px] py-[36px] relative rounded-[12px] shrink-0 w-full" data-node-id="2230:7556" data-name="card">
           <p className="font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#a39383] text-[20px] tracking-[0.4px] w-full" data-node-id="2230:7557">
@@ -503,7 +503,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
           </p>
         </div>
         <p className="[word-break:break-word] font-['Sofia_Sans:ExtraBold'] font-extrabold leading-[1.1] relative shrink-0 text-[#fbf7f4] text-[64px] tracking-[1.28px] w-[820px]" data-node-id="2230:7590">Desenho, prototipo com IA e digo o que não deu certo.</p>
-        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#d0cdca] text-[20px] tracking-[0.4px] w-[700px]" data-node-id="2230:7591">Treze anos de design, cinco deles no Canaltech entre design system, marketing, comercial, vídeo e jornalismo. Se você tem um produto para desenhar ou um fluxo que precisa escalar com IA, me chama.</p>
+        <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.1] relative shrink-0 text-[#d0cdca] text-[20px] tracking-[0.4px] w-[700px]" data-node-id="2230:7591">Disponível para projetos e oportunidades remotas (Brasil e internacional) em Design de Produto, Growth, Sistemas e IA.</p>
         <div className="content-stretch flex gap-[12px] items-start overflow-clip pt-[22px] relative shrink-0 w-full" data-node-id="2230:7592" data-name="ações">
           <div className="bg-[#fbf7f4] content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="2230:7593" data-name="botão">
             <div className="relative shrink-0 size-[24px]" data-node-id="2230:7594" data-name="Copy">
@@ -518,7 +518,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
               <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgReadCvLogo} />
             </div>
             <p className="[word-break:break-word] font-['Sofia_Sans:Bold'] font-bold leading-[1.5] relative shrink-0 text-[#fbf7f4] text-[16px] tracking-[0.32px] whitespace-nowrap" data-node-id="2230:7600">
-              Ver o currículo
+              Ver Currículo
             </p>
           </div>
           <div className="border border-[#675d54] border-solid content-stretch flex gap-[8px] items-center justify-center overflow-clip px-[24px] py-[14px] relative rounded-[999px] shrink-0" data-node-id="2230:7601" data-name="botão">
@@ -532,7 +532,7 @@ export default function CaseCtEmCampoV3Desktop1400() {
         </div>
         <div className="[word-break:break-word] border-[#39332e] border-solid border-t content-stretch flex font-['Sofia_Sans:Regular'] font-normal items-start justify-between leading-[1.5] overflow-clip pt-[36px] relative shrink-0 text-[#675d54] text-[12px] tracking-[0.24px] w-full" data-node-id="2230:7607" data-name="base">
           <p className="relative shrink-0 whitespace-nowrap" data-node-id="2230:7608">
-            © 2026 Erick Teixeira
+            © 2026–2027 Erick Teixeira
           </p>
           <p className="relative shrink-0 whitespace-pre" data-node-id="2230:7609">{`oerickteixeira@gmail.com  ·  São Paulo`}</p>
         </div>

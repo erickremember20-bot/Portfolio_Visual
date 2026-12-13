@@ -19,27 +19,49 @@ then `python3 build/build.py` (HTML). Developed on branch `claude/tender-fermi-w
 - Social media and takeover pieces are AAA level: light, glow, gradients and contrast in the Canaltech social style; never a simple, plain piece.
 
 ## Done in the Dec 2026 HTML update
-- Home "about me" text cut off in EN (desktop): fixed. Hero `2230:7616` in `d_home.jsx` uses `min-h-[677px]` (hugs the content). Never cut text in any language.
+- Never cut text in any language. (Case pages: a Figma one-line sentence over 40 characters hugs its width and wraps with `text-wrap: balance` instead of overflowing; rule in the Renderer in `build.py`.)
 - The Figma button ("Ver protótipo", frames named `cta` / `ver o case`) was removed from every case, in the JSX and in the portfolio Figma file (V3, V4 and the CT v5 frames). Don't bring it back.
 
 ## Award and Home photo (Dec 2026)
 - Erick won **Profissional do Ano em Inovação e Tecnologia** (Canaltech, Grupo Magalu, Dec 2026), for the year's AI and innovation work (not for one specific case). Also Destaque do mês (Sep 2026).
-- Home hero shows it under the subtitle: Phosphor `trophy` (regular, v2.1.1, inline in `build.py` icons) + "Profissional do Ano em Inovação e Tecnologia" / "Canaltech · Grupo Magalu · 2026" (desktop and mobile JSX, EN in `en_jovi.py`).
+- Home hero shows it under the subtitle: Phosphor `trophy` (regular, v2.1.1, inline in `build.py` icons) + "Profissional do Ano em Inovação e Tecnologia" / "Canaltech · Grupo Magalu · 2026" (now in `build/home.py` COPY, PT and EN).
 - Home photo = Erick with the trophy (portfolio Figma `4210:44`, 1200×899) in `assets/home/hero/foto-perfil.jpg`.
-- Base CV has the award (PT/EN); CV link (Drive) `1mZw9yVKrNZ0_J1DJngmNKSUkGXpfxWwy` in `LINKS['cv']`.
+- Base CV has the award (PT/EN). Since Jan 2027 the site links its own resume PDFs: `LINKS['cv']` = `Erick-Teixeira-Resume.pdf` (EN) / `pt/Erick-Teixeira-Curriculo.pdf` (PT); the old Drive CV `1mZw9yVKrNZ0_J1DJngmNKSUkGXpfxWwy` is no longer on the site.
 
 ## "A documentação" videos on the cases (Dec 2026)
 - Nega Nagô `13-documentacao.mp4` (script `build/motion/ds_docs/doc_nega.py`) and ThumbDrop `09-documentacao.mp4` (`doc_thumb.py`): block "A documentação, no próprio arquivo." in 05 · Sistema, right after the numbers, before the existing DS video. On Nega Nagô the old DS video block (`2230:7304` / mobile `2247:2039`, `08-design-system`) was removed from the JSX (Erick, Dec 2026: redundant with the documentation video); don't bring it back. Portfolio Figma blocks 4215:42 / 4215:47 (Nega) and 4216:42 / 4216:47 (ThumbDrop). PT-only videos for now (doc pages are in PT).
 
 ## Analytics (GA4, done Dec 2026)
 GA4 `G-TM34J12CLE` with custom events in `SITE_JS` (build.py), no extra libraries: `click_linkedin`, `click_contato`
-(copy e-mail / mailto), `download_curriculo` (Drive CV link), and on case pages `video_capa_play` (first play of the
+(copy e-mail / mailto), `download_curriculo` (resume PDF link), and on case pages `video_capa_play` (first play of the
 page's first video, autoplay included) and `scroll_50` / `scroll_90`. Every event carries `page_path`; case pages
 also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
 
+## Portfolio 2027 upgrade (Jan 2027, international remote roles)
+- **The Home is a handwritten single responsive page, `build/home.py`** (one DOM for every width; `COPY` holds PT and EN).
+  `d_home.jsx` / `m_home.jsx` are no longer used and stay only as reference. Case pages keep the Figma JSX two-view build.
+- Home order: ThumbDrop, JOVI, CT em Campo, Nega Nagô, Branding, Canaltech Hub de links (compact 6th card). Copy, metrics
+  and tags per case in `COPY`; metrics in tabular numbers; tags are plain text (no pills).
+- Sticky blurred nav: role label "SENIOR PRODUCT DESIGNER · GROWTH, SYSTEMS & AI" / "…GROWTH, SISTEMAS & IA", links
+  Work/Playground/About/Resume (PT Cases/Playground/Sobre/Currículo) + EN/PT. Hero CTAs "Selected work ↓" / "View Resume".
+- Logo bar "BRANDS & ECOSYSTEMS": monochrome #39332e at .65 opacity (1 on hover), optical heights in `BRANDS`. PNGs from
+  `build/logos_mono.py` (Magalu, Canaltech, KaBuM!, Netshoes, Motorola → `assets/home/logos/mono/`); Samsung, Apple, Google,
+  Nike = simple-icons 16.40.0 SVGs (CC0). 3×3 grid under 768 px.
+- Playground (5 items): Lu do Magalu (wide tile; "one of the world's largest virtual influencers, 8M+ Instagram followers"),
+  Gold Life UE5, Short Film AI, Tyler 3D character study, physical paper craft. The school T-shirt illustration is gone; don't bring it back.
+- About: "Built for cross-functional scale." / "Feito para escalar entre times.", disciplines row, journey, 3 photos with distinct alts.
+  Footer: "© 2026–2027 Erick Teixeira" on every page; subtext = remote availability (same text on the case pages).
+- Metadata "solo" always carries the real collaboration context (CT: aligned with sales, marketing and technology; JOVI: built on
+  the design team's rules; ThumbDrop: being validated with marketing, sales and video; Hub: handed to the team that publishes).
+- JOVI case says JOVI is a smartphone brand. Branding EN uses US spelling and "The breaking-news palette" (PT "Paleta de notícia urgente").
+- `build.py` writes `site/sitemap.xml` (EN + PT with hreflang) and `site/robots.txt`. Reveal on scroll (14 px, 480 ms, 60 ms stagger,
+  once, off with reduced motion, hero immediate); case pages: 2 px reading progress, scrollspy, 65ch paragraphs, accessible lightbox
+  (focus moves in, Tab trapped, Esc closes, focus returns).
+- QA script pattern (Playwright, 1440/1280/390, EN+PT): overflow, text ≥ 12 px, logos not clipped or squashed, links and anchors,
+  EN/PT switch, resume language, LinkedIn, button contrast, reduced motion, lightbox.
+
 ## Site v5 (Dec 2026)
-- Home order: JOVI, Nega Nagô, ThumbDrop, CT em Campo, Branding (Podcast Canaltech + CT News, cover
-  `video/capas/canaltech-branding`). Hub de links page still builds but is off the Home.
+- (Home order of v5 superseded by the 2027 upgrade above.)
 - Branding case page `canaltech-branding.html` (page key `brand`): desktop = Figma draft `4133:91`, mobile = `4183:114`
   (built from the desktop with the mobile rules; the old `4133:301` is an unadapted JOVI copy, ignore it), both in section
   "07 · Case Canaltech Branding v4". Media in `assets/cases/canaltech-branding/` (01–10 PNG from Figma at 2×; 06 Figma Motion
@@ -49,8 +71,10 @@ also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
   05-cta-correcao, 07-fluxo-ia, 07-motion, 08-funil (videos in `assets/cases/ct-em-campo/`, posters `-poster.jpg`)
   and the results static `09-resultado(-en).png` (`build/motion/ct_em_campo/resultado/resultado.py`).
   Sections: 03 Pesquisa, 04 Sistema, 05 IA, 06 Alcance, 07 Resultado (template reused). **Numbers, exact meaning (Erick, Dec 2026):**
-  +63% = average time on the campaign page (before: about 51 s); 27% = visitors who arrived already decided completed the
-  purchase 27% faster (before: 42 s on average). Never call them "engagement" or "clicks".
+  +63% = average time on the campaign page (before: about 51 s); 27% = visitors who arrived already decided reached the
+  **buy click** 27% faster (before: 42 s on average). Checkout happens after the click on Netshoes' domain, outside our analytics,
+  so there is no final conversion rate: never say "completed the purchase", "conversion" or "engagement" (Erick, Jan 2027).
+  The case states this in "Sobre os números" and in 07 · Resultado; the static's label is "mais rápido até o clique de compra".
 - Branding case slot `02-origem` plays the approved cover (`video/canaltech-branding/02-origem.mp4`, from `00-capa.mp4`).
 - Home skills row (6 cards): Produto, Design system, IA aplicada (Figma + Higgsfield via MCP), Marca e campanha, Motion, Protótipo em código.
 - Erick works alongside marketing, sales (comercial), video and **journalism**; Podcast Canaltech and CT News were requests from the journalism team.

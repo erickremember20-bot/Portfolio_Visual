@@ -104,4 +104,6 @@ T = {
     'O que não está aqui.': 'What isn’t here.',
     'Nenhum número de tráfego, clique ou conversão — a página está pronta e testada, não publicada. Quando subir, os três eventos acima passam a alimentar exatamente essas colunas, e aí o case ganha uma seção de resultado que hoje seria chute. Duas coisas ficaram conscientemente pendentes: sem dado de produção a hierarquia dos oito destinos é hipótese, a ser revista no primeiro mês; e não houve teste com leitor de tela real — só verificação de foco, rótulo, ordem de teclado e contraste.':
         'No traffic, click or conversion numbers — the page is finished and tested, not published. Once it goes live, the three events above start feeding exactly these columns, and then the case gets a results section that today would be a guess. Two things were consciously left open: without production data, the hierarchy of the eight destinations is a hypothesis, to be revisited in the first month; and there was no test with a real screen reader — only checks of focus, labels, keyboard order and contrast.',
+    '2026 · design e código solo, entregue ao time que publica':
+        '2026 · solo design & code, handed to the team that publishes it',
 }

@@ -85,6 +85,10 @@ def main():
         img(os.path.join(h, 'sobre', 'foto-%s.png' % n), os.path.join(OUT, 'img/home/foto-%s.jpg' % n), 'jpg', 86, 1200)
     for n in ('kabum', 'netshoes', 'canaltech', 'motorola', 'magalu'):
         img(os.path.join(h, 'logos', 'logo-%s.png' % n), os.path.join(OUT, 'img/home/logo-%s.png' % n), 'png', None)
+    # one-colour logo set for the Home brands bar (build/logos_mono.py)
+    os.makedirs(os.path.join(OUT, 'img/home/logos'), exist_ok=True)
+    for f in sorted(os.listdir(os.path.join(h, 'logos', 'mono'))):
+        shutil.copy2(os.path.join(h, 'logos', 'mono', f), os.path.join(OUT, 'img/home/logos', f))
 
     # cases
     for c in CASES:

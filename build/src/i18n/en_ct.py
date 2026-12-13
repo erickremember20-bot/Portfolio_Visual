@@ -102,8 +102,8 @@ T = {
         'REAL PROJECT · DESIGN SYSTEM, AI AND MOTION · 15 DAYS, SOLO',
     'a página da campanha · notebook e celular':
         'the campaign page · laptop and phone',
-    'Campanha entregue e publicada. Os números de resultado vêm da página da campanha e estão na seção 07: as pessoas ficaram 63% mais tempo na página, e quem já chegou decidido concluiu a compra 27% mais rápido. O resto é medido no produto: contraste, tokens, escopo e prazo.':
-        'Campaign delivered and published. The results come from the campaign page and are in section 07: people stayed 63% longer on the page, and visitors who arrived already decided completed the purchase 27% faster. The rest is measured in the product: contrast, tokens, scope and deadline.',
+    'Campanha entregue e publicada. Os números de resultado vêm da página da campanha e estão na seção 07: o tempo médio na página subiu 63% (antes, cerca de 51 s), e quem já vinha decidido chegou ao clique de compra 27% mais rápido (antes, 42 s). Medimos o tempo na página e o tempo até o clique de compra na página da campanha, nosso objetivo como mídia. O checkout pós-clique ocorre no domínio da Netshoes, fora do nosso analytics — por isso não estimamos taxa de conversão final. O resto é medido no produto: contraste, tokens, escopo e prazo.':
+        'Campaign delivered and published. The results come from the campaign page and are in section 07: average time on the page went up 63% (from about 51 s), and visitors who arrived already decided reached the buy click 27% faster (from 42 s). We measured time on page and time to the buy click on the campaign page, our goal as a media company. Post-click checkout happens on Netshoes’ own domain, outside our analytics — so we don’t estimate a final conversion rate. The rest is measured in the product: contrast, tokens, scope and deadline.',
     'Claude ⇄ Higgsfield via MCP':
         'Claude ⇄ Higgsfield via MCP',
     'Photoshop · After Effects':
@@ -132,16 +132,16 @@ T = {
         'With no media budget, what brings someone to the product is recognition. The real path went from the story to the WhatsApp community of 400k+ members, and from there to the exclusive page.',
     'o caminho real · story, comunidade no WhatsApp, página exclusiva':
         'the real path · story, WhatsApp community, exclusive page',
-    'Mais tempo na página, compra mais rápida, e um esqueleto que ficou.':
-        'More time on the page, a faster purchase, and a skeleton that stayed.',
+    'Mais tempo na página, clique de compra mais rápido e um esqueleto que ficou.':
+        'More time on the page, a faster buy\u00a0click, and a skeleton that stayed.',
     'Os dois primeiros números vêm da página da campanha. O terceiro resultado não é número: o wireframe da página virou o template de outras campanhas especiais do Canaltech.':
         'The first two numbers come from the campaign page. The third result isn’t a number: the page wireframe became the template for other Canaltech special campaigns.',
     'o resultado · números e o wireframe reaproveitado':
         'the result · numbers and the reused wireframe',
     'ALCANCE':
         'REACH',
-    'São audiências: o tamanho dos canais onde a campanha circulou, não quantas pessoas compraram. O que a página mediu está acima: o tempo médio na página subiu 63%, de cerca de 51 s, e quem já chegou decidido comprou 27% mais rápido, contra 42 s antes. E o resultado interno: o esqueleto da página passou a ser reaproveitado em outras campanhas especiais do Canaltech. Deixou de ser peça pontual e virou produto.':
-        'These are audiences: the size of the channels the campaign ran through, not how many people bought. What the page measured is above: average time on the page went up 63%, from about 51 s, and visitors who arrived already decided bought 27% faster, against 42 s before. And the internal result: the page skeleton started being reused in other Canaltech special campaigns. It stopped being a one-off piece and became a product.',
+    'São audiências: o tamanho dos canais onde a campanha circulou, não quantas pessoas compraram. O que a página mediu está acima: o tempo médio na página subiu 63% (antes, cerca de 51 s), e quem já vinha decidido chegou ao clique de compra 27% mais rápido (antes, 42 s). O checkout acontece no domínio da Netshoes, fora do nosso analytics, então não há taxa de conversão final a mostrar. E o resultado interno: o esqueleto da página passou a ser reaproveitado em outras campanhas especiais do Canaltech. Deixou de ser peça pontual e virou produto.':
+        'These are audiences: the size of the channels the campaign ran through, not how many people bought. What the page measured is above: average time on the page went up 63% (from about 51 s), and visitors who arrived already decided reached the buy click 27% faster (from 42 s). Checkout happens on Netshoes’ domain, outside our analytics, so there is no final conversion rate to show. And the internal result: the page skeleton started being reused in other Canaltech special campaigns. It stopped being a one-off piece and became a product.',
     'A contagem regressiva é da campanha, não do estoque do parceiro. E a geração das imagens é assistida por IA: isso está escrito aqui e não no produto, então quem chega pela campanha não tem como saber. É uma correção de uma linha e devia estar lá.':
         'The countdown belongs to the campaign, not the partner’s stock. And the image generation is AI-assisted: that’s written here and not in the product, so people arriving from the campaign have no way to know. It’s a one-line fix and it should be there.',
     'Do Figma a um protótipo vivo, pelo MCP.':
@@ -150,4 +150,6 @@ T = {
         'Claude Code built the page in HTML and CSS from Figma, through MCP. What the technology team received inside the project was this live, interactive prototype, already working, to present the campaign and use as a reference.',
     'construção · Figma → MCP → protótipo → QA → no celular':
         'build · Figma → MCP → prototype → QA → on the phone',
+    'execução solo, alinhada com comercial, marketing e tecnologia':
+        'solo execution, aligned with Sales, Marketing & Engineering',
 }
