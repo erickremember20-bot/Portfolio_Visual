@@ -538,7 +538,7 @@ body.lb-open{overflow:hidden}
 .hero-bio{margin-top:14px;font-size:16px;line-height:1.5;letter-spacing:.32px;color:#675d54;text-wrap:pretty}
 .brands{padding-top:16px;padding-bottom:16px}
 .brands .kicker{font-size:12px;letter-spacing:.96px;text-align:center}
-.brands-row{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 0 0}
+.brands-row{list-style:none;display:flex;align-items:center;justify-content:center;gap:24px 72px;padding:14px 0 0}
 .brands-row li{display:flex;align-items:center;justify-content:center;height:40px;flex:0 0 auto}
 .brands-row img{width:var(--w);height:var(--h);object-fit:contain;opacity:.65;transition:opacity .25s}
 .brands-row li:hover img{opacity:1}
@@ -652,7 +652,7 @@ body.lb-open{overflow:hidden}
   .contact-in{padding:32px}
 }
 @media (max-width:767.98px){
-  .brands-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}
+  .brands-row{flex-wrap:wrap;gap:16px 40px;padding-left:8px;padding-right:8px}
   .brands-row img{width:calc(var(--w)*.9);height:calc(var(--h)*.9)}
   .pg-grid{grid-template-columns:1fr}
   .disc{grid-template-columns:1fr 1fr}

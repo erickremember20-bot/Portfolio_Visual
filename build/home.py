@@ -226,15 +226,13 @@ ORDER = ['thumb', 'jovi', 'ct', 'nega', 'brand', 'links']
 COVER = {'thumb': 'thumbdrop', 'jovi': 'jovi', 'ct': 'ct-em-campo', 'nega': 'nega-nago',
          'brand': 'canaltech-branding', 'links': 'ct-links'}
 
-# Brands & ecosystems: Magalu ecosystem first, then global brands from Erick's history (campaigns at Canaltech:
-# Apple, Samsung, Motorola; trophies at Tudo em Acrílico: Google, Nike — see cv/base_cv.py). Heights are optical
-# (area-balanced), in px at desktop size; files from build/logos_mono.py.
+# Brands & ecosystems: only brands documented in the portfolio's cases (Erick, Jan 2027): the Magalu ecosystem
+# (Magalu, Canaltech, KaBuM!), Netshoes (CT em Campo) and JOVI (JOVI Y21 case). Heights are optical (area-balanced),
+# in px at desktop size; PNGs from build/logos_mono.py, jovi.svg = official wordmark from the campaign Figma.
 BRANDS = [('magalu', 'Magalu', 'png', 22), ('canaltech', 'Canaltech', 'png', 24), ('kabum', 'KaBuM!', 'png', 25),
-          ('netshoes', 'Netshoes', 'png', 18), ('motorola', 'Motorola', 'png', 24), ('samsung', 'Samsung', 'svg', 15),
-          ('apple', 'Apple', 'svg', 28), ('google', 'Google', 'svg', 26), ('nike', 'Nike', 'svg', 21)]
+          ('netshoes', 'Netshoes', 'png', 18), ('jovi', 'JOVI', 'svg', 32)]
 BRAND_SIZE = {'magalu': (613, 132), 'canaltech': (616, 131), 'kabum': (616, 147), 'netshoes': (616, 97),
-              'motorola': (616, 141), 'samsung': (24, 3.668), 'apple': (19.55, 24), 'google': (23.386, 24),
-              'nike': (24, 8.401)}
+              'jovi': (527.92, 237.4)}
 
 
 def _icon(svg):
@@ -420,7 +418,7 @@ HOME_CSS = r"""
 .hero-bio{margin-top:14px;font-size:16px;line-height:1.5;letter-spacing:.32px;color:#675d54;text-wrap:pretty}
 .brands{padding-top:16px;padding-bottom:16px}
 .brands .kicker{font-size:12px;letter-spacing:.96px;text-align:center}
-.brands-row{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 0 0}
+.brands-row{list-style:none;display:flex;align-items:center;justify-content:center;gap:24px 72px;padding:14px 0 0}
 .brands-row li{display:flex;align-items:center;justify-content:center;height:40px;flex:0 0 auto}
 .brands-row img{width:var(--w);height:var(--h);object-fit:contain;opacity:.65;transition:opacity .25s}
 .brands-row li:hover img{opacity:1}
@@ -534,7 +532,7 @@ HOME_CSS = r"""
   .contact-in{padding:32px}
 }
 @media (max-width:767.98px){
-  .brands-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}
+  .brands-row{flex-wrap:wrap;gap:16px 40px;padding-left:8px;padding-right:8px}
   .brands-row img{width:calc(var(--w)*.9);height:calc(var(--h)*.9)}
   .pg-grid{grid-template-columns:1fr}
   .disc{grid-template-columns:1fr 1fr}

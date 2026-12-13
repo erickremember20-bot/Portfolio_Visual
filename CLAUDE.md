@@ -44,9 +44,10 @@ also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
   and tags per case in `COPY`; metrics in tabular numbers; tags are plain text (no pills).
 - Sticky blurred nav: role label "SENIOR PRODUCT DESIGNER · GROWTH, SYSTEMS & AI" / "…GROWTH, SISTEMAS & IA", links
   Work/Playground/About/Resume (PT Cases/Playground/Sobre/Currículo) + EN/PT. Hero CTAs "Selected work ↓" / "View Resume".
-- Logo bar "BRANDS & ECOSYSTEMS": monochrome #39332e at .65 opacity (1 on hover), optical heights in `BRANDS`. PNGs from
-  `build/logos_mono.py` (Magalu, Canaltech, KaBuM!, Netshoes, Motorola → `assets/home/logos/mono/`); Samsung, Apple, Google,
-  Nike = simple-icons 16.40.0 SVGs (CC0). 3×3 grid under 768 px.
+- Logo bar "BRANDS & ECOSYSTEMS": **only brands documented in the portfolio** (Erick, Jan 2027): Magalu, Canaltech, KaBuM!,
+  Netshoes, JOVI. No Apple, Samsung, Google, Nike or Motorola logos. Monochrome #39332e at .65 opacity (1 on hover), centered
+  row, optical heights in `BRANDS`; PNGs from `build/logos_mono.py`, `jovi.svg` = official wordmark from the JOVI Figma
+  (`v6usTb6kkYVZR6bszMThq1`, component "Logo / JOVI", node 7:23) without the blue box. Mobile: centered wrap (2 + 3).
 - Playground (5 items): Lu do Magalu (wide tile; "one of the world's largest virtual influencers, 8M+ Instagram followers"),
   Gold Life UE5, Short Film AI, Tyler 3D character study, physical paper craft. The school T-shirt illustration is gone; don't bring it back.
 - About: "Built for cross-functional scale." / "Feito para escalar entre times.", disciplines row, journey, 3 photos with distinct alts.
