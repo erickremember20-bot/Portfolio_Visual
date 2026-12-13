@@ -40,6 +40,10 @@ also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
 ## Portfolio 2027 upgrade (Jan 2027, international remote roles)
 - **The Home is a handwritten single responsive page, `build/home.py`** (one DOM for every width; `COPY` holds PT and EN).
   `d_home.jsx` / `m_home.jsx` are no longer used and stay only as reference. Case pages keep the Figma JSX two-view build.
+- Hero layout (Erick, Dec 2026, "espremido / logos mal distribuídos"): 8-pt rhythm (name → sub 24, sub 20 px → award 32,
+  award → CTAs 40, contacts pinned to the column bottom so they line up with the bio under the photo); award 16/14 px so it
+  does not compete with the subtitle. Logo band = label left + the 5 logos spread edge to edge on the content grid
+  (space-between), centered wrap below 1024 px. Hero photo = `assets/home/hero/foto-perfil.jpg` (new graded photo, Dec 2026).
 - Home order: ThumbDrop, JOVI, CT em Campo, Nega Nagô, Branding ("five end-to-end case studies"). **Hub de links is unpublished**
   (Erick, Jan 2027): out of the Home, not built (commented out in `PAGES`), its media not copied (`assets.py`); source kept. Copy, metrics
   and tags per case in `COPY`; metrics in tabular numbers; tags are plain text (no pills).
