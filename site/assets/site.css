@@ -478,16 +478,17 @@ body.lb-open{overflow:hidden}
 .hlang .lang{color:#675d54}
 .hlang .lang.lang-on{color:#fbf7f4}
 .home{display:block}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:64px;align-items:start;padding-top:32px;padding-bottom:32px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:80px;align-items:stretch;padding-top:56px;padding-bottom:64px}
+.hero-l{display:flex;flex-direction:column;min-width:0}
 .hero-kick{display:none}
 .hero-name{font-weight:900;font-size:clamp(48px,6.15vw,88px);line-height:1;letter-spacing:.02em;color:#39332e}
-.hero-sub{margin-top:16px;font-size:18px;line-height:1.5;letter-spacing:.36px;color:#675d54;max-width:34em}
-.award{display:flex;gap:12px;align-items:flex-start;margin-top:18px;color:#39332e}
-.award-i{width:28px;height:28px;flex-shrink:0;display:block}
+.hero-sub{margin-top:24px;font-size:20px;line-height:1.5;letter-spacing:.2px;color:#4d453e;max-width:30em;text-wrap:pretty}
+.award{display:flex;gap:12px;align-items:flex-start;margin-top:32px;color:#39332e}
+.award-i{width:24px;height:24px;flex-shrink:0;display:block;margin-top:1px}
 .award p{display:flex;flex-direction:column;gap:2px}
-.award strong{font-weight:700;font-size:18px;line-height:1.4;letter-spacing:.32px}
-.award span{font-size:16px;line-height:1.4;letter-spacing:.32px;color:#675d54}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.award strong{font-weight:700;font-size:16px;line-height:1.5;letter-spacing:.32px}
+.award span{font-size:14px;line-height:1.5;letter-spacing:.28px;color:#675d54}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;line-height:1.5;letter-spacing:.32px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .2s}
 .btn-p{background:#232323;color:#fbf7f4}
 .btn-p:hover{background:#39332e}
@@ -495,7 +496,7 @@ body.lb-open{overflow:hidden}
 .btn-p:hover .btn-arr{transform:translateY(3px)}
 .btn-s{border:1.5px solid #232323;color:#232323}
 .btn-s:hover{background:#232323;color:#fbf7f4}
-.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;margin-top:16px}
+.hero-meta{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:auto;padding-top:32px}
 .mail{display:inline-flex;align-items:center;gap:8px;font-size:16px;line-height:1.5;letter-spacing:.32px;color:#232323;padding:4px 0;border-bottom:1px solid transparent;transition:border-color .2s}
 .mail .i24{width:20px;height:20px;color:#39332e}
 .mail:hover{border-bottom-color:#232323}
@@ -503,10 +504,10 @@ body.lb-open{overflow:hidden}
 .loc .i24{width:20px;height:20px}
 .hero-photo{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#d0cdca}
 .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transform-origin:64% 44%;filter:saturate(.92) contrast(1.03)}
-.hero-bio{margin-top:14px;font-size:16px;line-height:1.5;letter-spacing:.32px;color:#675d54;text-wrap:pretty}
-.brands{padding-top:16px;padding-bottom:16px}
-.brands .kicker{font-size:12px;letter-spacing:.96px;text-align:center}
-.brands-row{list-style:none;display:flex;align-items:center;justify-content:center;gap:24px 72px;padding:14px 0 0}
+.hero-bio{margin-top:24px;font-size:16px;line-height:1.5;letter-spacing:.32px;color:#675d54;text-wrap:pretty}
+.brands{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:80px;padding-top:40px;padding-bottom:24px}
+.brands .kicker{font-size:12px;letter-spacing:.96px;white-space:nowrap}
+.brands-row{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brands-row li{display:flex;align-items:center;justify-content:center;height:40px;flex:0 0 auto}
 .brands-row img{width:var(--w);height:var(--h);object-fit:contain;opacity:.65;transition:opacity .25s}
 .brands-row li:hover img{opacity:1}
@@ -587,9 +588,10 @@ body.lb-open{overflow:hidden}
   .case-media video,.case-arr,.btn-arr,.brands-row img{transition:none}
   .case:hover .case-media video,.case:hover .case-arr,.case:focus-within .case-media video,.case:focus-within .case-arr{transform:none}
 }
-@media (min-width:1200px) and (max-width:1359.98px){.hero{grid-template-columns:minmax(0,1fr) 440px;gap:56px}}
+@media (min-width:1200px) and (max-width:1359.98px){.hero{grid-template-columns:minmax(0,1fr) 440px;gap:64px}}
 @media (max-width:1199.98px){
-  .hero{grid-template-columns:minmax(0,1fr) 420px;gap:48px}
+  .hero{grid-template-columns:minmax(0,1fr) 400px;gap:48px}
+  .brands{gap:48px}
   .about-head{grid-template-columns:minmax(0,1fr) 400px}
   .disc{grid-template-columns:repeat(3,minmax(0,1fr))}
   .disc li+li{border-left:0}
@@ -602,7 +604,11 @@ body.lb-open{overflow:hidden}
   .hnav-in{min-height:56px}
   .hnav-role{display:none}
   .hnav-nav{margin-left:0;gap:20px}
-  .hero{grid-template-columns:1fr;gap:28px;padding-top:28px}
+  .hero{grid-template-columns:1fr;gap:32px;padding-top:28px;padding-bottom:48px}
+  .hero-meta{margin-top:0}
+  .brands{grid-template-columns:1fr;gap:20px;padding-top:32px;padding-bottom:32px}
+  .brands .kicker{text-align:center}
+  .brands-row{justify-content:center;flex-wrap:wrap;gap:20px 48px}
   .hero-kick{display:block;font-weight:700;font-size:12px;line-height:1.5;letter-spacing:.96px;text-transform:uppercase;color:#675d54;margin-bottom:12px}
   .hero-r{display:flex;flex-direction:column}
   .case-a{flex-direction:column-reverse;gap:20px;padding:32px 0}
@@ -620,7 +626,7 @@ body.lb-open{overflow:hidden}
   .contact-in{padding:32px}
 }
 @media (max-width:767.98px){
-  .brands-row{flex-wrap:wrap;gap:18px 22px}
+  .brands-row{gap:18px 22px}
   .brands-row img{width:calc(var(--w)*.9);height:calc(var(--h)*.9)}
   .pg-grid{grid-template-columns:1fr}
   .disc{grid-template-columns:1fr 1fr}
@@ -632,7 +638,10 @@ body.lb-open{overflow:hidden}
 @media (max-width:639.98px){
   .hnav-nav{gap:14px}
   .hnav-l{font-size:14px;letter-spacing:.2px}
-  .hero-sub{font-size:17px}
+  .hero-sub{font-size:18px;margin-top:20px}
+  .award{margin-top:24px}
+  .hero-cta{margin-top:28px}
+  .hero-meta{padding-top:24px}
   .case-n{font-size:34px}
   .pg-in{padding:28px 16px 16px}
   .pg-grid{gap:16px}
