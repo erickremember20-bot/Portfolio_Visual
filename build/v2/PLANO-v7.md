@@ -72,3 +72,15 @@ progresso andando, hover numa linha rola até o capítulo e o ponto chega na lin
 no Playground, entrada causada por rolagem não dispara, foco por Tab leva ao capítulo; sala monta ≥ 1024, troca por
 clique/teclado/hover, só um vídeo tocando, pausa funciona e persiste, luz ambiente não passa por trás do texto (amostra
 de pixels), contraste dos créditos ≥ 4,5:1, fallback empilhado em 820/390/360; 0 erros no console; v6 intacta.
+
+## Feito (Dez 2026)
+- QA (Playwright): v7 EN + PT em 1920×1080, 1440×900, 1366×657, 1280×800, 1024×768, 820×1180, 390×844, 360×780:
+  0 overflow horizontal, 0 texto < 12 px, teatro sem transbordo, 0 erros no console; foco por Tab leva ao capítulo;
+  links dos cinco cases 200; seletor EN/PT fica na v7; movimento reduzido: teatro não monta, nada escondido, sala pausada.
+  v6 oficial (index.html / pt/index.html) passou na mesma bateria como regressão.
+- Rolagem guiada (1440 PT): hover na linha 3 leva o ponto até ela; linha 5 + uma rolagem = Playground na tela; ponteiro
+  parado durante rolagem não dispara; roda do mouse cancela a mola e solta a prévia.
+- Sala: só a peça em tela toca; pausa persiste entre trocas; luz ambiente medida ≤ 2/255 do #202020 atrás dos créditos e
+  ≤ 1/255 atrás do cabeçalho (1920/1440/1366/1024, as 5 peças); créditos #a39383 sobre #202020 = 5,5:1.
+- Nav escura sobre a sala: o ícone do "voltar ao topo" vem do Figma com cor inline, então a regra escura usa !important;
+  a faixa da barra de rolagem e o gutter também escurecem (scrollbar-color + fundo do html; o body pinta o creme).

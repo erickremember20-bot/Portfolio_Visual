@@ -135,4 +135,8 @@
 .v7.dk .hlang .lang.lang-on{background:#fbf7f4;color:#232323}
 .v7.dk .totop{background:#fbf7f4;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .v7.dk .totop:hover{background:#fff}
-.v7.dk .totop svg path{fill:#232323}
+.v7.dk .totop svg path{fill:#232323!important} /* the exported icon carries an inline fill */
+/* the scrollbar's track and the gutter take the room's colour too (body paints its own cream; the root's
+   background only shows in the gutter and the overscroll) */
+html:has(body.v7){transition:background-color .25s}
+html:has(body.v7.dk){scrollbar-color:#6b645d #202020;background:#202020}
