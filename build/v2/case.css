@@ -1,0 +1,63 @@
+/* Case pages · the fluidity layer (plan: build/v2/PLANO-cases.md). Same vocabulary as the Home theatre: text rises
+   10-16 px with its opacity, the cover opens with the clip-path curtain and the cream light blade, an ink line slides
+   to where the reader is. Native scroll only. Hidden start states exist only under html.cm (set in the head when JS
+   runs and motion is allowed; removed after 2.5 s if this layer never loads), so without JS, with reduced motion and
+   in print everything is simply there. */
+html{--ease:cubic-bezier(.22,1,.36,1)}
+
+/* 1 · the cover enters once on load: label, title line by line (the lines rise out of a mask, like the name on the
+   Home), the cover through the curtain with the light blade, then the summary and the facts row */
+.cm .view section[id$="hero"] > :not([data-m="title"]):not(:has([data-m="media"])),
+.cm .view section[id$="hero"] > p[data-m="title"]:not(.sp),
+.cm .view section[id$="hero"] > div[data-m="title"] > p:not(.sp){opacity:0;transform:translateY(16px)}
+.cm .view section[id$="hero"] > :has([data-m="media"]){clip-path:inset(100% 0 0 0)}
+.cm .view section[id$="hero"] [data-m="media"]{transform:scale(1.08)}
+.cm.go .view section[id$="hero"] > :not([data-m="title"]):not(:has([data-m="media"])):not([data-after]),
+.cm.go .view section[id$="hero"] > p[data-m="title"]:not(.sp),
+.cm.go .view section[id$="hero"] > div[data-m="title"] > p:not(.sp),
+.cm.go-c .view section[id$="hero"] > [data-after]{opacity:1;transform:none;transition:opacity .8s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}
+.cm.go-c .view section[id$="hero"] > :has([data-m="media"]){clip-path:inset(0 0 0 0);transition:clip-path 1.2s var(--ease) var(--d,0ms)}
+.cm.go-c .view section[id$="hero"] [data-m="media"]{transform:none;transition:transform 1.6s var(--ease) var(--d,0ms)}
+.cm .sp .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.cm .sp .ln>span{display:block;transform:translateY(105%)}
+.cm.go .sp .ln>span{transform:none;transition:transform 1s var(--ease) var(--d,0ms)}
+/* arriving through the page transition the cover is already there: it grew out of the film that was clicked */
+.cm.hero-in .view section[id$="hero"] > :has([data-m="media"]){clip-path:none;transition:none}
+.cm.hero-in .view section[id$="hero"] [data-m="media"]{transform:none;transition:none}
+.cm-blade{position:absolute;left:0;right:0;top:0;height:2px;margin-top:-1px;z-index:5;background:#fbf7f4;opacity:0;pointer-events:none;
+  box-shadow:0 0 14px 2px rgba(251,247,244,.6),0 0 40px 6px rgba(251,247,244,.25)}
+
+/* 2 · a chapter opens: its number, title and line rise in a 80 ms cascade, once. Only the opener moves; the chapter's
+   cards, numbers and pictures stay still (no fade-in on every block) */
+.cm [data-m="head"] > *{opacity:0;transform:translateY(10px)}
+.cm [data-m="head"].in > *{opacity:1;transform:none;transition:opacity .6s var(--ease) calc(var(--i,0) * 80ms),transform .7s var(--ease) calc(var(--i,0) * 80ms)}
+
+/* 3 · the case menu: an ink line slides to the current chapter (desktop row and the phone strip) */
+.cm-ind{position:absolute;left:0;top:0;height:2px;border-radius:2px;background:#232323;pointer-events:none;opacity:0;
+  transition:transform .5s var(--ease),width .5s var(--ease),opacity .3s var(--ease)}
+.cm-ind.on{opacity:1}
+.cm-ind.now{transition:opacity .3s var(--ease)}
+.cm .mnav-link[aria-current="true"]{border-bottom-color:transparent}
+
+/* 4 · the hover layer: zoomable pictures zoom inside their rounded frame, project cards lift and their film zooms,
+   the contact buttons step and press */
+.cm .view img[data-zoom]{transition:transform .6s var(--ease)}
+.cm .view img[data-zoom]:hover{transform:scale(1.025)}
+.cm .view section[id$="ver-mais"] a.lnk{transition:transform .45s var(--ease),opacity .2s}
+.cm .view section[id$="ver-mais"] a.lnk:hover{opacity:1;transform:translateY(-2px)}
+.cm .view section[id$="ver-mais"] a.lnk video{transition:transform .8s var(--ease)}
+.cm .view section[id$="ver-mais"] a.lnk:hover video{transform:scale(1.03)}
+.cm .view section[id$="contato"] :is(.btn,a.lnk){transition:transform .25s var(--ease),box-shadow .25s var(--ease),opacity .2s}
+.cm .view section[id$="contato"] :is(.btn,a.lnk):hover{opacity:1;transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(0,0,0,.7)}
+.cm .view section[id$="contato"] :is(.btn,a.lnk):active{transform:translateY(0) scale(.98);box-shadow:none;transition-duration:.08s}
+@media (hover:none){.cm .view img[data-zoom]:hover,.cm .view section[id$="ver-mais"] a.lnk:hover,.cm .view section[id$="ver-mais"] a.lnk:hover video{transform:none}}
+
+/* 5 · the closing line lights up word by word, as on the Home (the words are aria-hidden; a hidden copy is read) */
+.cm .cl-line .w{color:#9a9088;transition:color .25s var(--ease)}
+.cm .cl-line .w.on{color:var(--lit,#fbf7f4)}
+.cm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media print{
+  .cm .view section[id$="hero"] *,.cm [data-m="head"] > *,.cm .sp .ln>span{opacity:1!important;transform:none!important;clip-path:none!important}
+  .cm .cl-line .w{color:inherit}
+}

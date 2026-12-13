@@ -61,36 +61,58 @@ also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
 - Metadata "solo" always carries the real collaboration context (CT: aligned with sales, marketing and technology; JOVI: built on
   the design team's rules; ThumbDrop: being validated with marketing, sales and video; Hub: handed to the team that publishes).
 - JOVI case says JOVI is a smartphone brand. Branding EN uses US spelling and "The breaking-news palette" (PT "Paleta de notícia urgente").
-- `build.py` writes `site/sitemap.xml` (EN + PT with hreflang) and `site/robots.txt`. Reveal on scroll (14 px, 480 ms, 60 ms stagger,
-  once, off with reduced motion, hero immediate); case pages: 2 px reading progress, scrollspy, 65ch paragraphs, accessible lightbox
+- `build.py` writes `site/sitemap.xml` (EN + PT with hreflang) and `site/robots.txt`. The old Home reveal on scroll is gone (v6 strips
+  `.reveal`; see the v6 section); case pages: 2 px reading progress, scrollspy, 65ch paragraphs, accessible lightbox
   (focus moves in, Tab trapped, Esc closes, focus returns).
 - QA script pattern (Playwright, 1440/1280/390, EN+PT): overflow, text ≥ 12 px, logos not clipped or squashed, links and anchors,
   EN/PT switch, resume language, LinkedIn, button contrast, reduced motion, lightbox.
 
-## TASTE test versions of the Home (Dec 2026, awaiting Erick)
-- No visible "Selected work" label or rule on any Home (Erick, Dec 2026: redundant; the cases start right under the brand band).
+## The official Home is v6 (Dec 2026, approved: "Incrível, gostei muito")
+- No visible "Selected work" label or rule on the Home (Erick, Dec 2026: redundant; the cases start right under the brand band).
   The h2 stays for screen readers (visually hidden) and `#work` stays the anchor.
-- Erick (Dec 2026): the **v2 hero is approved ("perfeita")**; he liked the v4 index and the big v2 films. **`v6` = v2 hero + the
-  "case theatre"** (plan and research in `build/v2/PLANO-v6.md`, `v6.css` + `v6.js`): the work section pins (native scroll, no
-  scroll-jacking); the first film opens at full content width and steps aside while the index comes in; the index is a fixed
-  table (number, title, result, discipline) as tall as the film and never grows (the first version opened the active row and
-  spilled into the Playground: don't bring that back); the active case's facts (01 / 05, summary, result + caption, tags,
-  "View case study →") sit under the film; chapter change = clip-path curtain with a cream light blade, outgoing film recedes 5%
-  and darkens; a knob on the rail rides to the active row; pointer or keyboard focus on a row previews its film and facts; the whole
-  row opens the case; only the visible film plays. Mounts at >= 1024 x 620 only when the measured layout fits (short screens such
-  as 1366 x 657 get compact facts: summary + result); otherwise, and with reduced motion, the v2 chapters. v6 drops the
-  picture-develops moment (two moments: theatre + closing line).
-- Five test pages (`TEST_VARIANTS` in build.py, `home_body(..., variant=)`, layers in `build/v2/`): `v2` = the approved TASTE base;
-  `v3` bold (dark first screen, poster-size name, surname in warm grey, big outlined case index, larger About/close);
-  `v4` new path (statement-led hero with the name as a wordmark and the photo left; Work as an index of rows with one sticky
-  preview pane that plays the case under the pointer/focus/reading line, `v4.js`, desktop only); `v5` senior refinements
-  (Available for work above the name, each case whole in one screen as film 7 cols + facts 5 cols, tags on one line, nav scrollspy).
-- `v2.html` / `pt/v2.html`: same copy, structure and colours as the Home, new UI layer from the tasteskill 2.5.1 rules
-  (skill "design-taste-frontend"; only its SKILL.md was synced, so its kit scripts/gate never ran; QA is ours).
-  `home_body(..., v2=True)` + `build/v2/v2.css`, `v2.js` (copied to `site/assets/`); noindex, not in the sitemap.
-  Kind = service: first screen = hero + brand band alone, hero enters once on load, no scroll reveals, each case a chapter
-  with the cover film at full content width, hover layer (underlines draw, buttons step/press, case media lift + zoom),
-  two moments: picture-develops (About photos) and word-highlight (closing line). The official Home is untouched.
+- `index.html` / `pt/index.html` = **v6** = the TASTE hero (v2, "perfeita") + the "case theatre". `home_body(lang, prefix, icons,
+  page_url, cv_url)` always writes it (no `variant` any more); `build.py` adds `data-type="service"`, the page-type/site-kind metas,
+  `body.v2.v6` and links `build/v2/v2.css`, `v2.js`, `v6.css`, `v6.js` (copied to `site/assets/`). Plan and research:
+  `build/v2/PLANO-v6.md`. The test pages v2-v5 and `v3.css`, `v4.css/js`, `v5.css/js` were removed (Erick: "não precisa gerar mais
+  nenhuma outra versão"); if old `v2.html`…`v6.html` were uploaded to Hostinger they can be deleted there.
+- TASTE layer (tasteskill 2.5.1, skill "design-taste-frontend"; only its SKILL.md is synced, so its kit scripts/gate never ran; QA
+  is ours): kind = service; first screen = hero + brand band alone; hero enters once on load; no scroll reveals; hover layer
+  (underlines draw, buttons step/press, case media lift + zoom); moments: the theatre + word-highlight on the closing line.
+- Case theatre (`v6.css` + `v6.js`): the work section pins (native scroll, no scroll-jacking); the first film opens at full content
+  width and steps aside while the index comes in; the index is a fixed table (number, title, result, discipline) as tall as the film
+  and never grows (the first version opened the active row and spilled into the Playground: don't bring that back); the active
+  case's facts (01 / 05, summary, result + caption, tags, "View case study →") sit under the film; chapter change = clip-path curtain
+  with a cream light blade, outgoing film recedes 5% and darkens; a knob on the rail rides to the active row; pointer or keyboard
+  focus on a row previews its film and facts; the whole row opens the case; only the visible film plays. Mounts at >= 1024 x 620
+  only when the measured layout fits (short screens such as 1366 x 657 get compact facts: summary + result); otherwise, and with
+  reduced motion, the v2 chapters. The case focus ring shows for keyboard focus only (`.case:has(.case-link:focus-visible)`).
+
+## Case pages: the fluidity layer (Dec 2026)
+Erick asked for the Home's fluidity (the text "pulozinho" of the theatre) inside the cases, "no que faz sentido". Plan and audit:
+`build/v2/PLANO-cases.md`; code `build/v2/case.css` + `case.js` (linked on case pages only) plus shared parts in `build.py`.
+- Renderer marks (case pages only): `data-m="head"` on each Figma `cabeçalho` (chapter opener: number, title, line), chapter title
+  `role="heading" aria-level="2"`, hero title `role="heading" aria-level="1" data-m="title"`, `data-m="media"` on picture/video wrappers.
+- Head script (`HEAD_JS` in build.py): `html.cm` only on case pages with motion allowed, removed after 2.5 s if `case.js` never ran
+  (`window.__cm`); without JS, with reduced motion and in print everything is simply there.
+- Cover, once on load: label → title lines rise out of a mask (split by measured lines, original markup put back after 1.7 s) →
+  the cover opens with the clip-path curtain + cream light blade (its own clock: 240 ms after the words or when the picture is
+  decoded, max 900 ms; the visible hero img is switched to eager/high priority because the curtain's clip stopped the lazy loader)
+  → what sits under the cover follows it.
+- Chapter openers (`[data-m=head]`) rise 10 px in an 80 ms cascade, once, when they reach 90% of the screen. Only the opener moves:
+  cards, numbers and pictures stay still (TASTE: no fade-in on every block).
+- Menus: an ink line slides to the current chapter (desktop: hosted on the top bar, because some cases' link row clips; phone: inside
+  the strip so it scrolls with it).
+- Hover: zoomable pictures 1.025 inside their 12 px frame, "Outros projetos" cards lift 2 px and their film zooms 1.03, contact
+  buttons step and press. Closing line lights word by word (largest line in `#contato`; words aria-hidden + a hidden full copy).
+- Lightbox (desktop, with `cm`): the picture grows out of its exact crop and rounded frame into the lightbox (WAAPI transform +
+  clip-path) and flies back on close; phone keeps the scrollable lightbox.
+- Page to page (BASE_CSS + SITE_JS `pageswap` + HEAD_JS `pagereveal`, Chrome/Edge/Safari with cross-document view transitions; off
+  with reduced motion): old page steps out, the new one rises 10 px, the desktop top bar stays (`site-nav`); a clicked case film (Home
+  theatre stage, Home chapter media, or an "Outros projetos" card) is named `case-hero` and grows into the case cover (target path
+  passed in `sessionStorage` `vt-hero`). `html{scrollbar-gutter:stable}` keeps the page still when the lightbox locks scroll.
+- QA (Dec 2026): 5 cases × EN/PT × 1440/1280/1024/390/360 + reduced motion: no overflow, nothing left hidden after a full scroll, menu
+  line aligned and not clipped, 0 console errors; known and older than this layer: between 1024 and 1399 px the zoomed desktop
+  layout renders some 12 px labels below 12 px (zoom 0.73-0.99).
 
 ## Site v5 (Dec 2026)
 - (Home order of v5 superseded by the 2027 upgrade above.)

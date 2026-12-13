@@ -39,16 +39,54 @@
       rv.forEach(function(el){ro.observe(el)})}
   }
 
-  // image lightbox (case pages)
+  // image lightbox (case pages). On desktop, with the case motion layer on, the picture grows out of its place in
+  // the page (its exact crop and rounded frame) into the lightbox, and flies back when it closes.
   var lb=document.querySelector('.lb');
   var zooms=[].slice.call(document.querySelectorAll('img[data-zoom]'));
   if(lb&&zooms.length){
-    var big=lb.querySelector('img'),x=lb.querySelector('.lb-x'),last=null;
-    function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;lb.hidden=false;
+    var big=lb.querySelector('img'),x=lb.querySelector('.lb-x'),last=null,EZ='cubic-bezier(.22,1,.36,1)';
+    function canFly(){return root.classList.contains('cm')&&innerWidth>=1024&&!still&&!!big.animate}
+    function frameOf(img){var a=img.parentElement;
+      while(a&&a!==document.body){if(getComputedStyle(a).overflow!=='visible')break;a=a.parentElement}
+      if(!a||a===document.body)a=img;
+      var r=a.getBoundingClientRect(),k=a.offsetWidth?r.width/a.offsetWidth:1;
+      return {r:r,rad:(parseFloat(getComputedStyle(a).borderTopLeftRadius)||0)*k}}
+    function pose(img){ // transform and clip that lay the big picture exactly over the thumbnail as it is drawn
+      var B=big.getBoundingClientRect(),f=frameOf(img),T=f.r,ir=img.getBoundingClientRect();
+      var nw=img.naturalWidth||B.width,nh=img.naturalHeight||B.height,fit=getComputedStyle(img).objectFit;
+      var sc=fit==='contain'?Math.min(ir.width/nw,ir.height/nh):fit==='cover'?Math.max(ir.width/nw,ir.height/nh):0;
+      var F=sc?{x:ir.left+(ir.width-nw*sc)/2,y:ir.top+(ir.height-nh*sc)/2,w:nw*sc,h:nh*sc}:{x:ir.left,y:ir.top,w:ir.width,h:ir.height};
+      var s=F.w/B.width,sy=F.h/B.height;
+      var c=[Math.max(0,(T.top-F.y)/sy),Math.max(0,(F.x+F.w-T.right)/s),Math.max(0,(F.y+F.h-T.bottom)/sy),Math.max(0,(T.left-F.x)/s)];
+      return {t:'translate('+(F.x-B.left)+'px,'+(F.y-B.top)+'px) scale('+s+','+sy+')',
+        c:'inset('+c.map(function(v){return v.toFixed(2)+'px'}).join(' ')+' round '+(f.rad/s).toFixed(2)+'px)'}}
+    var FULL='inset(0px 0px 0px 0px round 12px)';
+    function stop(){[big,lb,x].forEach(function(el){el.getAnimations&&el.getAnimations().forEach(function(a){a.cancel()})});
+      zooms.forEach(function(z){z.style.visibility=''})}
+    function shut(){stop();lb.classList.remove('on','flip');document.body.classList.remove('lb-open');lb.hidden=true;big.removeAttribute('src');
+      big.style.transformOrigin='';last&&last.focus({preventScroll:true})}
+    function open(img){stop();last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;lb.hidden=false;
       document.body.classList.add('lb-open');
+      if(canFly()&&img.complete&&big.complete&&big.naturalWidth){
+        lb.classList.add('flip','on');x.focus({preventScroll:true});
+        var p=pose(img);img.style.visibility='hidden';big.style.transformOrigin='0 0';
+        var a=big.animate([{transform:p.t,clipPath:p.c},{transform:'none',clipPath:FULL}],{duration:620,easing:EZ});
+        lb.animate([{backgroundColor:'rgba(35,35,35,0)'},{backgroundColor:'rgba(35,35,35,.92)'}],{duration:460,easing:'ease-out'});
+        x.animate([{opacity:0},{opacity:1}],{duration:260,delay:300,fill:'backwards'});
+        a.onfinish=function(){img.style.visibility=''};
+        return}
       requestAnimationFrame(function(){lb.classList.add('on');x.focus()});
       function center(){lb.scrollLeft=Math.max(0,(lb.scrollWidth-lb.clientWidth)/2)}big.complete?center():big.onload=center}
-    function close(){lb.classList.remove('on');document.body.classList.remove('lb-open');
+    function close(){
+      if(lb.classList.contains('flip')&&last&&canFly()){var r=frameOf(last).r;
+        if(r.bottom>0&&r.top<innerHeight&&r.width>0){stop();
+          var p=pose(last);last.style.visibility='hidden';
+          var a=big.animate([{transform:'none',clipPath:FULL},{transform:p.t,clipPath:p.c}],{duration:480,easing:EZ,fill:'forwards'});
+          lb.animate([{backgroundColor:'rgba(35,35,35,.92)'},{backgroundColor:'rgba(35,35,35,0)'}],{duration:420,easing:'ease-in',fill:'forwards'});
+          x.animate([{opacity:1},{opacity:0}],{duration:140,fill:'forwards'});
+          a.onfinish=shut;return}}
+      if(lb.classList.contains('flip')){shut();return}
+      lb.classList.remove('on');document.body.classList.remove('lb-open');
       setTimeout(function(){lb.hidden=true;big.removeAttribute('src')},250);last&&last.focus()}
     zooms.forEach(function(img){img.setAttribute('tabindex','0');img.setAttribute('role','button');img.setAttribute('aria-haspopup','dialog');
       img.addEventListener('click',function(){open(img)});
@@ -57,6 +95,29 @@
     document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();
       else if(e.key==='Tab'){e.preventDefault();x.focus()}});
   }
+
+  // page to page: when a case film is clicked (Home theatre or chapters, or a project card on a case page), that film
+  // takes the shared name so the browser grows it into the next page's cover; the head script names the cover there
+  var lastA=null;
+  document.addEventListener('click',function(e){lastA=e.target.closest?e.target.closest('a[href]'):null},true);
+  var named=null;
+  function unname(){if(named){named.style.viewTransitionName='';named=null}}
+  addEventListener('pageswap',function(e){
+    unname();
+    if(!e.viewTransition||!e.activation||!e.activation.entry)return;
+    var to=new URL(e.activation.entry.url),el=null;
+    if(lastA&&to.origin===location.origin&&lastA.href.split('#')[0]===to.href.split('#')[0]&&/\.html$/.test(to.pathname)){
+      var th=lastA.closest('.work')&&document.querySelector('.work.th .th-stage');
+      if(th)el=th;
+      else if(lastA.closest('.case'))el=lastA.closest('.case').querySelector('.case-media');
+      else if(lastA.closest('section[id$="ver-mais"]')){var m=lastA.querySelector('[data-m="media"]');
+        while(m&&m!==lastA&&getComputedStyle(m).overflow==='visible')m=m.parentElement;el=m!==lastA?m:null}
+    }
+    if(el&&!el.getBoundingClientRect().width)el=null;
+    try{if(el)sessionStorage.setItem('vt-hero',to.pathname);else sessionStorage.removeItem('vt-hero')}catch(x){}
+    if(el){named=el;el.style.viewTransitionName='case-hero'}
+  });
+  addEventListener('pageshow',function(e){if(e.persisted)unname()});
 
   // current section in the menus (desktop row and mobile strip)
   var links=[].slice.call(document.querySelectorAll('.menu-link,.mnav-link,.hnav-l[href^="#"]'));

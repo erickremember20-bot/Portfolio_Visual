@@ -96,6 +96,27 @@ body.lb-open{overflow:hidden}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .rprog{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;background:#675d54;transform-origin:0 50%;transform:scaleX(var(--p,0));pointer-events:none}
 @media (max-width:1023.98px){.rprog{display:none}}
+html{scrollbar-gutter:stable}
+.lb.flip,.lb.flip.on{transition:none}
+.lb.flip img,.lb.flip.on img{transition:none;transform:none}
+/* page to page (same-origin, browsers with cross-document view transitions; off with reduced motion): the old page
+   steps out, the new one rises 10 px; the top bar stays put; a clicked case film grows into the case cover */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+::view-transition-old(root){animation:vt-out .2s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .55s cubic-bezier(.22,1,.36,1) .05s both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+@media (min-width:1024px){.hnav,.view-d header.topbar{view-transition-name:site-nav}}
+::view-transition-group(site-nav){animation-duration:.45s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(site-nav){animation:vt-out .2s both}
+::view-transition-new(site-nav){animation:vt-fade .35s .1s both}
+@keyframes vt-fade{from{opacity:0}}
+@media (min-width:1024px){.vt-hero .view-d section[id$="hero"] > :has([data-m="media"]){view-transition-name:case-hero}}
+@media (max-width:1023.98px){.vt-hero .view-m section[id$="hero"] > :has([data-m="media"]){view-transition-name:case-hero}}
+::view-transition-group(case-hero){animation-duration:.7s;animation-timing-function:cubic-bezier(.22,1,.36,1);z-index:2}
+::view-transition-image-pair(case-hero){overflow:clip;border-radius:12px}
+::view-transition-old(case-hero),::view-transition-new(case-hero){height:100%;object-fit:cover;animation-duration:.7s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 
 .c002e48{aspect-ratio:1920/1080;position:relative;flex-shrink:0;width:100%}
 .c006494{position:relative;align-self:stretch;flex-shrink:0;width:max-content;min-width:54px;white-space:nowrap}
@@ -516,7 +537,7 @@ body.lb-open{overflow:hidden}
 .case{position:relative;border-bottom:1px solid rgba(208,205,202,.55)}
 .case-link::after{content:"";position:absolute;inset:0;z-index:1}
 .case-link:focus-visible{outline:none}
-.case:focus-within{outline:2px solid #232323;outline-offset:4px;border-radius:6px}
+.case:has(.case-link:focus-visible){outline:2px solid #232323;outline-offset:4px;border-radius:6px}
 .case-a{display:flex;gap:48px;padding:40px 0;color:#232323}
 .case-txt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:24px}
 .case-top{display:flex;flex-direction:column;gap:10px;max-width:470px}

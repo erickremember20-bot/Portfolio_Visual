@@ -242,9 +242,9 @@ def _icon(svg):
     return '<span class="i24" aria-hidden="true">%s</span>' % svg
 
 
-def home_body(lang, prefix, icons, page_url, cv_url, variant=None):
-    """variant 'v2'..'v5': TASTE test versions (<variant>.html): same copy and colours, new UI layers (assets/<variant>.css/js)."""
-    v2 = bool(variant)
+def home_body(lang, prefix, icons, page_url, cv_url):
+    """The official Home (v6, Dec 2026): the TASTE layer of v2 (build/v2/v2.css, v2.js: hero entrance, hover layer, closing
+    line) + the case theatre (build/v2/v6.css, v6.js; plan in build/v2/PLANO-v6.md). No scroll reveals."""
     c = COPY[lang]
     L = lambda s: E(s, quote=False)
     vid = lambda name: (prefix + 'video/capas/' + name + ('-en' if lang == 'en' and os.path.exists(
@@ -257,8 +257,6 @@ def home_body(lang, prefix, icons, page_url, cv_url, variant=None):
     links = ''.join('<a href="%s" class="hnav-l">%s</a>' % (h, L(t)) for t, h in c['nav'])
     links += '<a href="%s" class="hnav-l" target="_blank" rel="noopener">%s</a>' % (E(cv_url), L(c['nav_cv']))
     en, pt = page_url('home', 'en'), page_url('home', 'pt')
-    if v2:
-        en, pt = prefix + variant + '.html', prefix + 'pt/' + variant + '.html'
     lang_sel = ('<div class="langsel hlang" role="group" aria-label="Language">'
                 '<a href="%s" hreflang="en" lang="en" class="lang%s"%s>EN</a>'
                 '<a href="%s" hreflang="pt-BR" lang="pt-BR" class="lang%s"%s>PT</a></div>') % (
@@ -272,8 +270,7 @@ def home_body(lang, prefix, icons, page_url, cv_url, variant=None):
 
     # -- hero (no reveal: visible at first paint)
     out.append('<main class="home" id="top">')
-    if v2:
-        out.append('<div class="first">')
+    out.append('<div class="first">')  # first screen = hero + brand band, alone
     out.append(
         '<section class="hero wrap rule">'
         '<div class="hero-l">'
@@ -293,9 +290,8 @@ def home_body(lang, prefix, icons, page_url, cv_url, variant=None):
         'fetchpriority="high" decoding="async"></div>'
         '<p class="hero-bio">%(bio)s</p>'
         '</div></section>' % dict(
-            name=('<h1 class="hero-name"><span class="ln"><span>ERICK</span></span> <span class="ln"><span>TEIXEIRA</span></span></h1>'
-                  if v2 else '<h1 class="hero-name">ERICK<br>TEIXEIRA</h1>'),
-            avail=('<p class="hero-avail"><span class="avail-dot" aria-hidden="true"></span>%s</p>' % L(c['avail'])) if variant == 'v5' else '',
+            name='<h1 class="hero-name"><span class="ln"><span>ERICK</span></span> <span class="ln"><span>TEIXEIRA</span></span></h1>',
+            avail='',
             role=L(c['role']), rolex=L(c['role_x']), sub=L(c['sub']), trophy=ic_trophy, at=L(c['award_t']),
             **{'as': L(c['award_s'])}, cw=L(c['cta_work']), cv=E(cv_url), ccv=L(c['cta_cv']), cl=E(c['copy_label']),
             icopy=ic_copy, ipin=ic_pin, loc=L(c['loc']), p=prefix, alt=E(c['photo_alt']), bio=L(c['bio'])))
@@ -309,8 +305,7 @@ def home_body(lang, prefix, icons, page_url, cv_url, variant=None):
                      'loading="lazy" decoding="async"></li>' % (w, h, prefix, key, ext, E(name), w, h))
     out.append('<section class="brands wrap" aria-labelledby="brands-t"><h2 class="kicker" id="brands-t">%s</h2>'
                '<ul class="brands-row">%s</ul></section>' % (L(c['brands']), ''.join(items)))
-    if v2:  # first screen = hero + brand band, alone
-        out.append('</div>')
+    out.append('</div>')
 
     # -- work
     rows = []
@@ -331,7 +326,7 @@ def home_body(lang, prefix, icons, page_url, cv_url, variant=None):
                 small, page_url(key), title, L(d), L(n), L(cap),
                 ''.join('<li>%s</li>' % L(x) for x in tags), v, v))
     out.append('<section class="work wrap" id="work" aria-labelledby="work-t"%s><h2 class="kicker work-k" id="work-t">%s</h2>%s</section>'
-               % (' data-view="%s"' % E(c['view_case']) if variant == 'v6' else '', L(c['work']), ''.join(rows)))
+               % (' data-view="%s"' % E(c['view_case']), L(c['work']), ''.join(rows)))
 
     # -- playground (5 pieces: a wide first tile + a 2x2 grid, no holes)
     tiles = []
@@ -371,10 +366,8 @@ def home_body(lang, prefix, icons, page_url, cv_url, variant=None):
                '</div></footer></main>' % (
                    L(c['avail']), L(c['contact_t']), L(c['contact_s']), ic_copy, L(c['copy']), E(cv_url),
                    ic_cv, L(c['cv']), ic_in, L(c['copyright'])))
-    html_ = ''.join(out)
-    if v2:  # no scroll reveals in v2 (TASTE: nothing fades in on scroll; the hero enters once, two dealt moments)
-        html_ = html_.replace(' reveal', '').replace('class="reveal"', '')
-    return html_
+    # no scroll reveals (TASTE: nothing fades in on scroll; the hero enters once, two dealt moments)
+    return ''.join(out).replace(' reveal', '').replace('class="reveal"', '')
 
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site')
@@ -442,7 +435,7 @@ HOME_CSS = r"""
 .case{position:relative;border-bottom:1px solid rgba(208,205,202,.55)}
 .case-link::after{content:"";position:absolute;inset:0;z-index:1}
 .case-link:focus-visible{outline:none}
-.case:focus-within{outline:2px solid #232323;outline-offset:4px;border-radius:6px}
+.case:has(.case-link:focus-visible){outline:2px solid #232323;outline-offset:4px;border-radius:6px}
 .case-a{display:flex;gap:48px;padding:40px 0;color:#232323}
 .case-txt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:24px}
 .case-top{display:flex;flex-direction:column;gap:10px;max-width:470px}

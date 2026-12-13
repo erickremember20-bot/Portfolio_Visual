@@ -627,6 +627,20 @@ class Renderer:
         extra_decl, extra_cls, attrs = [], [], ''
         out_tag = 'div' if tag not in ('p', 'span', 'a') else tag
 
+        # case pages: structure for screen readers and hooks for the motion layer (build/v2/case.css + case.js,
+        # plan build/v2/PLANO-cases.md). Chapter header -> data-m="head"; its title -> heading level 2; the hero title
+        # (desktop: a box of lines, mobile: one line) -> heading level 1.
+        if self.page != 'home' and not root:
+            par = self.parent.get(el)
+            pname = base_name(par) if par is not None else ''
+            dark_title = 'text-[#232323]' in cls and 'uppercase' not in cls
+            if name == 'cabeçalho':
+                attrs += ' data-m="head"'
+            elif tag == 'p' and pname == 'cabeçalho' and dark_title:
+                attrs += ' role="heading" aria-level="2"'
+            elif pname == 'Hero' and dark_title and (tag == 'p' or (len(el) and all(c.tag == 'p' for c in el))):
+                attrs += ' role="heading" aria-level="1" data-m="title"'
+
         if root:
             extra_cls.append('frame')
             return '<main%s>%s</main>' % (self.attrs(el, extra_cls=extra_cls), self.children(el))
@@ -655,22 +669,22 @@ class Renderer:
             vid = os.path.splitext(IMAGES[bname].replace('img/', 'video/', 1))[0]
             if os.path.exists(os.path.join(OUT, vid + '.mp4')):
                 v = self.localized(vid, '.mp4')
-                return ('<div%s%s><video class="fill" muted loop playsinline autoplay preload="none" '
+                return ('<div%s%s data-m="media"><video class="fill" muted loop playsinline autoplay preload="none" '
                         'data-src="%s.mp4" poster="%s.jpg" aria-label="%s"></video></div>') % (
                     self.attrs(el), attrs, self.url(v), self.url(v), html.escape(self.alt_for(el)))
             alt = self.alt_for(el)
             src = self.localized(IMAGES[bname])
             zoom = ' data-zoom' if self.page != 'home' else ''
             badge = ZOOM_BADGE if zoom else ''
-            return '<div%s%s><img src="%s" alt="%s" loading="lazy" decoding="async" class="fill"%s>%s</div>' % (
+            return '<div%s%s data-m="media"><img src="%s" alt="%s" loading="lazy" decoding="async" class="fill"%s>%s</div>' % (
                 self.attrs(el), attrs, self.url(src), html.escape(alt), zoom, badge)
         if bname in VIDEOS and len(el) == 0:
             v = self.localized(VIDEOS[bname], '.mp4')
             if not os.path.exists(os.path.join(OUT, v + '.mp4')):
                 # no video uploaded yet: show the still frame from Figma
-                return '<div%s%s><img src="%s.jpg" alt="" loading="lazy" decoding="async" class="fill"></div>' % (
+                return '<div%s%s data-m="media"><img src="%s.jpg" alt="" loading="lazy" decoding="async" class="fill"></div>' % (
                     self.attrs(el), attrs, self.url(v))
-            return ('<div%s%s><video class="fill" muted loop playsinline autoplay preload="none" '
+            return ('<div%s%s data-m="media"><video class="fill" muted loop playsinline autoplay preload="none" '
                     'data-src="%s.mp4" poster="%s.jpg" aria-hidden="true"></video></div>') % (
                 self.attrs(el), attrs, self.url(v), self.url(v))
 
@@ -679,7 +693,7 @@ class Renderer:
             v = 'video/thumbdrop/video-v1' if name.startswith('[vídeo] A') else 'video/thumbdrop/video-v2'
             cls = el.get('class').replace('bg-[#d0cdca]', 'bg-[#675d54]')
             el.set('class', cls)
-            return ('<div%s%s><video class="fill" muted loop playsinline autoplay preload="none" '
+            return ('<div%s%s data-m="media"><video class="fill" muted loop playsinline autoplay preload="none" '
                     'data-src="%s.mp4" poster="%s.jpg" aria-hidden="true"></video></div>') % (
                 self.attrs(el, extra_decl=[('aspect-ratio', '568 / 320'), ('height', 'auto')]), attrs, self.url(v), self.url(v))
 
@@ -878,6 +892,27 @@ body.lb-open{overflow:hidden}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%%,0)}
 .rprog{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;background:#675d54;transform-origin:0 50%%;transform:scaleX(var(--p,0));pointer-events:none}
 @media (max-width:1023.98px){.rprog{display:none}}
+html{scrollbar-gutter:stable}
+.lb.flip,.lb.flip.on{transition:none}
+.lb.flip img,.lb.flip.on img{transition:none;transform:none}
+/* page to page (same-origin, browsers with cross-document view transitions; off with reduced motion): the old page
+   steps out, the new one rises 10 px; the top bar stays put; a clicked case film grows into the case cover */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+::view-transition-old(root){animation:vt-out .2s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .55s cubic-bezier(.22,1,.36,1) .05s both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+@media (min-width:1024px){.hnav,.view-d header.topbar{view-transition-name:site-nav}}
+::view-transition-group(site-nav){animation-duration:.45s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(site-nav){animation:vt-out .2s both}
+::view-transition-new(site-nav){animation:vt-fade .35s .1s both}
+@keyframes vt-fade{from{opacity:0}}
+@media (min-width:1024px){.vt-hero .view-d section[id$="hero"] > :has([data-m="media"]){view-transition-name:case-hero}}
+@media (max-width:1023.98px){.vt-hero .view-m section[id$="hero"] > :has([data-m="media"]){view-transition-name:case-hero}}
+::view-transition-group(case-hero){animation-duration:.7s;animation-timing-function:cubic-bezier(.22,1,.36,1);z-index:2}
+::view-transition-image-pair(case-hero){overflow:clip;border-radius:12px}
+::view-transition-old(case-hero),::view-transition-new(case-hero){height:100%%;object-fit:cover;animation-duration:.7s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 """
 
 
@@ -934,16 +969,54 @@ SITE_JS = r"""
       rv.forEach(function(el){ro.observe(el)})}
   }
 
-  // image lightbox (case pages)
+  // image lightbox (case pages). On desktop, with the case motion layer on, the picture grows out of its place in
+  // the page (its exact crop and rounded frame) into the lightbox, and flies back when it closes.
   var lb=document.querySelector('.lb');
   var zooms=[].slice.call(document.querySelectorAll('img[data-zoom]'));
   if(lb&&zooms.length){
-    var big=lb.querySelector('img'),x=lb.querySelector('.lb-x'),last=null;
-    function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;lb.hidden=false;
+    var big=lb.querySelector('img'),x=lb.querySelector('.lb-x'),last=null,EZ='cubic-bezier(.22,1,.36,1)';
+    function canFly(){return root.classList.contains('cm')&&innerWidth>=1024&&!still&&!!big.animate}
+    function frameOf(img){var a=img.parentElement;
+      while(a&&a!==document.body){if(getComputedStyle(a).overflow!=='visible')break;a=a.parentElement}
+      if(!a||a===document.body)a=img;
+      var r=a.getBoundingClientRect(),k=a.offsetWidth?r.width/a.offsetWidth:1;
+      return {r:r,rad:(parseFloat(getComputedStyle(a).borderTopLeftRadius)||0)*k}}
+    function pose(img){ // transform and clip that lay the big picture exactly over the thumbnail as it is drawn
+      var B=big.getBoundingClientRect(),f=frameOf(img),T=f.r,ir=img.getBoundingClientRect();
+      var nw=img.naturalWidth||B.width,nh=img.naturalHeight||B.height,fit=getComputedStyle(img).objectFit;
+      var sc=fit==='contain'?Math.min(ir.width/nw,ir.height/nh):fit==='cover'?Math.max(ir.width/nw,ir.height/nh):0;
+      var F=sc?{x:ir.left+(ir.width-nw*sc)/2,y:ir.top+(ir.height-nh*sc)/2,w:nw*sc,h:nh*sc}:{x:ir.left,y:ir.top,w:ir.width,h:ir.height};
+      var s=F.w/B.width,sy=F.h/B.height;
+      var c=[Math.max(0,(T.top-F.y)/sy),Math.max(0,(F.x+F.w-T.right)/s),Math.max(0,(F.y+F.h-T.bottom)/sy),Math.max(0,(T.left-F.x)/s)];
+      return {t:'translate('+(F.x-B.left)+'px,'+(F.y-B.top)+'px) scale('+s+','+sy+')',
+        c:'inset('+c.map(function(v){return v.toFixed(2)+'px'}).join(' ')+' round '+(f.rad/s).toFixed(2)+'px)'}}
+    var FULL='inset(0px 0px 0px 0px round 12px)';
+    function stop(){[big,lb,x].forEach(function(el){el.getAnimations&&el.getAnimations().forEach(function(a){a.cancel()})});
+      zooms.forEach(function(z){z.style.visibility=''})}
+    function shut(){stop();lb.classList.remove('on','flip');document.body.classList.remove('lb-open');lb.hidden=true;big.removeAttribute('src');
+      big.style.transformOrigin='';last&&last.focus({preventScroll:true})}
+    function open(img){stop();last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;lb.hidden=false;
       document.body.classList.add('lb-open');
+      if(canFly()&&img.complete&&big.complete&&big.naturalWidth){
+        lb.classList.add('flip','on');x.focus({preventScroll:true});
+        var p=pose(img);img.style.visibility='hidden';big.style.transformOrigin='0 0';
+        var a=big.animate([{transform:p.t,clipPath:p.c},{transform:'none',clipPath:FULL}],{duration:620,easing:EZ});
+        lb.animate([{backgroundColor:'rgba(35,35,35,0)'},{backgroundColor:'rgba(35,35,35,.92)'}],{duration:460,easing:'ease-out'});
+        x.animate([{opacity:0},{opacity:1}],{duration:260,delay:300,fill:'backwards'});
+        a.onfinish=function(){img.style.visibility=''};
+        return}
       requestAnimationFrame(function(){lb.classList.add('on');x.focus()});
       function center(){lb.scrollLeft=Math.max(0,(lb.scrollWidth-lb.clientWidth)/2)}big.complete?center():big.onload=center}
-    function close(){lb.classList.remove('on');document.body.classList.remove('lb-open');
+    function close(){
+      if(lb.classList.contains('flip')&&last&&canFly()){var r=frameOf(last).r;
+        if(r.bottom>0&&r.top<innerHeight&&r.width>0){stop();
+          var p=pose(last);last.style.visibility='hidden';
+          var a=big.animate([{transform:'none',clipPath:FULL},{transform:p.t,clipPath:p.c}],{duration:480,easing:EZ,fill:'forwards'});
+          lb.animate([{backgroundColor:'rgba(35,35,35,.92)'},{backgroundColor:'rgba(35,35,35,0)'}],{duration:420,easing:'ease-in',fill:'forwards'});
+          x.animate([{opacity:1},{opacity:0}],{duration:140,fill:'forwards'});
+          a.onfinish=shut;return}}
+      if(lb.classList.contains('flip')){shut();return}
+      lb.classList.remove('on');document.body.classList.remove('lb-open');
       setTimeout(function(){lb.hidden=true;big.removeAttribute('src')},250);last&&last.focus()}
     zooms.forEach(function(img){img.setAttribute('tabindex','0');img.setAttribute('role','button');img.setAttribute('aria-haspopup','dialog');
       img.addEventListener('click',function(){open(img)});
@@ -952,6 +1025,29 @@ SITE_JS = r"""
     document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();
       else if(e.key==='Tab'){e.preventDefault();x.focus()}});
   }
+
+  // page to page: when a case film is clicked (Home theatre or chapters, or a project card on a case page), that film
+  // takes the shared name so the browser grows it into the next page's cover; the head script names the cover there
+  var lastA=null;
+  document.addEventListener('click',function(e){lastA=e.target.closest?e.target.closest('a[href]'):null},true);
+  var named=null;
+  function unname(){if(named){named.style.viewTransitionName='';named=null}}
+  addEventListener('pageswap',function(e){
+    unname();
+    if(!e.viewTransition||!e.activation||!e.activation.entry)return;
+    var to=new URL(e.activation.entry.url),el=null;
+    if(lastA&&to.origin===location.origin&&lastA.href.split('#')[0]===to.href.split('#')[0]&&/\.html$/.test(to.pathname)){
+      var th=lastA.closest('.work')&&document.querySelector('.work.th .th-stage');
+      if(th)el=th;
+      else if(lastA.closest('.case'))el=lastA.closest('.case').querySelector('.case-media');
+      else if(lastA.closest('section[id$="ver-mais"]')){var m=lastA.querySelector('[data-m="media"]');
+        while(m&&m!==lastA&&getComputedStyle(m).overflow==='visible')m=m.parentElement;el=m!==lastA?m:null}
+    }
+    if(el&&!el.getBoundingClientRect().width)el=null;
+    try{if(el)sessionStorage.setItem('vt-hero',to.pathname);else sessionStorage.removeItem('vt-hero')}catch(x){}
+    if(el){named=el;el.style.viewTransitionName='case-hero'}
+  });
+  addEventListener('pageshow',function(e){if(e.persisted)unname()});
 
   // current section in the menus (desktop row and mobile strip)
   var links=[].slice.call(document.querySelectorAll('.menu-link,.mnav-link,.hnav-l[href^="#"]'));
@@ -1001,6 +1097,22 @@ SITE_JS = r"""
 """
 
 
+# Inline in <head> on every page. js: the Home's reveal guard. cm (case pages, motion allowed): the fluidity layer of
+# build/v2/case.css + case.js, dropped after 2.5 s if case.js never ran. pagereveal: when a case page arrives through a
+# view transition started by a click on a case film (the Home theatre, a Home chapter or a project card), the cover takes
+# the shared name so it grows out of that film (site.js names the old one on pageswap and leaves the target path in
+# sessionStorage).
+HEAD_JS = (
+    "(function(){var r=document.documentElement;r.classList.add('js');"
+    "setTimeout(function(){if(!window.__rv)r.classList.remove('js')},2500);"
+    "if(%s&&!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('cm');"
+    "setTimeout(function(){if(!window.__cm)r.classList.remove('cm','go')},2500)}"
+    "addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var k=null;"
+    "try{k=sessionStorage.getItem('vt-hero');sessionStorage.removeItem('vt-hero')}catch(x){}"
+    "if(k&&k===location.pathname){r.classList.add('hero-in','vt-hero');"
+    "e.viewTransition.finished.then(function(){r.classList.remove('vt-hero')},function(){r.classList.remove('vt-hero')})}})})();")
+
+
 def page_html(key, lang, desk, mob, reg, icons, prefix, tr):
     other = 'pt' if lang == 'en' else 'en'
 
@@ -1032,8 +1144,8 @@ def page_html(key, lang, desk, mob, reg, icons, prefix, tr):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="%(p)sfavicon.svg" type="image/svg+xml">
 <link rel="preload" href="%(p)sfonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="%(p)sassets/site.css">
-<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__rv)document.documentElement.classList.remove('js')},2500)</script>
+<link rel="stylesheet" href="%(p)sassets/site.css">%(casecss)s
+<script>%(headjs)s</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TM34J12CLE"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TM34J12CLE');</script>
 </head>
@@ -1042,7 +1154,7 @@ def page_html(key, lang, desk, mob, reg, icons, prefix, tr):
 <button type="button" class="totop" aria-label="%(totop)s"><span class="ico">%(caret)s</span></button>
 <div class="toast" role="status" aria-live="polite">%(copied)s</div>
 <div class="lb" role="dialog" aria-modal="true" aria-label="%(zoomlabel)s" hidden><button type="button" class="lb-x" aria-label="%(close)s"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#232323" stroke-width="2" stroke-linecap="round"/></svg></button><img alt=""><span class="lb-hint">%(hint)s</span></div>
-<script src="%(p)sassets/site.js" defer></script>
+<script src="%(p)sassets/site.js" defer></script>%(casejs)s
 </body>
 </html>
 """ % dict(htmllang='en' if lang == 'en' else 'pt-BR', title=html.escape(title), desc=html.escape(desc),
@@ -1052,12 +1164,13 @@ def page_html(key, lang, desk, mob, reg, icons, prefix, tr):
                                           '<div class="view view-d">%s</div>\n<div class="view view-m">%s</div>' % (desk, mob)),
            case=CASE_SLUG.get(key) and ' data-case="%s"' % CASE_SLUG[key] or '',
            totop=tr('Voltar ao topo'), copied=tr('E-mail copiado'), caret=caret,
-           zoomlabel=tr('Imagem ampliada'), close=tr('Fechar'), hint=tr('Arraste para ver a imagem inteira'))
+           zoomlabel=tr('Imagem ampliada'), close=tr('Fechar'), hint=tr('Arraste para ver a imagem inteira'),
+           headjs=HEAD_JS % ('1' if mob is not None else '0'),
+           casecss='' if mob is None else '\n<link rel="stylesheet" href="%sassets/case.css">' % prefix,
+           casejs='' if mob is None else '\n<script src="%sassets/case.js" defer></script>' % prefix)
 
 
 DEBUG = os.environ.get('DEBUG') == '1'
-TEST_VARIANTS = ('v2', 'v3', 'v4', 'v5', 'v6')  # TASTE test Homes: v2 = approved base, v3 bold, v4 new path, v5 senior refinements,
-# v6 = v2 hero + the case theatre (build/v2/PLANO-v6.md)
 SITE_URL = os.environ.get('SITE_URL', 'https://erickteixeira.art/')  # e.g. https://yourdomain.com/ — absolute URLs for canonical/hreflang/og
 
 DESCRIPTIONS = {
@@ -1128,26 +1241,18 @@ def build():
                 r = Renderer(key, 'd', lang, reg, icons, tr, prefix)
                 body = home.home_body(lang, prefix, icons, r.page_url, prefix + LINKS['cv'][lang])
                 doc = page_html(key, lang, body, None, reg, icons, prefix, tr)
+                # the official Home is v6 (Erick, Dec 2026): TASTE layer (v2.css/js) + the case theatre (v6.css/js)
+                doc = doc.replace('<html lang=', '<html data-type="service" lang=', 1).replace(
+                    '<meta name="theme-color"', '<meta name="page-type" content="service">\n<meta name="site-kind" content="other">\n'
+                    '<meta name="theme-color"', 1).replace(
+                    'assets/site.css">', 'assets/site.css">\n<link rel="stylesheet" href="%sassets/v2.css">\n'
+                    '<link rel="stylesheet" href="%sassets/v6.css">' % (prefix, prefix), 1).replace(
+                    '<body>', '<body class="v2 v6">', 1).replace(
+                    'assets/site.js" defer></script>', 'assets/site.js" defer></script>\n<script src="%sassets/v2.js" defer></script>\n'
+                    '<script src="%sassets/v6.js" defer></script>' % (prefix, prefix), 1)
                 d = OUT if lang == 'en' else os.path.join(OUT, 'pt')
                 os.makedirs(d, exist_ok=True)
                 open(os.path.join(d, meta['file']), 'w', encoding='utf-8').write(doc)
-                # TASTE test versions of the Home (v2..v5.html): same copy and colours, new UI layers; noindex, not in the sitemap
-                for var in TEST_VARIANTS:
-                    body2 = home.home_body(lang, prefix, icons, r.page_url, prefix + LINKS['cv'][lang], variant=var)
-                    doc2 = page_html(key, lang, body2, None, reg, icons, prefix, tr)
-                    vurl = (SITE_URL or prefix) + ('pt/' if lang == 'pt' else '') + var + '.html'
-                    doc2 = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % vurl, doc2)
-                    doc2 = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', '', doc2)
-                    css2 = '\n'.join('<link rel="stylesheet" href="%sassets/%s.css">' % (prefix, f) for f in ('v2', var) if f == 'v2' or var != 'v2')
-                    js2 = '\n'.join('<script src="%sassets/%s.js" defer></script>' % (prefix, f) for f in ('v2', var)
-                                     if f == 'v2' or (var != 'v2' and os.path.exists(os.path.join(ROOT, 'build', 'v2', var + '.js'))))
-                    doc2 = doc2.replace('<html lang=', '<html data-type="service" lang=', 1).replace(
-                        '<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="page-type" content="service">\n'
-                        '<meta name="site-kind" content="other">\n<meta name="theme-color"', 1).replace(
-                        'assets/site.css">', 'assets/site.css">\n' + css2, 1).replace(
-                        '<body>', '<body class="v2 %s">' % var, 1).replace(
-                        'assets/site.js" defer></script>', 'assets/site.js" defer></script>\n' + js2, 1)
-                    open(os.path.join(d, var + '.html'), 'w', encoding='utf-8').write(doc2)
                 continue
             parts = []
             for view in ('d', 'm'):
@@ -1162,9 +1267,8 @@ def build():
     css = BASE_CSS % {'p': '../', 'zoom_steps': zoom_steps()} + '\n' + reg.css() + '\n' + home.HOME_CSS + '\n'
     open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf-8').write(css)
     open(os.path.join(OUT, 'assets', 'site.js'), 'w', encoding='utf-8').write(SITE_JS.strip() + '\n')
-    for f in sorted(os.listdir(os.path.join(ROOT, 'build', 'v2'))):  # TASTE test layers (css/js), source in build/v2/
-        if not f.endswith(('.css', '.js')):
-            continue
+    # the Home's TASTE layer + case theatre, and the case pages' fluidity layer; source in build/v2/
+    for f in ('v2.css', 'v2.js', 'v6.css', 'v6.js', 'case.css', 'case.js'):
         shutil.copy(os.path.join(ROOT, 'build', 'v2', f), os.path.join(OUT, 'assets', f))
     write_sitemap()
     uniq = list(dict.fromkeys(missing))
