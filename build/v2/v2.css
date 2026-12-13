@@ -46,7 +46,8 @@
 .v2 .btn:active{transform:translateY(0) scale(.98);box-shadow:none;transition-duration:.08s}
 
 /* selected work: each case a chapter, the cover film at full content width, its facts on the 12-column grid */
-.v2 .work{padding-top:72px;counter-reset:case}
+.v2 .work{padding-top:0;counter-reset:case}
+.v2 .case:first-of-type .case-a{padding-top:16px}
 .v2 .case{counter-increment:case}
 .v2 .case-a{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding:48px 0 56px}
 .v2 .case-media{grid-row:1;width:100%;flex:none;aspect-ratio:16/9;border-radius:12px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
@@ -75,7 +76,7 @@
 @media (max-width:1023.98px){
   .v2 .first{min-height:0}
   .v2 .first .hero{padding-top:28px;padding-bottom:48px}
-  .v2 .work{padding-top:48px}
+  .v2 .work{padding-top:0}
   .v2 .case-a{gap:24px;padding:36px 0 44px}
   .v2 .case-txt{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:24px}
   .v2 .case-top{grid-column:1/-1}

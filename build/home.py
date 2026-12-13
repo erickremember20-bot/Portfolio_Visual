@@ -242,8 +242,9 @@ def _icon(svg):
     return '<span class="i24" aria-hidden="true">%s</span>' % svg
 
 
-def home_body(lang, prefix, icons, page_url, cv_url, v2=False):
-    """v2=True: the TASTE test version (v2.html): same copy and colours, new UI layer (assets/v2.css, v2.js)."""
+def home_body(lang, prefix, icons, page_url, cv_url, variant=None):
+    """variant 'v2'..'v5': TASTE test versions (<variant>.html): same copy and colours, new UI layers (assets/<variant>.css/js)."""
+    v2 = bool(variant)
     c = COPY[lang]
     L = lambda s: E(s, quote=False)
     vid = lambda name: (prefix + 'video/capas/' + name + ('-en' if lang == 'en' and os.path.exists(
@@ -257,7 +258,7 @@ def home_body(lang, prefix, icons, page_url, cv_url, v2=False):
     links += '<a href="%s" class="hnav-l" target="_blank" rel="noopener">%s</a>' % (E(cv_url), L(c['nav_cv']))
     en, pt = page_url('home', 'en'), page_url('home', 'pt')
     if v2:
-        en, pt = prefix + 'v2.html', prefix + 'pt/v2.html'
+        en, pt = prefix + variant + '.html', prefix + 'pt/' + variant + '.html'
     lang_sel = ('<div class="langsel hlang" role="group" aria-label="Language">'
                 '<a href="%s" hreflang="en" lang="en" class="lang%s"%s>EN</a>'
                 '<a href="%s" hreflang="pt-BR" lang="pt-BR" class="lang%s"%s>PT</a></div>') % (
@@ -276,7 +277,7 @@ def home_body(lang, prefix, icons, page_url, cv_url, v2=False):
     out.append(
         '<section class="hero wrap rule">'
         '<div class="hero-l">'
-        '<p class="hero-kick">%(role)s %(rolex)s</p>'
+        '%(avail)s<p class="hero-kick">%(role)s %(rolex)s</p>'
         '%(name)s'
         '<p class="hero-sub">%(sub)s</p>'
         '<div class="award"><span class="award-i" aria-hidden="true">%(trophy)s</span>'
@@ -294,6 +295,7 @@ def home_body(lang, prefix, icons, page_url, cv_url, v2=False):
         '</div></section>' % dict(
             name=('<h1 class="hero-name"><span class="ln"><span>ERICK</span></span> <span class="ln"><span>TEIXEIRA</span></span></h1>'
                   if v2 else '<h1 class="hero-name">ERICK<br>TEIXEIRA</h1>'),
+            avail=('<p class="hero-avail"><span class="avail-dot" aria-hidden="true"></span>%s</p>' % L(c['avail'])) if variant == 'v5' else '',
             role=L(c['role']), rolex=L(c['role_x']), sub=L(c['sub']), trophy=ic_trophy, at=L(c['award_t']),
             **{'as': L(c['award_s'])}, cw=L(c['cta_work']), cv=E(cv_url), ccv=L(c['cta_cv']), cl=E(c['copy_label']),
             icopy=ic_copy, ipin=ic_pin, loc=L(c['loc']), p=prefix, alt=E(c['photo_alt']), bio=L(c['bio'])))
@@ -435,8 +437,8 @@ HOME_CSS = r"""
 .brands-row li{display:flex;align-items:center;justify-content:center;height:40px;flex:0 0 auto}
 .brands-row img{width:var(--w);height:var(--h);object-fit:contain;opacity:.65;transition:opacity .25s}
 .brands-row li:hover img{opacity:1}
-.work{padding-top:40px;padding-bottom:16px}
-.work-k{padding-bottom:24px;border-bottom:1px solid rgba(208,205,202,.55)}
+.work{position:relative;padding-top:8px;padding-bottom:16px}
+.work-k{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}  /* Erick, Dec 2026: no visible 'Selected work' label or rule; the cases start right under the brand band */
 .case{position:relative;border-bottom:1px solid rgba(208,205,202,.55)}
 .case-link::after{content:"";position:absolute;inset:0;z-index:1}
 .case-link:focus-visible{outline:none}

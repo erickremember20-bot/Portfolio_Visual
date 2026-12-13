@@ -67,7 +67,14 @@ also carry `case` from `<body data-case>` (`CASE_SLUG` in build.py).
 - QA script pattern (Playwright, 1440/1280/390, EN+PT): overflow, text ≥ 12 px, logos not clipped or squashed, links and anchors,
   EN/PT switch, resume language, LinkedIn, button contrast, reduced motion, lightbox.
 
-## TASTE test version of the Home (Dec 2026, awaiting Erick)
+## TASTE test versions of the Home (Dec 2026, awaiting Erick)
+- No visible "Selected work" label or rule on any Home (Erick, Dec 2026: redundant; the cases start right under the brand band).
+  The h2 stays for screen readers (visually hidden) and `#work` stays the anchor.
+- Four test pages (`TEST_VARIANTS` in build.py, `home_body(..., variant=)`, layers in `build/v2/`): `v2` = the approved TASTE base;
+  `v3` bold (dark first screen, poster-size name, surname in warm grey, big outlined case index, larger About/close);
+  `v4` new path (statement-led hero with the name as a wordmark and the photo left; Work as an index of rows with one sticky
+  preview pane that plays the case under the pointer/focus/reading line, `v4.js`, desktop only); `v5` senior refinements
+  (Available for work above the name, each case whole in one screen as film 7 cols + facts 5 cols, tags on one line, nav scrollspy).
 - `v2.html` / `pt/v2.html`: same copy, structure and colours as the Home, new UI layer from the tasteskill 2.5.1 rules
   (skill "design-taste-frontend"; only its SKILL.md was synced, so its kit scripts/gate never ran; QA is ours).
   `home_body(..., v2=True)` + `build/v2/v2.css`, `v2.js` (copied to `site/assets/`); noindex, not in the sitemap.

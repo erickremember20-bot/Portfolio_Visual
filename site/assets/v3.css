@@ -1,0 +1,63 @@
+/* v3 · bold. Same copy, structure and palette as v2; louder type, contrast and scale.
+   Dark first screen (#232323) with the name at poster size, the surname in warm grey; cases with a big outlined index;
+   About and the close set larger. Palette only: #232323 #fbf7f4 #39332e #675d54 #a39383 #d0cdca. */
+.v3 .hnav{background:#232323}
+.v3 .hnav.on{background:rgba(35,35,35,.94);border-bottom-color:rgba(251,247,244,.08)}
+.v3 .hnav-role{color:#fbf7f4}
+.v3 .hnav-l{color:#d0cdca}
+.v3 .hnav-l:hover,.v3 .hnav-l[aria-current="true"]{color:#fbf7f4}
+.v3 .hlang{border-color:#675d54}
+.v3 .hlang .lang{color:#d0cdca}
+.v3 .hlang .lang.lang-on{background:#fbf7f4;color:#232323}
+
+.v3 .first{background:#232323;color:#fbf7f4}
+.v3 .first .hero{grid-template-columns:minmax(0,1fr) 360px;gap:64px;padding-top:40px}
+.v3 .hero.rule::after{background:rgba(251,247,244,.12)}
+.v3 .hero-name{color:#fbf7f4;font-size:clamp(56px,9.4vw,140px);line-height:.92;letter-spacing:.01em}
+.v3 .hero-name .ln+.ln>span{color:#a39383}
+.v3 .hero-sub{color:#e9e3dd;font-size:22px;margin-top:32px}
+.v3 .award{color:#fbf7f4}
+.v3 .award span{color:#a39383}
+.v3 .btn-p{background:#fbf7f4;color:#232323}
+.v3 .btn-p:hover{background:#ffffff}
+.v3 .btn-s{border-color:#fbf7f4;color:#fbf7f4}
+.v3 .btn-s:hover{background:#fbf7f4;color:#232323}
+.v3 .mail,.v3 .mail .i24,.v3 .loc{color:#fbf7f4}
+.v3 .first .i24 path{fill:currentColor!important}  /* the Figma icons carry an inline fill */
+.v3 .mail:hover{border-bottom-color:#fbf7f4}
+.v3 .hero-photo{border-radius:8px}
+.js .v3 .hero-photo{clip-path:inset(100% 0 0 0 round 8px)}
+.js .v3.go .hero-photo{clip-path:inset(0 0 0 0 round 8px)}
+.v3 .hero-bio{color:#d0cdca}
+.v3 .brands .kicker{color:#a39383}
+.v3 .brands-row img{filter:brightness(0) invert(1);opacity:.72}
+.v3 .brands-row li:hover img{opacity:1}
+
+/* cases: index outlined and big, beside the facts */
+.v3 .case-a{padding:56px 0 72px}
+.v3 .case:first-of-type .case-a{padding-top:56px}
+.v3 .case-txt{grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,5fr) minmax(0,2fr)}
+.v3 .case-txt::before{content:counter(case,decimal-leading-zero);content:counter(case,decimal-leading-zero) / "";font-weight:900;font-size:clamp(64px,6.6vw,96px);line-height:.9;color:transparent;-webkit-text-stroke:1.5px #39332e;font-variant-numeric:tabular-nums}
+.v3 .case-t::before{content:none}
+.v3 .case-t{font-size:clamp(28px,2.6vw,36px);letter-spacing:0}
+.v3 .case-m{padding-top:4px}
+.v3 .case-n{font-size:clamp(44px,4.2vw,60px);white-space:normal;text-wrap:balance}
+.v3 .case-tags{padding-top:8px}
+
+.v3 .about-title{font-size:clamp(44px,7.4vw,112px);line-height:.98}
+.v3 .contact-in{padding:64px 72px;border-radius:12px}
+.v3 .contact-t{font-size:clamp(36px,6vw,88px);line-height:1.02;max-width:1000px}
+
+@media (max-width:1023.98px){
+  .v3 .first .hero{grid-template-columns:1fr;gap:32px}
+  .v3 .hero-name{font-size:clamp(48px,17vw,120px)}
+  .v3 .hero-kick{color:#a39383}
+  .v3 .case-txt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .v3 .case-txt::before{grid-column:1/-1}
+  .v3 .contact-in{padding:32px}
+}
+@media (max-width:639.98px){
+  .v3 .case-txt{grid-template-columns:minmax(0,1fr)}
+  .v3 .hero-sub{font-size:19px}
+  .v3 .contact-in{padding:28px 20px}
+}

@@ -511,8 +511,8 @@ body.lb-open{overflow:hidden}
 .brands-row li{display:flex;align-items:center;justify-content:center;height:40px;flex:0 0 auto}
 .brands-row img{width:var(--w);height:var(--h);object-fit:contain;opacity:.65;transition:opacity .25s}
 .brands-row li:hover img{opacity:1}
-.work{padding-top:40px;padding-bottom:16px}
-.work-k{padding-bottom:24px;border-bottom:1px solid rgba(208,205,202,.55)}
+.work{position:relative;padding-top:8px;padding-bottom:16px}
+.work-k{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}  /* Erick, Dec 2026: no visible 'Selected work' label or rule; the cases start right under the brand band */
 .case{position:relative;border-bottom:1px solid rgba(208,205,202,.55)}
 .case-link::after{content:"";position:absolute;inset:0;z-index:1}
 .case-link:focus-visible{outline:none}
