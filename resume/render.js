@@ -7,7 +7,7 @@ const dir = __dirname;
   fs.mkdirSync(path.join(dir, 'out'), { recursive: true });
   const b = await chromium.launch();
   const p = await b.newPage();
-  for (const [src, out] of [['resume-en.html', 'Erick-Teixeira-Resume.pdf'], ['resume-pt.html', 'Erick-Teixeira-Curriculo.pdf']]) {
+  for (const [src, out] of [['resume-en.html', 'Erick-Teixeira-Resume.pdf'], ['resume-pt.html', 'Erick-Teixeira-Curriculo.pdf'], ['resume-senior-designer.html', 'Erick-Teixeira-Resume-Senior-Designer.pdf']]) {
     await p.goto('file://' + path.join(dir, src));
     await p.evaluate(() => document.fonts.ready);
     await p.pdf({ path: path.join(dir, 'out', out), format: 'A4', printBackground: true, preferCSSPageSize: true });

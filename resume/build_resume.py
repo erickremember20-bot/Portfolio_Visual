@@ -159,7 +159,7 @@ PT = {
  'sum': ('Senior Product Designer com 13 anos de experiência em produtos digitais, superfícies de growth, sistemas de marca e protótipos '
          'em código — os últimos 5 no Canaltech (Grupo Magalu, um dos maiores ecossistemas de varejo e mídia de tecnologia da América '
          'Latina). Eleito <b>Profissional do Ano em Inovação e Tecnologia (2026)</b> por criar fluxos agênticos com IA (Claude Code + Figma '
-         'MCP), ferramentas internas de IA e pipelines generativos adotados por Design, Vídeo, Marketing, Comercial e Jornalismo. Histórico '
+         'MCP), ferramentas internas de IA e pipelines generativos adotados por Design, Vídeo, Marketing, Comercial e Jornalismo. '
          'Desenho produtos e entrego eles funcionando: design system, front-end, APIs de terceiros (Google Agenda, Gemini, PhotoRoom), '
          'analytics e deploy em produção com domínio próprio. Construo dirigindo agentes de IA e verifico com QA automatizado (Playwright), '
          'então engenheiros entram para revisar e evoluir, não para começar do zero. Também dirigi conteúdo multicanal com mais de 50 '
@@ -232,7 +232,68 @@ PT = {
  'langs': '<b>Português:</b> nativo · <b>Inglês:</b> proficiência profissional',
 }
 
+# Tailored version for a "Senior Designer" role (visual + UI/UX + design systems + marketing assets + AI).
+# Same facts as EN, reordered and reframed for that job. Not published on the site.
+import copy
+SD = copy.deepcopy(EN)
+SD.update({
+ 'title': 'Erick Teixeira — Resume (Senior Designer)',
+ 'role': 'Senior Designer · UI/UX, Brand &amp; Design Systems',
+ 'focus': 'Websites &amp; Apps · Design Systems from Scratch · Marketing &amp; Brand Assets · Figma Prototyping · AI Workflows',
+ 'sum': ('Senior Designer with 13 years across websites, digital products, brand identities, and marketing campaigns — the last 5 at '
+         'Canaltech (Magalu Group, one of Latin America\'s largest retail and tech media ecosystems). I own design from concept to '
+         'execution: wireframes, high-fidelity UI, interactive prototypes, design systems built from scratch, and the marketing assets '
+         'that launch them (social, ads, site takeovers, presentations, motion). Named <b>Professional of the Year in Innovation &amp; '
+         'Technology (2026)</b> for bringing AI into the design workflow (Claude Code + Figma MCP, Higgsfield), adopted across Design, '
+         'Video, Marketing, Sales, and Journalism. Directed visual storytelling passing 50M+ views for global brands including Apple, '
+         'Samsung, Motorola, and Huawei. I also take my designs to production with AI coding agents, so what ships matches what was designed.'),
+})
+_ct = SD['jobs'][0]
+_ct['role'] = 'Visual &amp; Product Designer (Brand, Growth &amp; AI)'
+_ct['bullets'] = [
+ EN['jobs'][0]['bullets'][0],
+ '<b>Brand Identities &amp; Launch Systems:</b> Designed hand-drawn brand cores (logo, color, typography) for <i>Podcast Canaltech</i> '
+ 'and <i>CT News</i> (launching early 2027) and scaled them into patterns, social pieces, site takeovers, a launch presentation deck, '
+ 'and native <i>Figma Motion</i> animations built via Claude MCP.',
+ '<b>Marketing Assets at Scale with AI:</b> Codified team design specs, quality rules, and review history into a reusable AI skill '
+ '(Claude Code + Figma MCP) that rolls key visuals out into Meta, Google Display, Performance Max, and site takeovers directly inside '
+ 'Figma via design system tokens. Measured scale test: <b>30 ad pieces in 11m&nbsp;09s</b> (vs. 5–7.5&nbsp;h manually); validated on the '
+ 'JOVI Y21 Black Friday smartphone campaign (full takeover in 27&nbsp;min, client-approved with zero revisions).',
+ '<b>CT em Campo (Canaltech × Netshoes Sponsorship):</b> Designed the campaign from concept to launch in 15&nbsp;days — brandbook, a '
+ '2-mode tokenized design system (fixing WCAG AA contrast at the token level), AI-generated key visuals rolled into 12 campaign pieces, '
+ 'motion, and a live coded landing-page prototype for Engineering. Average time on the campaign page rose <b>+63%</b> (from ~51s); '
+ 'visitors who arrived ready to buy reached the buy click <b>27% faster</b> (from&nbsp;42s); it became Canaltech\'s standard sponsorship model.',
+ '<b>ThumbDrop (Internal AI Product):</b> Led discovery, 2 usability testing rounds (6 participants each), wireframes to high-fidelity '
+ 'UI, and a 49-variable Figma design system, then shipped the front-end with the Gemini and PhotoRoom APIs — cutting recorded thumbnail '
+ 'production from a 30-min Photoshop average to <b>3&nbsp;min</b> (piloted across Canaltech and Canaltech Eletro, including BYD sponsored content).',
+ '<b>Global Brand Campaigns &amp; Generative AI Pipeline:</b> Directed visual storytelling passing <b>50M+ views</b> across campaigns '
+ 'for <b>Apple, Samsung, Huawei, and Motorola</b>. Designed the Higgsfield generative AI workflow adopted by the Design and Video teams '
+ '(complex image manipulations from hours to ~30&nbsp;min) and shipped the Black Friday AI campaign featuring virtual influencer '
+ '<i>Lu do Magalu</i>.']
+_pk = SD['jobs'][1]
+_pk['bullets'] = [
+ '<b>Nega Nagô (%s, 2026):</b> Designed and shipped, end to end, a mobile booking website replacing a static price image sent by DM. '
+ 'Led 2 usability testing rounds across 4 user profiles (grayscale wireframe + high-fidelity) and built a 36-variant design system; '
+ 'live availability from Google Calendar, deployed on a custom domain. Booking steps fell from 6 to 3 and monthly bookings rose '
+ '<b>2.5×</b> (16&nbsp;→&nbsp;40/month; 95%% CI 1.37–4.78, p&nbsp;=&nbsp;0.002).' % NEGA,
+ '<b>erickteixeira.art (portfolio, 2026):</b> Designed and shipped a bilingual (EN/PT) portfolio with case-study motion, an accessible '
+ 'lightbox, reduced-motion support, and GA4 custom events, built with AI agents.',
+ EN['jobs'][1]['bullets'][2]]
+SD['skills'] = [
+ ('Visual &amp; Brand Design', 'Typography, Layout &amp; Grids, Color, Composition, Art Direction, Visual Identity Systems, Brand '
+  'Guidelines, Social Media &amp; Ad Creatives (Meta, Google Display, Performance Max), Site Takeovers, Presentation Decks'),
+ ('UI/UX &amp; Product', 'Websites, Web &amp; Mobile Apps, Wireframing, High-Fidelity UI, Interactive Prototyping, Product Discovery, '
+  'Usability Testing, Information Architecture, Conversion Funnels, WCAG AA Accessibility'),
+ ('Figma &amp; Design Systems', 'Components, Variants, Auto Layout, Variables &amp; Multi-Brand Modes, Prototyping, Figma Motion, '
+  'Design Tokens &amp; Token-to-CSS Mapping, Design Systems Built from Scratch'),
+ ('AI in the Design Workflow', 'Claude Code &amp; Figma MCP, Reusable Agent Skills, Prompt &amp; Context Engineering, Generative Image '
+  '&amp; Video (Higgsfield, Seedance, Kling, Nano Banana)'),
+ ('Motion, 3D &amp; Production', 'After Effects, Premiere Pro, Photoshop, Blender, Unreal Engine 5'),
+ ('Front-End &amp; Delivery', 'HTML5, CSS3, JavaScript, API Integrations, GA4, Deploy &amp; Custom Domains, Automated QA (Playwright), Developer Handoff'),
+ ('Collaboration', 'Product, Engineering, Marketing, Sales, Video, and Journalism teams; Agile/Scrum, DesignOps')]
+
+
 if __name__ == '__main__':
-    for name, T in (('resume-en.html', EN), ('resume-pt.html', PT)):
+    for name, T in (('resume-en.html', EN), ('resume-pt.html', PT), ('resume-senior-designer.html', SD)):
         open(os.path.join(HERE, name), 'w', encoding='utf-8').write(build(T))
         print('resume/' + name)
