@@ -73,15 +73,17 @@ NEGA = '<a href="https://neganago.com">neganago.com</a>'
 
 EN = {
  'lang': 'en', 'title': 'Erick Teixeira — Resume',
- 'role': 'Senior Product Designer · Growth, Design Systems &amp; AI',
- 'focus': 'UX/UI · Brand Systems · Agentic AI Workflows (Claude Code &amp; Figma MCP) · Motion · Front-End Prototyping',
+ 'role': 'Senior Product Designer · AI-Native Product Builder',
+ 'focus': 'End-to-end with AI coding agents (Claude Code &amp; Figma MCP): UX/UI · Design Systems · Front-End · API Integrations · Analytics &amp; Deploy',
  'loc': 'São Paulo, Brazil (UTC-3 · US Eastern &amp; European overlap) · Open to Global Remote',
  'h_sum': 'Summary',
  'sum': ('Senior Product Designer with 13 years of experience across digital products, growth surfaces, brand systems, and coded '
          'prototypes — the last 5 at Canaltech (Magalu Group, one of Latin America\'s largest retail and tech media ecosystems). '
          'Named <b>Professional of the Year in Innovation &amp; Technology (2026)</b> for building agentic AI workflows (Claude Code + '
          'Figma MCP), internal AI tools, and generative pipelines adopted across Design, Video, Marketing, Sales, and Journalism. '
-         'Proven track record shipping accessible (WCAG AA), Playwright-tested interfaces and directing multi-channel content '
+         'I design products and ship them working: design system, front-end, third-party APIs (Google Calendar, Gemini, PhotoRoom), '
+         'analytics, and deploy to production on custom domains. I build by directing AI coding agents and verify with automated QA '
+         '(Playwright), so engineers join to review and extend, not to start from scratch. Also directed multi-channel content '
          'exceeding 50M+ views for global brands including Apple, Samsung, Motorola, and Huawei.'),
  'h_exp': 'Work Experience',
  'jobs': [
@@ -92,8 +94,8 @@ EN = {
     '<i>Highlight of the Month (Sep 2026)</i> for building AI tools and design systems that accelerated delivery across Design, Marketing, '
     'Sales, Video, Journalism, and Engineering.',
     '<b>ThumbDrop (Internal AI Product):</b> Led end-to-end discovery, 2 usability testing rounds (6 participants each), a 49-variable '
-    'Figma design system, and front-end development (HTML/CSS/JS) integrating Gemini and PhotoRoom APIs with upfront credit-cost '
-    'transparency — cutting recorded thumbnail production from a 30-min Photoshop average to <b>3&nbsp;min</b> (piloted across Canaltech and '
+    'Figma design system, and the front-end (HTML/CSS/JS) integrating the Gemini and PhotoRoom APIs, with cost shown before each call '
+    'and API keys kept only in the user\'s browser (publishable with no exposed credentials) — cutting recorded thumbnail production from a 30-min Photoshop average to <b>3&nbsp;min</b> (piloted across Canaltech and '
     'Canaltech Eletro, including BYD sponsored content).',
     '<b>Agentic Campaign Rollout Skill (Claude Code + Figma MCP):</b> Codified team design specs, quality rules, and review history into a '
     'reusable AI skill rolling out key visuals into Meta, Google Display, Performance Max, and site takeovers directly inside Figma via '
@@ -109,16 +111,18 @@ EN = {
     'Huawei, and Motorola</b>.',
     '<b>Brand Systems, Figma Motion &amp; Shipped Front-End:</b> Designed hand-drawn brand cores for <i>Podcast Canaltech</i> and '
     '<i>CT News</i> (launching early 2027), scaling patterns, site takeovers, and native <i>Figma Motion</i> animations via Claude MCP. '
-    'Engineered <i>Canaltech Link Hub</i> — a single 55&nbsp;KB zero-dependency HTML surface with LGPD consent, keyboard accessibility, '
-    'first-party telemetry, and <b>176 automated Playwright assertions</b>.']},
+    'Built <i>Canaltech Link Hub</i>, a 55&nbsp;KB zero-dependency HTML page with LGPD consent and <b>176 automated Playwright assertions</b>.']},
   {'co': 'Petiskko Studio', 'role': 'Founder &amp; Independent Product / Brand Designer', 'meta': '2020 – Present · São Paulo, Brazil (Freelance)',
    'bullets': [
-    '<b>Nega Nagô (%s, 2026):</b> Designed and shipped an end-to-end WhatsApp booking product integrated with Google Calendar (freeBusy '
-    'API), replacing a static DM price image. Led 2 usability testing rounds across 4 user profiles (grayscale wireframe + high-fidelity), '
+    '<b>Nega Nagô (%s, 2026):</b> Designed and shipped, end to end, a WhatsApp booking product replacing a static DM price image. '
+    'Availability comes from a PHP endpoint querying the Google Calendar freeBusy API, chosen over a database for running cost and '
+    'because the owner already ran her schedule in Google Calendar; deployed on Hostinger with a custom domain. Led 2 usability testing rounds across 4 user profiles (grayscale wireframe + high-fidelity), '
     'built a 36-variant design system, and verified Figma-to-code fidelity via Playwright — reducing booking steps from 6 to 3 and lifting '
     'monthly bookings <b>2.5×</b> (16&nbsp;→&nbsp;40/month; 95%% CI 1.37–4.78, p&nbsp;=&nbsp;0.002).' % NEGA,
-    '<b>Vitrine do Artesanato:</b> Designed and shipped weekly conversion-focused campaign landing pages synchronized with national TV '
-    'broadcasts (RedeTV), turning live broadcast audiences into qualified e-commerce traffic.']},
+    '<b>erickteixeira.art (portfolio, 2026):</b> Designed and shipped a bilingual (EN/PT) site built with AI agents: generated static pages, '
+    'GA4 custom events, sitemap with hreflang, accessible lightbox and motion that respects reduced-motion, checked with Playwright QA '
+    'at 5 screen widths.',
+    '<b>Vitrine do Artesanato:</b> Weekly conversion-focused campaign landing pages synchronized with national TV broadcasts (RedeTV).']},
   {'co': 'Tudo em Acrílico', 'role': 'Web Designer &amp; 3D Artist', 'meta': 'Mar 2018 – Oct 2019 · São Paulo, Brazil',
    'bullets': ['Managed Magento e-commerce interface updates, banners, and seasonal campaigns; modeled and delivered custom 3D-to-physical '
                'awards and trophies for <b>Nike, Google, and TOTVS</b>.']},
@@ -127,14 +131,15 @@ EN = {
                'network of 5+ themed content channels that drove organic store acquisition.']}],
  'h_sk': 'Core Skills',
  'skills': [
-  ('AI &amp; Agentic Workflows', 'Claude Code, Reusable Agent Skills, MCP (Model Context Protocol — Figma &amp; Higgsfield), Prompt &amp; '
-   'Context Engineering, Gemini &amp; PhotoRoom APIs, Generative Video/Image Pipelines (Higgsfield, Seedance, Kling, Nano Banana)'),
+  ('End-to-End Building with AI', 'Claude Code (agentic development), HTML5, CSS3, JavaScript, PHP endpoints, REST APIs (Google Calendar, '
+   'Gemini, PhotoRoom), GA4 Custom Events, Deploy &amp; Custom Domains (Hostinger), Git/GitHub, Automated QA (Playwright)'),
+  ('AI &amp; Agentic Workflows', 'Reusable Agent Skills, MCP (Model Context Protocol — Figma &amp; Higgsfield), Prompt &amp; '
+   'Context Engineering, Generative Video/Image Pipelines (Higgsfield, Seedance, Kling, Nano Banana)'),
   ('Product, Growth &amp; UX', 'End-to-End Product Design, Product Discovery, Qualitative &amp; Quantitative Research, Usability Testing, '
    'Information Architecture, Conversion Funnels, First-Party Telemetry &amp; GA4 Custom Events, Consent UX (LGPD/GDPR)'),
   ('Design Systems &amp; Brand', 'Figma (Components, Variants, Variables &amp; Multi-Brand Modes, Auto Layout), Design Tokens &amp; '
    'Token-to-CSS Mapping, WCAG AA Accessibility, Visual Identity Systems, Brand Guidelines'),
-  ('Code Prototyping &amp; Motion', 'HTML5, CSS3, JavaScript, API Integration, Automated QA (Playwright), Figma Motion (via MCP), After '
-   'Effects, Premiere Pro, Blender, Unreal Engine 5'),
+  ('Motion &amp; 3D', 'Figma Motion (via MCP), Code-Generated Motion, After Effects, Premiere Pro, Blender, Unreal Engine 5'),
   ('Collaboration &amp; Methods', 'Cross-Functional Execution (Engineering, Product, Marketing, Sales, Video, Journalism), Agile/Scrum, '
    'DesignOps, Developer Handoff')],
  'h_edu': 'Education &amp; Teaching',
@@ -147,16 +152,18 @@ EN = {
 
 PT = {
  'lang': 'pt-BR', 'title': 'Erick Teixeira — Currículo',
- 'role': 'Senior Product Designer · Growth, Design Systems e IA',
- 'focus': 'UX/UI · Sistemas de marca · Fluxos agênticos com IA (Claude Code e Figma MCP) · Motion · Prototipagem front-end',
+ 'role': 'Senior Product Designer · AI-Native Product Builder',
+ 'focus': 'Produto de ponta a ponta com agentes de IA (Claude Code e Figma MCP): UX/UI · Design system · Front-end · Integração de APIs · Analytics e deploy',
  'loc': 'São Paulo, SP · Remoto, híbrido ou presencial',
  'h_sum': 'Resumo',
  'sum': ('Senior Product Designer com 13 anos de experiência em produtos digitais, superfícies de growth, sistemas de marca e protótipos '
          'em código — os últimos 5 no Canaltech (Grupo Magalu, um dos maiores ecossistemas de varejo e mídia de tecnologia da América '
          'Latina). Eleito <b>Profissional do Ano em Inovação e Tecnologia (2026)</b> por criar fluxos agênticos com IA (Claude Code + Figma '
          'MCP), ferramentas internas de IA e pipelines generativos adotados por Design, Vídeo, Marketing, Comercial e Jornalismo. Histórico '
-         'de entregas de interfaces acessíveis (WCAG AA) testadas com Playwright e de direção de conteúdo multicanal com mais de 50 milhões '
-         'de visualizações para marcas globais como Apple, Samsung, Motorola e Huawei.'),
+         'Desenho produtos e entrego eles funcionando: design system, front-end, APIs de terceiros (Google Agenda, Gemini, PhotoRoom), '
+         'analytics e deploy em produção com domínio próprio. Construo dirigindo agentes de IA e verifico com QA automatizado (Playwright), '
+         'então engenheiros entram para revisar e evoluir, não para começar do zero. Também dirigi conteúdo multicanal com mais de 50 '
+         'milhões de visualizações para marcas globais como Apple, Samsung, Motorola e Huawei.'),
  'h_exp': 'Experiência profissional',
  'jobs': [
   {'co': 'Canaltech (Grupo Magalu)', 'role': 'Visual &amp; Product Designer (Growth e IA)', 'meta': 'Set 2021 – Atual · São Paulo, SP',
@@ -166,8 +173,8 @@ PT = {
     '(set 2026)</i> por criar ferramentas de IA e design systems que aceleraram as entregas de Design, Marketing, Comercial, Vídeo, '
     'Jornalismo e Engenharia.',
     '<b>ThumbDrop (produto interno com IA):</b> conduzi o discovery de ponta a ponta, 2 rodadas de teste de usabilidade (6 participantes '
-    'cada), um design system de 49 variáveis no Figma e o desenvolvimento front-end (HTML/CSS/JS) integrando as APIs Gemini e PhotoRoom, '
-    'com o custo em créditos visível antes de cada chamada — a produção registrada de uma thumb caiu da média de 30 min no Photoshop para '
+    'cada), um design system de 49 variáveis no Figma e o front-end (HTML/CSS/JS) integrando as APIs Gemini e PhotoRoom, com o custo '
+    'visível antes de cada chamada e as chaves de API guardadas só no navegador do usuário (publicável sem expor credenciais) — a produção registrada de uma thumb caiu da média de 30 min no Photoshop para '
     '<b>3&nbsp;min</b> (piloto no Canaltech e no Canaltech Eletro, incluindo conteúdo patrocinado da BYD).',
     '<b>Skill agêntica de desdobramento de campanha (Claude Code + Figma MCP):</b> transformei as specs, as regras de qualidade e o '
     'histórico de revisão do time em uma skill de IA reutilizável que desdobra KVs em Meta, Google Display, Performance Max e envelopamento '
@@ -183,17 +190,21 @@ PT = {
     'visualizações</b> em campanhas para <b>Apple, Samsung, Huawei e Motorola</b>.',
     '<b>Sistemas de marca, Figma Motion e front-end publicado:</b> desenhei à mão o núcleo das marcas <i>Podcast Canaltech</i> e <i>CT '
     'News</i> (lançamento no início de 2027), escalando patterns, envelopamentos de site e animações nativas no <i>Figma Motion</i> via '
-    'Claude MCP. Desenvolvi o <i>Canaltech Link Hub</i> — um único HTML de 55&nbsp;KB sem dependências, com consentimento LGPD, navegação por '
-    'teclado, telemetria first-party e <b>176 asserções automatizadas em Playwright</b>.']},
+    'Claude MCP. Construí o <i>Canaltech Link Hub</i>, um HTML de 55&nbsp;KB sem dependências, com consentimento LGPD e <b>176 asserções '
+    'automatizadas em Playwright</b>.']},
   {'co': 'Petiskko Studio', 'role': 'Fundador e Product / Brand Designer independente', 'meta': '2020 – Atual · São Paulo, SP (Freelance)',
    'bullets': [
-    '<b>Nega Nagô (%s, 2026):</b> desenhei e publiquei um produto de agendamento de ponta a ponta que termina no WhatsApp, integrado ao '
-    'Google Agenda (API freeBusy), no lugar de uma imagem de preços enviada por direct. Conduzi 2 rodadas de teste de usabilidade com 4 '
+    '<b>Nega Nagô (%s, 2026):</b> desenhei e publiquei, de ponta a ponta, um produto de agendamento que termina no WhatsApp, no lugar de '
+    'uma imagem de preços enviada por direct. A disponibilidade vem de um endpoint PHP que consulta a API freeBusy do Google Agenda, '
+    'escolhida no lugar de um banco de dados pelo custo e porque a dona já organizava a agenda no Google Agenda; publicado na Hostinger '
+    'com domínio próprio. Conduzi 2 rodadas de teste de usabilidade com 4 '
     'perfis (wireframe em cinza + alta fidelidade), construí um design system com 36 variantes e verifiquei a fidelidade Figma × código '
     'com Playwright — os passos do agendamento caíram de 6 para 3 e os agendamentos mensais subiram <b>2,5×</b> (16&nbsp;→&nbsp;40/mês; IC 95%% '
     '1,37–4,78, p&nbsp;=&nbsp;0,002).' % NEGA,
-    '<b>Vitrine do Artesanato:</b> desenhei e publiquei landing pages semanais de campanha, focadas em conversão e sincronizadas com a '
-    'exibição em TV aberta (RedeTV), transformando a audiência ao vivo em tráfego qualificado para o e-commerce.']},
+    '<b>erickteixeira.art (portfólio, 2026):</b> desenhei e publiquei um site bilíngue (PT/EN) construído com agentes de IA: páginas '
+    'estáticas geradas, eventos personalizados no GA4, sitemap com hreflang, lightbox acessível e motion que respeita movimento reduzido, '
+    'verificado com QA em Playwright em 5 larguras de tela.',
+    '<b>Vitrine do Artesanato:</b> landing pages semanais de campanha, focadas em conversão e sincronizadas com a exibição em TV aberta (RedeTV).']},
   {'co': 'Tudo em Acrílico', 'role': 'Web Designer e 3D Artist', 'meta': 'Mar 2018 – Out 2019 · São Paulo, SP',
    'bullets': ['Cuidei das atualizações de interface, banners e campanhas sazonais do e-commerce em Magento; modelei e entreguei troféus e '
                'premiações personalizados, do 3D à peça física, para <b>Nike, Google e TOTVS</b>.']},
@@ -202,14 +213,15 @@ PT = {
                'uma rede de 5+ canais temáticos de conteúdo que gerava aquisição orgânica para a loja.']}],
  'h_sk': 'Competências',
  'skills': [
-  ('IA e fluxos agênticos', 'Claude Code, skills reutilizáveis para agentes, MCP (Model Context Protocol — Figma e Higgsfield), engenharia '
-   'de prompt e de contexto, APIs Gemini e PhotoRoom, pipelines de vídeo e imagem com IA generativa (Higgsfield, Seedance, Kling, Nano Banana)'),
+  ('Construção de ponta a ponta com IA', 'Claude Code (desenvolvimento agêntico), HTML5, CSS3, JavaScript, endpoints PHP, APIs REST '
+   '(Google Agenda, Gemini, PhotoRoom), eventos personalizados no GA4, deploy e domínios (Hostinger), Git/GitHub, QA automatizado (Playwright)'),
+  ('IA e fluxos agênticos', 'skills reutilizáveis para agentes, MCP (Model Context Protocol — Figma e Higgsfield), engenharia de prompt '
+   'e de contexto, pipelines de vídeo e imagem com IA generativa (Higgsfield, Seedance, Kling, Nano Banana)'),
   ('Produto, growth e UX', 'product design de ponta a ponta, product discovery, pesquisa qualitativa e quantitativa, testes de usabilidade, '
    'arquitetura da informação, funis de conversão, telemetria first-party e eventos personalizados no GA4, UX de consentimento (LGPD/GDPR)'),
   ('Design system e marca', 'Figma (componentes, variantes, variáveis e modos multimarca, auto layout), design tokens e mapeamento de '
    'tokens para CSS, acessibilidade WCAG AA, sistemas de identidade visual, guias de marca'),
-  ('Prototipagem em código e motion', 'HTML5, CSS3, JavaScript, integração de APIs, QA automatizado (Playwright), Figma Motion (via MCP), '
-   'After Effects, Premiere Pro, Blender, Unreal Engine 5'),
+  ('Motion e 3D', 'Figma Motion (via MCP), motion gerado por código, After Effects, Premiere Pro, Blender, Unreal Engine 5'),
   ('Colaboração e métodos', 'execução multidisciplinar (Engenharia, Produto, Marketing, Comercial, Vídeo, Jornalismo), Agile/Scrum, '
    'DesignOps, handoff para desenvolvimento')],
  'h_edu': 'Formação e docência',

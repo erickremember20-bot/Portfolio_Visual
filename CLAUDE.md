@@ -156,6 +156,11 @@ Erick asked for the Home's fluidity (the text "pulozinho" of the theatre) inside
 - Home skills row (6 cards): Produto, Design system, IA aplicada (Figma + Higgsfield via MCP), Marca e campanha, Motion, Protótipo em código.
 - Erick works alongside marketing, sales (comercial), video and **journalism**; Podcast Canaltech and CT News were requests from the journalism team.
 - **Resume 2027 (international, ATS):** source `resume/build_resume.py` (EN + PT, 1 column, Inter TTF embedded so the PDF has TrueType text, never Type 3) → `node resume/render.js` → `resume/out/`; `build.py` copies them to `site/Erick-Teixeira-Resume.pdf` and `site/pt/Erick-Teixeira-Curriculo.pdf`. Validate: 2 pages, `AI` never extracted as `Al`, 4 links (mailto, site, LinkedIn, neganago.com).
+- **Positioning (Dec 2026):** "Senior Product Designer · AI-Native Product Builder" (resume role line, EN and PT). Erick ships end-to-end
+  by directing AI agents (never "writes code", never "full stack engineer", no database claims). Real stack facts: Gemini + PhotoRoom APIs
+  (ThumbDrop, keys only in the browser), PHP endpoint → Google Calendar freeBusy (Nega Nagô, chosen over a database for cost and her
+  routine), Hostinger + custom domains, GA4 custom events (portfolio). Research, target titles and the portfolio follow-up plan:
+  `resume/PLANO-posicionamento-2027.md`.
 - CV: base in `cv/base_cv.py` → `cv/out/Erick_Teixeira_CV_Base_{PT,EN}.pdf` (2 pages each; `node cv/render.js`).
 
 ## Motion standard: AAA ("padrão FIFA do motion design")
