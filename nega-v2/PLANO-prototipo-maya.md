@@ -155,3 +155,24 @@ QA (Playwright):
 - arquivo único com 0 imagens quebradas.
 
 Ainda falta: a foto da Mayara em alta.
+
+## 9. Deslizar para enviar no Zap (15/12/2026)
+O botão final "Enviar no Zap" virou um controle de deslizar, a partir da estrutura do SlideCommit que o Erick mandou.
+
+- **Medidas e cores.** 56 px de altura, raio 28, ocupa a largura da folha. Trilho #247803 (branco 5,6:1), rastro #2D9404 atrás
+  da bolinha, bolinha branca com o ícone do Zap. O texto "Deslize para enviar no Zap" vai em Sofia Sans Condensed Bold 15/20,
+  caixa alta, +8%. Um brilho passa pelo texto 2 vezes quando a revisão abre, e o texto some conforme a bolinha anda.
+- **Física.** Só a bolinha arrasta. Solta antes de 90% do trilho, volta com uma mola de quique 0,38 (passa no máximo 3 px do
+  começo). Chega ao fim: o trilho afunda 0,026 e o celular vibra 12 ms (8 ms ao cruzar os 90%).
+- **Estados.** "Abrindo o Zap…" (giro na bolinha), depois `enviarZap()`, depois "Zap aberto ✓" por 1,5 s (holdMs), e só então
+  a tela de depois. Sem internet, fica vermelho #A92D34 ("Sem internet. Tente de novo") e a bolinha volta. Não dá para detectar
+  pop-up bloqueado, porque `window.open` com `noopener` sempre devolve `null`.
+- **Acessibilidade.** O controle é um `<button>` chamado "Enviar no Zap". Teclado e leitor de tela (Enter, Espaço, toque duplo do
+  TalkBack/VoiceOver) enviam direto. Com o dedo ou o mouse, um toque mostra "Toque de novo para enviar" por 3 s e o segundo toque
+  envia: é a alternativa sem gesto de arrasto exigida pela WCAG 2.5.1, e ainda evita envio sem querer. O estado é anunciado numa
+  região viva. A dica fixa embaixo diz: "Arraste até o fim ou toque duas vezes. Você confere tudo no Zap antes de enviar."
+  Com movimento reduzido, a bolinha não quica e o texto não brilha.
+- **Testes.** `enviarZap` é sempre trocado por uma função vazia antes de qualquer gesto (`qa/desliza.js`, `qa/vid-desliza.js`),
+  então o WhatsApp nunca é aberto. Caminhos testados: arrasto parcial e volta, um toque e a mensagem expirando, arrasto completo,
+  dois toques, Enter e sem internet. Todos sem erros, e o texto cabe em 328 px (360 de tela).
+- Os títulos das folhas e da revisão ("Tudo pronto, Luana!", "Seu Zap abriu…") passaram para Aleo Light, como os outros títulos.
