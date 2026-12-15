@@ -1,5 +1,7 @@
 # Nega Nagô v2 — plano de UI/UX (dez 2026)
 
+> Ordem (dez 2026): a marca vem primeiro, ver `PLANO-marca.md`. Este plano de produto aplica a marca nova.
+
 Objetivo do Erick: levar o Nega Nagô a um nível de craft de produto que se sustente numa entrevista em Meta, Netflix,
 Amazon ou TikTok. A v1 funciona e foi validada (agendamentos 16 → 40/mês; passos 6 → 3). A v2 não troca o que funciona:
 melhora a experiência e prova a melhora com dados.
