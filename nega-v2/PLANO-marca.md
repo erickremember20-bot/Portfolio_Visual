@@ -14,7 +14,7 @@ nada de 80 peças que ninguém vai usar. Cada peça nasce de um momento real da 
 - **Fotos v1:** estilos em manequim (rosto liso), galeria com clientes reais.
 
 ## 1. Descoberta (antes de desenhar)
-- **Conversa com a Maiara (60 min):** como ela quer ser vista, o que a cliente elogia, o que irrita no atendimento,
+- **Conversa com a Mayara (60 min):** como ela quer ser vista, o que a cliente elogia, o que irrita no atendimento,
   o que ela repete todo dia no WhatsApp (isso vira peça), limites (religião, termos, preço público ou não).
 - **5 clientes (15 min cada, WhatsApp de voz):** por que escolheram ela, medo antes de trançar, o que acontece nas 6–8 h,
   o que precisam saber depois.
@@ -23,14 +23,14 @@ nada de 80 peças que ninguém vai usar. Cada peça nasce de um momento real da 
   dois eixos (popular ↔ premium, genérico ↔ autoral). Objetivo: achar o espaço que ninguém ocupa.
 - Entregável: 1 página de insights com citações reais (sem inventar).
 
-## 2. Estratégia (1 página, aprovada pela Maiara)
+## 2. Estratégia (1 página, aprovada pela Mayara)
 - **Território proposto (validar na descoberta):** *beleza preta de alto padrão, feita à mão.* A trança como coroa,
   ofício e herança; luxo pelo cuidado e pelo tempo dedicado, não pelo dourado.
 - Propósito, posicionamento ("Para ___ que ___, a Nega Nagô é ___ porque ___"), 3 pilares, personalidade (4 traços com
   "é / não é"), voz (exemplos de frase certa e errada, a partir das mensagens reais dela).
 - Já na voz da v1: "Bora agendar a coroa!", "dia da beleza", "regrinhas". Manter o calor e o vocabulário dela.
 - **Sensibilidade cultural:** "nagô" nomeia, no Brasil, os povos de origem iorubá e a trança rente ao couro cabeludo.
-  Símbolos religiosos (búzios, orixás, adinkras) só se a Maiara quiser e com o sentido certo; nada de "tribal" genérico.
+  Símbolos religiosos (búzios, orixás, adinkras) só se a Mayara quiser e com o sentido certo; nada de "tribal" genérico.
 
 ## 3. Identidade visual
 - **Símbolo:** o nó fica. Construção em grade, peso ajustado para 16 px (favicon) e para 2 m (fachada/banner).
@@ -60,7 +60,7 @@ Três caminhos (recomendo o B):
   marca), cada um com um penteado: Box Braids, Nagô, Fulani, Twist, Knotless. Rosto mínimo (olhos e boca simples), sem
   traço racial desenhado: a identidade preta está no ofício, na fibra, nas coroas e nas cores. Personalidade ligada ao
   estilo (a Knotless é leve, a Nagô é a mais velha e sábia, a Box Braids é a festeira...). Ninguém tem isso.
-- **C · Retrato ilustrado da Maiara:** um único avatar elegante (não cartum) para assinar mensagens. Só com o
+- **C · Retrato ilustrado da Mayara:** um único avatar elegante (não cartum) para assinar mensagens. Só com o
   consentimento dela; pode conviver com o B.
 
 **Técnica:** 3D é o certo para o B (a fibra trançada só convence com volume, luz e textura, como nos "dots").
@@ -79,7 +79,7 @@ Três caminhos (recomendo o B):
 | Escolher | Site v2 (produto), com as Coroinhas nos estados | Site |
 | Agendar | Figurinhas: "recebi seu pedido", "sinal confirmado", "te espero!" | WhatsApp |
 | Confirmar | Cartão do PIX do sinal (valor, chave, prazo) | WhatsApp |
-| Véspera | Lembrete D-1 com "o que trazer / como vir" (da lista real da Maiara) | WhatsApp |
+| Véspera | Lembrete D-1 com "o que trazer / como vir" (da lista real da Mayara) | WhatsApp |
 | Dia da beleza | "Seu dia" — linha do tempo das 6–8 h (pausas, lanche, foto no fim) | WhatsApp / impresso |
 | Depois | Cartão de cuidados com a trança + quando voltar | WhatsApp + impresso |
 | Voltar e indicar | Cartão de indicação com QR | Impresso / WhatsApp |
@@ -93,12 +93,12 @@ certos e errados) → voz → aplicações. Mesmo padrão de documentação que 
 ## 7. Como isso vira um case de nível Google
 Mostrar **marca e produto como um sistema só**, com processo e evidência: descoberta com citações reais, decisões com
 trade-off (ex.: por que objetos e não pessoas nos personagens), o pattern nascido do ofício, tokens iguais no Figma e no
-código, a jornada inteira coberta, e o resultado medido no funil (GA4) e nos agendamentos da Maiara.
+código, a jornada inteira coberta, e o resultado medido no funil (GA4) e nos agendamentos da Mayara.
 
 ## 8. Etapas e aprovações
 1. Descoberta → insights (✋ Erick)
-2. Estratégia (✋ Maiara)
-3. Identidade: símbolo, cor, tipo, pattern — 2 rotas lado a lado (✋ Maiara)
+2. Estratégia (✋ Mayara)
+3. Identidade: símbolo, cor, tipo, pattern — 2 rotas lado a lado (✋ Mayara)
 4. Coroinhas: 2D no Figma → teste 3D de uma (✋) → as cinco
 5. Materiais de apoio
 6. Brand book

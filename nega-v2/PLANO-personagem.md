@@ -2,7 +2,7 @@
 
 > **Pesquisa sintética.** As personas e reações abaixo foram simuladas a partir do que sabemos do projeto
 > (os testes de usabilidade da v1 e o público descrito pelo Erick: 70–80% mulheres). Não são entrevistas reais.
-> Servem para orientar o desenho e precisam ser confirmadas com a Maiara e com 5 clientes (ver PLANO-marca.md, etapa 1).
+> Servem para orientar o desenho e precisam ser confirmadas com a Mayara e com 5 clientes (ver PLANO-marca.md, etapa 1).
 
 ## 1. Referências do Erick e o que tiramos de cada uma
 | Referência | O que levamos | O que deixamos |
@@ -13,7 +13,7 @@
 
 ## 2. Pesquisa sintética: quem usa e o que precisa sentir
 - **A cliente fiel** (mulher negra, 25–40, faz trança a cada 2–3 meses, agenda pelo celular à noite). Quer ver se tem vaga e quanto custa, sem conversa longa. A personagem não pode atrasar: aparece nos momentos de espera e de confirmação, nunca na frente da escolha.
-- **A primeira vez** (nunca fez com a Maiara). Insegura com preço, tempo de sessão, sinal no PIX e cuidados. Aqui a personagem acalma: explica o sinal, comemora o agendamento, lembra dos cuidados.
+- **A primeira vez** (nunca fez com a Mayara). Insegura com preço, tempo de sessão, sinal no PIX e cuidados. Aqui a personagem acalma: explica o sinal, comemora o agendamento, lembra dos cuidados.
 - **O cliente homem** (nagô, 20–35). A personagem pode ser menina, desde que seja simpática e não infantil: pelúcia premium, cor da marca, dourado discreto. Fica aberta uma companheira/companheiro de locs para a família (o emoji do menino).
 - **Riscos a evitar:** caricatura de pessoas negras (nada de lábios, nariz ou traços exagerados: o rosto é só olhos de botão); ar infantil (resolve com material, paleta contida e um detalhe dourado); personagem que fala demais (ela aparece em 6 momentos, não em toda tela).
 
@@ -32,7 +32,7 @@ Duolingo (o personagem reage dentro do fluxo e vira a voz das notificações), H
 1. Primeira versão "dot" com as tranças no padrão do emoji → aprovação do Erick.
 2. Acabamento final + expressões → Figma (seção nova).
 3. Página interativa com os 6 estados (código, sem software externo).
-4. Validação com a Maiara e 5 clientes (troca a pesquisa sintética por real).
+4. Validação com a Mayara e 5 clientes (troca a pesquisa sintética por real).
 
 ## 6. Direção escolhida: 2D flat (dez 2026)
 Erick escolheu a variação 2 (com sorriso) e pediu o acabamento **flat**, no nível de um mascote de produto
@@ -53,6 +53,6 @@ deles: levamos só o método (cor chapada, poucas formas, um rosto que muda e um
   do ombro) e saem pela lateral nos gestos. Alcance curto de propósito: nada de braços compridos.
 - **8 estados:** neutra, oi, pensando, avisando, comemorando, cuidando, ops (erro) e dormindo.
 - **Camada de campanha:** as miçangas são o espaço da campanha (trocam de cor), mais um acessório e um objeto na mão.
-  Feitas: Copa do Mundo, Carnaval, Natal. Próximas possíveis: São João, Dia das Mães, Consciência Negra (a definir com a Maiara).
+  Feitas: Copa do Mundo, Carnaval, Natal. Próximas possíveis: São João, Dia das Mães, Consciência Negra (a definir com a Mayara).
 - Aprovada por Erick (dez 2026: "Muito bom"), com o nome **Maya**.
 - Folha: `coroinhas/v3/folha-maya.jpg`.

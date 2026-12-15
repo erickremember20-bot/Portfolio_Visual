@@ -13,7 +13,7 @@ ficar na frente de uma escolha. O motion é o do Duolingo no princípio (todo to
 cresce com o progresso), não na aparência.
 
 ## 2. Pesquisa sintética (simulação, não é teste com pessoas)
-Percorri o protótipo no papel das três personas do `PLANO-personagem.md`. São hipóteses para validar com a Maiara e clientes.
+Percorri o protótipo no papel das três personas do `PLANO-personagem.md`. São hipóteses para validar com a Mayara e clientes.
 
 | Persona | Onde travaria na v1 | O que o protótipo faz | Hipótese a validar |
 |---|---|---|---|
@@ -75,7 +75,7 @@ número e complemento na mesma linha da sugestão.
 - O botão "Enviar no Zap" nunca foi acionado no QA; o pós-envio foi testado chamando o estado direto.
 
 ## 6. Próximos passos
-1. Teste com a Maiara e 5 clientes (as três personas), medindo tempo até a revisão e perguntas no Zap.
+1. Teste com a Mayara e 5 clientes (as três personas), medindo tempo até a revisão e perguntas no Zap.
 2. GA4 (eventos já no `dataLayer`: `escolher_tamanho`, `agendamento_completo` com segundos).
 3. Página da Maya no Figma (componentes + variáveis), a partir de `coroinhas/v3/svg-figma/`.
 
@@ -86,9 +86,9 @@ Skills: design-taste-frontend e ui-ux-pro-max (só as regras dos SKILL.md; os sc
 frontend-design no lugar de "beautiful design", que não existe na lista.
 
 Decisões:
-1. **Hero editorial com a Maiara.** A foto dela (recortada do banner da v1, sem o texto embutido) ocupa a tela; o título vivo
+1. **Hero editorial com a Mayara.** A foto dela (recortada do banner da v1, sem o texto embutido) ocupa a tela; o título vivo
    "Sua coroa, trançada à mão." fica abaixo do queixo, sobre a camisa escura. O banner com texto queimado na imagem saiu.
-   A foto original tem 409 × 511 px úteis: foi ampliada 2× (Lanczos + nitidez leve). **Pedir à Maiara a foto em alta.**
+   A foto original tem 409 × 511 px úteis: foi ampliada 2× (Lanczos + nitidez leve). **Pedir à Mayara a foto em alta.**
 2. **Barra transparente que vira vidro** cacau (blur 18 px) quando a página rola.
 3. **Doca de vidro** sobreposta ao fim da foto: Maya + fala, próxima vaga, "Escolher minha trança" (rola até o catálogo e põe o
    foco no primeiro estilo) e "Como agendar". "Regrinhas" foi para a barra.

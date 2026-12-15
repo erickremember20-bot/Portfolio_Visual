@@ -22,7 +22,7 @@ sem inventar regra nenhuma.
 
 **Nega Nagô** (Nega_Nago_Final, página 05 · Componentes):
 - 4 famílias: 01 Ações (o que leva a pessoa adiante), 02 Seleção (o que a pessoa escolhe), 03 Entrada (o que a pessoa digita), 04 Estrutura (repetição sem interação).
-- Modelo de estados escrito: Default em repouso; Hover só em quem tem mouse, nunca o único jeito de entender a tela; Pressed = "apertado e escolhido são a mesma coisa" no vocabulário da Maiara, a borda passa de 1 px cinza para 2 px terracota; Disabled = existe mas não pode agora; a borda é desenhada por dentro, nada dança na tela.
+- Modelo de estados escrito: Default em repouso; Hover só em quem tem mouse, nunca o único jeito de entender a tela; Pressed = "apertado e escolhido são a mesma coisa" no vocabulário da Mayara, a borda passa de 1 px cinza para 2 px terracota; Disabled = existe mas não pode agora; a borda é desenhada por dentro, nada dança na tela.
 - Regras por componente: botão Terracota para avançar e Zap **só** no botão que abre o WhatsApp; célula do calendário 43×38, não é quadrada; checkbox adicional R$80 nas nagô, R$120 nas box braids, quem não tem a opção não mostra a linha; campo com rótulo sempre visível; resumo Normal/Destaque/Total.
 - Não há variáveis locais no arquivo: a página de tokens no vídeo mostra os estilos de texto reais (Roboto Condensed) e as cores usadas, ligadas às custom properties do código (`--terracota`), sem dizer que são variáveis do Figma.
 

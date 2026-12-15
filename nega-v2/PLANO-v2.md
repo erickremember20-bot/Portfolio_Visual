@@ -74,7 +74,7 @@ Meta: tela 3 de **2,3 → ≤ 1,2 telas** em 390 × 844; zero alvo abaixo de 44 
 
 ## 6. Telas 1 e 2
 - **Home:** hero com a especialista e a prova (+13 anos, Zumbi dos Palmares) sem perder a grade logo na primeira dobra;
-  duração e "a partir de R$" no card do estilo (decidir com a Maiara se mostra preço); galeria com fotos reais maiores.
+  duração e "a partir de R$" no card do estilo (decidir com a Mayara se mostra preço); galeria com fotos reais maiores.
 - **Produto:** foto maior (~45% da primeira tela); tamanhos como lista com ilustração de comprimento (já existe), preço e
   duração alinhados; rodapé fixo só aparece com valor quando há tamanho escolhido ("Escolha um tamanho" no lugar de "—").
 - **Voltar** com 44 px e o gesto do navegador preservado (cada tela com estado no histórico).
@@ -103,7 +103,7 @@ de controle; campos a 16 px (sem zoom no iOS); `lang="pt-BR"`.
 GA4 com eventos do funil (sem dado pessoal): `ver_estilo`, `escolher_tamanho`, `abrir_agendamento`, `escolher_dia`,
 `escolher_periodo`, `escolher_local`, `escolher_pagamento`, `abrir_resumo`, `clique_zap`, `agenda_erro`.
 Comparar v1 × v2: taxa de clique no Zap por visita à tela 3, tempo até o clique, onde abandona. Agendamentos reais continuam
-contados pela Maiara. Até haver dado, o case diz "em medição".
+contados pela Mayara. Até haver dado, o case diz "em medição".
 
 ## 11. Entregáveis
 1. Figma v2 (seção nova; a v1 fica intacta): fluxo, 3 telas em 390 e 1440, componentes, estados, documentação.
@@ -112,7 +112,7 @@ contados pela Maiara. Até haver dado, o case diz "em medição".
 3. Case v2 no portfólio: antes/depois medido, decisões e trade-offs.
 
 ## 12. Restrições
-Nunca clicar ou disparar "Finalizar e enviar no Zap" / `enviarZap()` em teste. Não mudar a regra da agenda que a Maiara usa.
+Nunca clicar ou disparar "Finalizar e enviar no Zap" / `enviarZap()` em teste. Não mudar a regra da agenda que a Mayara usa.
 Não inventar números. Chave do Google fora do git.
 
 ## Fontes
