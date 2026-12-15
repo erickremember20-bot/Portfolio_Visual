@@ -129,11 +129,11 @@ def tuft(x, y, a, w=10):
 
 # ---------------------------------------------------------------- shared defs: gradients, soft blur, lighting
 DEFS = f'''<defs>
-<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
-<filter id="blur8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
-<filter id="blur18" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+<filter id="soft" filterUnits="userSpaceOnUse" x="-100" y="-100" width="600" height="700"><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="blur8" filterUnits="userSpaceOnUse" x="-100" y="-100" width="600" height="700"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="blur18" filterUnits="userSpaceOnUse" x="-100" y="-100" width="600" height="700"><feGaussianBlur stdDeviation="18"/></filter>
 <radialGradient id="skin" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="{SKIN_LI}"/><stop offset=".5" stop-color="{SKIN}"/><stop offset="1" stop-color="#7A2F10"/></radialGradient>
-<radialGradient id="scalp" cx="40%" cy="25%" r="80%"><stop offset="0" stop-color="#7A3418"/><stop offset="1" stop-color="#3A1408"/></radialGradient>
+<radialGradient id="scalp" cx="40%" cy="25%" r="80%"><stop offset="0" stop-color="#3E1A0C"/><stop offset="1" stop-color="#1A0904"/></radialGradient>
 <radialGradient id="foot" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#B9532A"/><stop offset="1" stop-color="#6E2A10"/></radialGradient>
 <radialGradient id="lobe" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#55301E"/><stop offset=".55" stop-color="{HAIR}"/><stop offset="1" stop-color="{HAIR_DK}"/></radialGradient>
 <radialGradient id="eye" cx="50%" cy="70%" r="70%"><stop offset="0" stop-color="#5B2C15"/><stop offset=".45" stop-color="#2A1108"/><stop offset="1" stop-color="{EYE}"/></radialGradient>
@@ -150,10 +150,6 @@ def hairline(x):
 
 def body():
     fib = []
-    for k in range(-10, 11):
-        x = 200 + k * 16
-        fib.append(f'<path d="M{x},50 C{x+16},150 {x-12},280 {x+8},430" stroke="#FFB27E" stroke-width="2.4" fill="none" opacity=".13" stroke-linecap="round"/>')
-        fib.append(f'<path d="M{x+8},50 C{x-6},170 {x+18},300 {x},430" stroke="#6E2A10" stroke-width="1.6" fill="none" opacity=".12" stroke-linecap="round"/>')
     hl = ' L'.join(f'{x},{hairline(x) + 10:.1f}' for x in range(30, 371, 10))
     return f'''<g id="body">
 <ellipse cx="200" cy="424" rx="132" ry="13" fill="#3A1A0C" opacity=".16" filter="url(#soft)"/>
@@ -290,7 +286,52 @@ def rota_c():
         over.append(hanging(P, ['gold', 'woodD', 'cream', 'woodL', 'pearl'] if s < 0 else ['gold', 'woodL', 'pearl', 'woodD', 'cream'], w=14))
     return '', ''.join(front), ''.join(over)
 
-ROUTES = {'a': rota_a, 'b': rota_b, 'c': rota_c}
+def contour():
+    """the body's upper outline from the left side over the top to the right side, as an evenly sampled list."""
+    P = bez((48, 258), (54, 150), (108, 64), (200, 64), 200)[:-1] + bez((200, 64), (292, 64), (346, 150), (352, 258), 200)
+    return resample(P, 1.0)
+
+def rows_head(n=15, w=21, sweep=0.0, y_side=212, centre_w=None):
+    """rows that fill the whole head: each runs from its spot on the top outline down to its spot on the hairline,
+    bowing outward like a meridian, so the hair follows the head's shape right to the edge."""
+    C = contour()
+    i0 = next(i for i, (x, y) in enumerate(C) if y < y_side)
+    i1 = len(C) - 1 - next(i for i, (x, y) in enumerate(reversed(C)) if y < y_side)
+    out = []
+    order = sorted(range(n), key=lambda r: -abs(r - (n - 1) / 2))   # outer rows first, centre on top
+    for r in order:
+        k = -1 + 2 * r / (n - 1)
+        tx, ty = C[int(i0 + (i1 - i0) * (k + 1) / 2)]
+        # pull the root a little inside the outline so the lobes sit on the edge, not past it
+        dx, dy = 200 - tx, 250 - ty; L = math.hypot(dx, dy); tx += dx / L * w * 0.28; ty += dy / L * w * 0.28
+        hx = 200 + k * 146; hy = hairline(hx)
+        def push(px, py, d):
+            ex, ey = px - 200, py - 300; l = math.hypot(ex, ey); return px + ex / l * d, py + ey / l * d
+        p1 = push(tx + (hx - tx) * 0.33 + sweep * 12 * (1 - abs(k)), ty + (hy - ty) * 0.33, 16)
+        p2 = push(tx + (hx - tx) * 0.70 - sweep * 8 * (1 - abs(k)), ty + (hy - ty) * 0.70, 7)
+        P = bez((tx, ty), p1, p2, (hx, hy), 100)
+        ww = centre_w if (centre_w and r == (n - 1) // 2) else w
+        out.append(plait(P, ww, grow=lambda u: (1.3 - 0.3 * u) * (0.8 + 0.2 * min(1, (1 - u) * 6))))
+    return ''.join(out)
+
+def rota_d():
+    """D · Moldura + Laterais (C with A): rows fill the whole head, a centre braid with a gold cuff,
+    two slim braids each side in front of the face, two loose braids each side behind, few beads."""
+    back = []
+    for s in (-1, 1):
+        for k, (x0, y1, kinds) in enumerate([(138, 330, ['woodL', 'cream']), (152, 352, ['pearl'])]):
+            X = 200 + s * x0
+            back.append(hanging([(X, 170), (200 + s * 166, 214), (200 + s * 170, 270), (200 + s * (166 - k * 8), y1)], kinds, w=15))
+    front = [cap(), rows_head(n=19, w=19, sweep=0.5, centre_w=22), hair_light()]
+    front.append(bead(200, hairline(200) - 3, 'gold', 12, 0))
+    over = []
+    for s in (-1, 1):
+        for x0, y1, kinds in [(102, 318, ['gold', 'woodD', 'cream']), (120, 290, ['gold', 'pearl'])]:
+            X = 200 + s * x0
+            over.append(hanging([(X, hairline(X) - 10), (X + s * 6, 230), (X + s * 3, 262), (X + s * 9, y1)], kinds, w=13, cuff=False))
+    return ''.join(back), ''.join(front), ''.join(over)
+
+ROUTES = {'a': rota_a, 'b': rota_b, 'c': rota_c, 'd': rota_d}
 
 def character(route, mood='oi'):
     back, front, over = ROUTES[route]()
