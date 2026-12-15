@@ -6,7 +6,7 @@ face, arms and feet live on that surface in simple 3D and are projected flat, so
 Every part is its own <g id> so the interactive page can animate it.
 
 usage: python3 nago_flat.py OUTDIR   -> one SVG per pose (see POSES)"""
-import math, os, sys
+import math, re, os, sys
 from math import sin, cos, radians as rad
 
 CX, YC, R, RY = 200.0, 262.0, 148.0, 184.0
@@ -140,7 +140,7 @@ def normals(S):
         N.append((dx / L, dy / L, -dy / L, dx / L))  # tangent, normal
     return N
 
-def braid2d(pts, ws, parity=0, tip=False, pal=PAL):
+def braid2d(pts, ws, parity=0, tip=False, pal=PAL, clip=None, name=None):
     """flat 3-strand plait: a band with a scalloped outline (dark rim) and alternating V creases, one flat light per lobe."""
     if len(pts) < 2:
         return ''
@@ -162,14 +162,19 @@ def braid2d(pts, ws, parity=0, tip=False, pal=PAL):
         Rr = [(x - n[2] * w * scale / 2, y - n[3] * w * scale / 2) for (x, y), n, w in zip(S, N, W)]
         return L, Rr
     L, Rr = band(1.0)
+    G = {'rim': [], 'body': [], 'crease': [], 'light': [], 'cw': [], 'lw': []}
+    G['rim'].append(Polygon(L + Rr[::-1]).buffer(1.75, quad_segs=6))
     rim.append(f'<path d="{poly(L + Rr[::-1])}" fill="{pal["hair"]}" stroke="{pal["hair"]}" stroke-width="3.5" stroke-linejoin="round"/>')
     for e in (0, -1):
         rim.append(f'<circle cx="{f(S[e][0])}" cy="{f(S[e][1])}" r="{f(W[e]/2 + 1.75)}" fill="{pal["hair"]}"/>')
+        G['rim'].append(Point(S[e]).buffer(W[e]/2 + 1.75, quad_segs=8))
     L2, R2 = band(0.82)
     body.append(f'<path d="{poly(L2 + R2[::-1])}" fill="{pal["lobe"]}"/>')
     body.append(f'<circle cx="{f(S[0][0])}" cy="{f(S[0][1])}" r="{f(W[0]*0.41)}" fill="{pal["lobe"]}"/>')
+    G['body'] += [Polygon(L2 + R2[::-1]).buffer(0), Point(S[0]).buffer(W[0]*0.41, quad_segs=8)]
     if not tip:
         body.append(f'<circle cx="{f(S[-1][0])}" cy="{f(S[-1][1])}" r="{f(W[-1]*0.41)}" fill="{pal["lobe"]}"/>')
+        G['body'].append(Point(S[-1]).buffer(W[-1]*0.41, quad_segs=8))
     k = parity
     for j, i in enumerate(st):
         w = W[i]
@@ -181,15 +186,21 @@ def braid2d(pts, ws, parity=0, tip=False, pal=PAL):
         bx, by = x + nx * sd * w * 0.36, y + ny * sd * w * 0.36
         rim.append(f'<circle cx="{f(bx)}" cy="{f(by)}" r="{f(w*0.2 + 1.75)}" fill="{pal["hair"]}"/>')
         body.append(f'<circle cx="{f(bx)}" cy="{f(by)}" r="{f(w*0.2)}" fill="{pal["lobe"]}"/>')
+        G['rim'].append(Point((bx, by)).buffer(w*0.2 + 1.75, quad_segs=6))
+        G['body'].append(Point((bx, by)).buffer(w*0.2, quad_segs=6))
         # crease: from this side's edge, diagonally forward to the centre line
         ax_, ay_ = x + nx * sd * w * 0.44 - tx * w * 0.1, y + ny * sd * w * 0.44 - ty * w * 0.1
         cx_, cy_ = x - nx * sd * w * 0.06 + tx * w * 0.3, y - ny * sd * w * 0.06 + ty * w * 0.3
         mx, my = (ax_ + cx_) / 2 + tx * w * 0.06, (ay_ + cy_) / 2 + ty * w * 0.06
+        G['crease'].append([((1-t)**2*ax_ + 2*(1-t)*t*mx + t*t*cx_, (1-t)**2*ay_ + 2*(1-t)*t*my + t*t*cy_) for t in (0, .25, .5, .75, 1)])
+        G['cw'].append(max(2.2, w*0.085))
         marks.append(f'<path d="M{f(ax_)},{f(ay_)} Q{f(mx)},{f(my)} {f(cx_)},{f(cy_)}" fill="none" stroke="{pal["hair"]}" '
                      f'stroke-width="{f(max(2.2, w*0.085))}" stroke-linecap="round"/>')
         # flat light on the lobe, just behind the crease
         hx0, hy0 = x + nx * sd * w * 0.3 - tx * w * 0.2, y + ny * sd * w * 0.3 - ty * w * 0.2
         hx1, hy1 = x + nx * sd * w * 0.04 - tx * w * 0.02, y + ny * sd * w * 0.04 - ty * w * 0.02
+        G['light'].append([(hx0, hy0), (hx1, hy1)])
+        G['lw'].append(max(2.0, w*0.075))
         marks.append(f'<path d="M{f(hx0)},{f(hy0)} L{f(hx1)},{f(hy1)}" stroke="{pal["lobe_li"]}" '
                      f'stroke-width="{f(max(2.0, w*0.075))}" stroke-linecap="round"/>')
     tipsvg = ''
@@ -200,7 +211,93 @@ def braid2d(pts, ws, parity=0, tip=False, pal=PAL):
         e = (x + tx * w * 0.8 + nx * w * 0.05, y + ty * w * 0.8 + ny * w * 0.05)
         tipsvg = (f'<path d="M{f(a1[0])},{f(a1[1])} C{f(a1[0] + tx*w*0.4)},{f(a1[1] + ty*w*0.4)} {f(e[0] + nx*w*0.1)},{f(e[1] + ny*w*0.1)} {f(e[0])},{f(e[1])} '
                   f'C{f(e[0] - nx*w*0.18)},{f(e[1] - ny*w*0.18)} {f(a2[0] + tx*w*0.45)},{f(a2[1] + ty*w*0.45)} {f(a2[0])},{f(a2[1])}Z" fill="{pal["hair"]}"/>')
+        G['rim'].append(path_poly(tipsvg.split('d="')[1].split('"')[0]))
+    if FIGMA:
+        return braid_figma(G, pal, clip, name)
     return tipsvg + ''.join(rim) + ''.join(body) + ''.join(marks)
+
+
+# ------------------------------------------------------------------ Figma export (clean, editable layers)
+# python3 nago_flat.py svg-figma figma: each braid run becomes 4 named layers (outline, lobes, creases, lights), shapes
+# merged with shapely and cut to the head outline (no masks, no hundreds of circles), groups named in Portuguese.
+FIGMA = False
+from shapely.geometry import Polygon, Point, LineString, MultiLineString
+from shapely.ops import unary_union
+
+def path_poly(d, n=16):
+    """polygon from an M/C/L/Z path string (absolute)."""
+    toks = re.findall(r'[MCLZ]|-?\d+(?:\.\d+)?', d)
+    pts, i, cmd, cur = [], 0, None, None
+    nums = []
+    while i < len(toks):
+        t = toks[i]
+        if t in 'MCLZ':
+            cmd = t; i += 1
+            if t == 'Z':
+                continue
+            continue
+        k = {'M': 2, 'L': 2, 'C': 6}[cmd]
+        v = [float(x) for x in toks[i:i + k]]; i += k
+        if cmd in 'ML':
+            cur = (v[0], v[1]); pts.append(cur)
+        else:
+            p1, p2, p3 = (v[0], v[1]), (v[2], v[3]), (v[4], v[5])
+            for j in range(1, n + 1):
+                pts.append(_cub(cur, p1, p2, p3, j / n))
+            cur = p3
+    return Polygon(pts).buffer(0)
+
+def geom_d(g, tol=0.12):
+    g = g.simplify(tol, preserve_topology=True)
+    out = []
+    polys = [g] if g.geom_type == 'Polygon' else [p for p in getattr(g, 'geoms', []) if p.geom_type == 'Polygon']
+    for pg in polys:
+        if pg.is_empty or pg.area < 1:
+            continue
+        for ring in [pg.exterior] + list(pg.interiors):
+            c = list(ring.coords)[:-1]
+            out.append('M' + ' '.join(f'{f(x)},{f(y)}' for x, y in c) + 'Z')
+    return ''.join(out)
+
+def lines_d(lines, clip):
+    out = []
+    for ln in lines:
+        g = LineString(ln)
+        if clip is not None:
+            g = g.intersection(clip)
+        parts = [g] if g.geom_type == 'LineString' else [p for p in getattr(g, 'geoms', []) if p.geom_type == 'LineString']
+        for p in parts:
+            if p.length > 0.8:
+                out.append('M' + ' '.join(f'{f(x)},{f(y)}' for x, y in p.coords))
+    return ''.join(out)
+
+def braid_figma(G, pal, clip, name):
+    rim = unary_union(G['rim'])
+    body = unary_union(G['body'])
+    if clip is not None:
+        rim, body = rim.intersection(clip), body.intersection(clip)
+    cw = sum(G['cw']) / len(G['cw']) if G['cw'] else 2.4
+    lw = sum(G['lw']) / len(G['lw']) if G['lw'] else 2.2
+    cr, li = lines_d(G['crease'], clip), lines_d(G['light'], clip)
+    o = [f'<path id="Contorno" d="{geom_d(rim)}" fill="{pal["hair"]}"/>',
+         f'<path id="Gomos" d="{geom_d(body)}" fill="{pal["lobe"]}"/>']
+    if cr:
+        o.append(f'<path id="Vincos" d="{cr}" fill="none" stroke="{pal["hair"]}" stroke-width="{f(cw)}" stroke-linecap="round" stroke-linejoin="round"/>')
+    if li:
+        o.append(f'<path id="Luzes" d="{li}" fill="none" stroke="{pal["lobe_li"]}" stroke-width="{f(lw)}" stroke-linecap="round"/>')
+    return f'<g id="{name or "Trança"}">{"".join(o)}</g>'
+
+HEAD_CLIP = None
+def head_clip():
+    global HEAD_CLIP
+    if HEAD_CLIP is None:
+        from shapely import affinity
+        HEAD_CLIP = affinity.scale(path_poly(BODY, 24), 1.035, 1.035, origin=(200, 262))
+    return HEAD_CLIP
+
+FIGMA_NAMES = {'rig': 'Maya', 'back': 'Atrás', 'body': 'Corpo', 'hair-cap': 'Couro cabeludo', 'face': 'Rosto',
+               'arms-under': 'Mãos no colo', 'braids': 'Tranças', 'beads': 'Miçangas', 'headwear': 'Acessório de cabeça',
+               'arms': 'Braços', 'held': 'Na mão'}
 
 
 # ------------------------------------------------------------------ hair model
@@ -464,7 +561,9 @@ def character(**kw):
     tips = {(s, i): (Q[-1], Q[-8], H[-1]) for s, i, Q, Wd, H in braids}
 
     def run_svg(fr, side, i, pts, ws, is_last):
-        return braid2d(pts, ws, parity=i % 2, tip=is_last, pal=pal)
+        nm = ('Mechinha' if i == 0 else f'Fileira {i}') + (' · esquerda' if side == -1 else ' · direita') + (' · solta' if fr[1] else '')
+        clip = head_clip() if (FIGMA and not fr[1]) else None
+        return braid2d(pts, ws, parity=i % 2, tip=is_last, pal=pal, clip=clip, name=nm)
 
     # mark which run is the last of its braid (tip)
     last_idx = {}
@@ -475,8 +574,8 @@ def character(**kw):
     hid = f'head{int(o["yaw"])}{abs(hash(str(o.get("outfit"))+str(o["flare"])))%9999}'
     clip_def = (f'<clipPath id="{hid}"><path d="{BODY}" transform="translate(200 262) scale(1.035) translate(-200 -262)"/></clipPath>')
     for k, ((front, hanging), side, i, pts, ws, zs) in enumerate([(r[0], *r[1:]) for r in runs]):
-        svg = run_svg(front, side, i, pts, ws, last_idx[(side, i)] == k)
-        if not hanging:
+        svg = run_svg((front, hanging), side, i, pts, ws, last_idx[(side, i)] == k)
+        if not hanging and not FIGMA:
             svg = f'<g clip-path="url(#{hid})">{svg}</g>'   # rows lie on the head: the head keeps its own outline
         zm = sum(zs) / len(zs) + (1000 if i == 0 else 0) + (0 if hanging else -400)
         (front_braids if front else back).append((zm, svg))
@@ -575,7 +674,10 @@ def character(**kw):
     shade = (f'<clipPath id="bc{int(o["yaw"])}"><path d="{BODY}"/></clipPath>'
              f'<path clip-path="url(#bc{int(o["yaw"])})" d="M360,250 C360,330 300,382 200,382 C140,382 92,366 70,340 '
              f'C120,358 170,362 214,356 C290,346 336,312 360,250Z" fill="{pal["shade"]}"/>')
-    body = [f'<path d="{BODY}" fill="{pal["felt"]}"/>', shade]
+    if FIGMA:
+        sh_d = ('M360,250 C360,330 300,382 200,382 C140,382 92,366 70,340 C120,358 170,362 214,356 C290,346 336,312 360,250Z')
+        shade = f'<path id="Sombra" d="{geom_d(path_poly(sh_d).intersection(path_poly(BODY, 24)))}" fill="{pal["shade"]}"/>'
+    body = [f'<path id="Feltro" d="{BODY}" fill="{pal["felt"]}"/>', shade]
 
     cap = f'<path d="{cap_path(v, 0.0)}" fill="{pal["scalp"]}"/>'
     # centre part: visible stretch of the meridian
@@ -606,7 +708,7 @@ def character(**kw):
            f'translate(200 372) scale({f(o["sx"])} {f(o["sy"])}) translate(-200 -372)">'
            f'<g id="back">{out_back}{"".join(s for _, s in feet)}{"".join(arms_back)}{"".join(s for _, s in back)}</g>'
            f'<g id="body">{"".join(body)}{out_body}</g>'
-           f'<g id="hair-cap">{clip_def}{cap}{part_svg}</g>'
+           f'<g id="hair-cap">{"" if FIGMA else clip_def}{cap}{part_svg}</g>'
            f'<g id="face">{"".join(face)}</g>'
            f'<g id="arms-under">{"".join(arms_under)}</g>'
            f'<g id="braids">{"".join(s for _, s in front_braids)}<g id="beads">{"".join(acc)}</g></g>'
@@ -772,6 +874,8 @@ OUTFITS = {
 
 def render(name, fx='', **kw):
     inner, _ = character(**kw)
+    if FIGMA and fx:
+        fx = f'<g id="Efeitos">{fx}</g>'
     return svg_doc(inner, fx)
 
 
@@ -807,10 +911,16 @@ POSES = {
 
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), 'svg')
+    FIGMA = len(sys.argv) > 2 and sys.argv[2] == 'figma'
     os.makedirs(out, exist_ok=True)
     for k, p in POSES.items():
         p = dict(p)
         fx = p.pop('fx', '')
+        doc = render(k, fx, **p)
+        if FIGMA:
+            for a, b in FIGMA_NAMES.items():
+                doc = doc.replace(f'<g id="{a}"', f'<g id="{b}"')
+            doc = doc.replace('<ellipse cx="200" cy="384"', '<ellipse id="Sombra no chão" cx="200" cy="384"', 1)
         with open(os.path.join(out, f'{k}.svg'), 'w') as fh:
-            fh.write(render(k, fx, **p))
+            fh.write(doc)
     print('ok', len(POSES))
