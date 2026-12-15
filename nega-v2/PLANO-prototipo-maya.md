@@ -109,3 +109,49 @@ Decisões:
 QA (Playwright): 0 erros no console em 360, 390, 768 e 1440 e com movimento reduzido; sem rolagem lateral; nenhum texto < 12 px;
 0 alvos < 44 px; carrossel testado em clique, teclado, arrastar, pausa e movimento reduzido; arquivo único abre por file:// (0
 imagens quebradas). Altura da Home a 390 px: 3.175 px.
+
+## 8. Hero v3 e tipografia (15/12/2026)
+O Erick gostou da Home v2 mas "odiou" o hero. Era grande demais: no Android de 360 px, e até no S24 Ultra dele, era preciso
+rolar até o botão. Pediu um hero moderno e chapado, que misture beleza com app de entrega, comunique no primeiro segundo, dê
+acesso rápido às tranças e mostre a data disponível.
+
+Decisões:
+1. **Três heróis compactos (A, B, C) para escolher.** Venceu o B: perfil da Mayara, título, atalhos redondos para as tranças,
+   cartão da próxima vaga com a Maya e o botão. Pedido seguinte: versão escura, com a primeira dobra em marrom (espresso) e o
+   catálogo no creme.
+2. **"Cinema contido".** A 1ª versão escura (várias luzes, degradê no título e no botão, brilho automático no cartão) ficou com
+   "cara de IA". Ficou assim:
+   - uma luz quente só, no alto à direita, com vinheta leve e grão a 5%;
+   - título em creme chapado;
+   - botão chapado #C05726 (branco 4,5:1, AA), hover #B04E22, apertado #96441E; a única luz é uma borda de 1 px branca a 10%.
+3. **Micro-interações do botão.** Com o mouse em cima, sobe 1 px e a seta cai e volta. Apertado, encolhe para 0,97. Pelo
+   teclado, anel pêssego. Com movimento reduzido, a seta fica parada.
+4. **Cartão da vaga em vidro** (blur 24 px, borda de 1 px), com três luzes:
+   - **luz fixa atrás da Maya**, saindo do canto de cima à esquerda, e contorno de luz nela (pedido do Erick: ela "sumia"
+     no marrom);
+   - **holofote**, na estrutura do SpotlightCard que o Erick mandou (tamanho 240, intensidade 0,15→0,10, proximidade 80,
+     suavização 0,3), só com mouse;
+   - **reflexo da borda**, na estrutura do SpecularButton (espessura 1,2, núcleo de 10°, transição de 34°, intensidade parada
+     0,35, proximidade 250).
+   No desktop o reflexo mira o mouse. No toque, dá uma volta pela borda (1,8 s) quando o cartão aparece, no máximo a cada 8 s,
+   e segue o dedo. Cada volta dura menos de 5 s (WCAG 2.2.2), e com movimento reduzido fica parado.
+5. **Atalhos só com nomes de uma linha** (até 10 caracteres; "Nagô Desenhada" saiu dos atalhos, continua no catálogo).
+6. **Tipografia (8 versões testadas).** A Roboto Condensed parecia "antiga, pesada". Rodada 1: Roboto Condensed, Sofia Sans,
+   Instrument Serif + Sans, Bricolage + Figtree. O Erick gostou da Sofia Sans e da delicadeza da Instrument Serif, mas achou
+   a serifa editorial "batida de IA". Rodada 2: Jost, Sofia Sans Light, Sofia Sans Semi Condensed Light e um experimento a
+   partir da referência dele ("Love More": serifa fina e redonda, botão em caixa alta condensada). **Escolhida: versão 8.**
+   - Aleo Light nas frases grandes: hero 34/40 → 56/64, seções 30/36 → 44/52, folhas 26/32, tracking −1%.
+   - Sofia Sans (a do portfólio do Erick) no texto: Regular 14/20 e 16/24, SemiBold 16/20 e 18/24.
+   - Sofia Sans Condensed Bold em caixa alta espaçada nos botões (17/24, +8%) e nos rótulos (13/16 e 14/20, +10%).
+   - Todas são Google Fonts, então existem no Figma. Entrelinhas em múltiplos de 4; nada abaixo de 12 px.
+7. **Remoção** virou card largo com a foto fundida ao fundo (antes parecia "uma foto quadrada largada no meio").
+8. O nome da dona é **Mayara**, com Y.
+
+QA (Playwright):
+- botão na primeira tela em 360 × 640 (termina a ~500 px) e em 1440 × 900;
+- 0 erros em 360, 768 e 1440 e com movimento reduzido;
+- sem rolagem lateral, nenhum texto < 12 px, 0 alvos < 44 px;
+- fluxo completo até a mensagem do Zap (sem clicar em enviar);
+- arquivo único com 0 imagens quebradas.
+
+Ainda falta: a foto da Mayara em alta.
