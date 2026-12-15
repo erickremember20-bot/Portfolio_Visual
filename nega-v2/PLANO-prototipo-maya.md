@@ -78,3 +78,34 @@ número e complemento na mesma linha da sugestão.
 1. Teste com a Maiara e 5 clientes (as três personas), medindo tempo até a revisão e perguntas no Zap.
 2. GA4 (eventos já no `dataLayer`: `escolher_tamanho`, `agendamento_completo` com segundos).
 3. Página da Maya no Figma (componentes + variáveis), a partir de `coroinhas/v3/svg-figma/`.
+
+## 7. Home v2 (15/12/2026): premium, terrosa, com cara de produto
+Pedido do Erick: a Home "sem personalidade" e parecida com um projeto anterior; quer cards translúcidos, tons terrosos, fluidez,
+nível 2027-2028, sem exagero. Referências enviadas (só princípios, nada copiado): apps de hotel, saúde, skin-scan, loja e closet com IA.
+Skills: design-taste-frontend e ui-ux-pro-max (só as regras dos SKILL.md; os scripts e a base de busca não estão sincronizados) e
+frontend-design no lugar de "beautiful design", que não existe na lista.
+
+Decisões:
+1. **Hero editorial com a Maiara.** A foto dela (recortada do banner da v1, sem o texto embutido) ocupa a tela; o título vivo
+   "Sua coroa, trançada à mão." fica abaixo do queixo, sobre a camisa escura. O banner com texto queimado na imagem saiu.
+   A foto original tem 409 × 511 px úteis: foi ampliada 2× (Lanczos + nitidez leve). **Pedir à Maiara a foto em alta.**
+2. **Barra transparente que vira vidro** cacau (blur 18 px) quando a página rola.
+3. **Doca de vidro** sobreposta ao fim da foto: Maya + fala, próxima vaga, "Escolher minha trança" (rola até o catálogo e põe o
+   foco no primeiro estilo) e "Como agendar". "Regrinhas" foi para a barra.
+4. **Próxima vaga** lida da agenda (`agenda.php`; fora do domínio, agenda de exemplo marcada "(exemplo)"), sempre com
+   "Confira a disponibilidade: a vaga só fica garantida com o sinal." (Erick: a vaga não é certeza; outra pessoa pode agendar antes).
+5. **Sem faixa de números.** Uma versão tinha "+13 anos / 12 estilos / 30%": Erick vetou ("cara de IA, de case… ninguém se
+   importa"). Também saíram os rótulos em caixa-alta espaçada. Regra: na Home do produto, nada de métricas nem kicker de landing page.
+6. **Catálogo** em 2 colunas (3 a partir de 600 px, 4 a partir de 960 px), fotos 4:5 das cabeças-manequim, rótulo de vidro creme
+   com nome, "a partir de R$" e tempo. Remoção é serviço, não estilo: card largo no fim, com descrição.
+7. **Galeria em cilindro 3D** (versão vanilla do `CircularCarousel` que o Erick mandou; mesmos parâmetros: card 220 px, 1:1, gap 25,
+   tilt −5°, perspectiva 2500, drift para a esquerda a 14 px/s, momentum 0,6, snap, pausa no hover, foco no clique, arrastar,
+   parallax 0,3, depthFade 0,55, innerShade 0,6, raio 12, intro "rise"). Adaptações: o fade vai para a cor da faixa (não preto);
+   `interval` = segundos até o giro voltar depois de mexer; `stretch` = a foto da frente cresce de leve; as 6 fotos viram 12 faces
+   para o cilindro curvar de verdade. Botões anterior/próxima/pausar (WCAG 2.2.2), setas do teclado, contador "n de 6" falado;
+   com movimento reduzido começa parado. Só anima quando está na tela.
+8. **Entrada uma vez** ao carregar (foto 1,07 → 1, texto sobe, doca); nada de fade em scroll.
+
+QA (Playwright): 0 erros no console em 360, 390, 768 e 1440 e com movimento reduzido; sem rolagem lateral; nenhum texto < 12 px;
+0 alvos < 44 px; carrossel testado em clique, teclado, arrastar, pausa e movimento reduzido; arquivo único abre por file:// (0
+imagens quebradas). Altura da Home a 390 px: 3.175 px.
