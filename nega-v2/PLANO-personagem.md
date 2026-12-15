@@ -1,0 +1,35 @@
+# Nega Nagô · A personagem (brief, dez 2026)
+
+> **Pesquisa sintética.** As personas e reações abaixo foram simuladas a partir do que sabemos do projeto
+> (os testes de usabilidade da v1 e o público descrito pelo Erick: 70–80% mulheres). Não são entrevistas reais.
+> Servem para orientar o desenho e precisam ser confirmadas com a Maiara e com 5 clientes (ver PLANO-marca.md, etapa 1).
+
+## 1. Referências do Erick e o que tiramos de cada uma
+| Referência | O que levamos | O que deixamos |
+|---|---|---|
+| Emoji de tranças (menina) | A distribuição: risca no meio, as fileiras saem da risca, contornam a cabeça e viram tranças soltas que caem dos dois lados do rosto. Gomos grandes e bem desenhados, leitura imediata. | Rosto humano realista (nariz, boca, pele), que tiraria a personagem do mundo de marca. |
+| Personagens "dots" (pelúcia) | Material único e tátil (pelúcia/feltro), silhueta simples, olhos de botão, personalidade dada por **um** acessório, cores fortes, funciona em grupo e em qualquer tamanho. | Os personagens em si (formas, cores e acessórios deles). A nossa é outra personagem, com a trança como identidade. |
+| 2D aprovado (Coroinhas) | O corpo de gota, a cor terracota da marca, a trança como coroa. | As listras de "cebola" e as tranças finas que liam como franja. |
+
+## 2. Pesquisa sintética: quem usa e o que precisa sentir
+- **A cliente fiel** (mulher negra, 25–40, faz trança a cada 2–3 meses, agenda pelo celular à noite). Quer ver se tem vaga e quanto custa, sem conversa longa. A personagem não pode atrasar: aparece nos momentos de espera e de confirmação, nunca na frente da escolha.
+- **A primeira vez** (nunca fez com a Maiara). Insegura com preço, tempo de sessão, sinal no PIX e cuidados. Aqui a personagem acalma: explica o sinal, comemora o agendamento, lembra dos cuidados.
+- **O cliente homem** (nagô, 20–35). A personagem pode ser menina, desde que seja simpática e não infantil: pelúcia premium, cor da marca, dourado discreto. Fica aberta uma companheira/companheiro de locs para a família (o emoji do menino).
+- **Riscos a evitar:** caricatura de pessoas negras (nada de lábios, nariz ou traços exagerados: o rosto é só olhos de botão); ar infantil (resolve com material, paleta contida e um detalhe dourado); personagem que fala demais (ela aparece em 6 momentos, não em toda tela).
+
+## 3. Mercado: personagens que viraram produto
+Duolingo (o personagem reage dentro do fluxo e vira a voz das notificações), Headspace (formas macias e simples que acalmam), os dots da referência (pelúcia + acessório = personalidade). O ponto em comum: **forma simples, um material, um gesto por momento**. É o que dá peso especial à personagem sem poluir a interface.
+
+## 4. A personagem
+- **Nome de trabalho:** Nagô (a primeira Coroinha).
+- **Forma:** gota de pelúcia terracota (#D3602A), sentada no chão, sem pés: um "dot" da Nega Nagô.
+- **Rosto:** dois olhos de botão pretos e brilhantes; boca e bochechas só quando a emoção pede.
+- **Cabelo (a identidade):** risca no meio, fileiras grossas contornando a cabeça que descem como tranças soltas dos dois lados, gomos grandes no padrão do emoji. Uma miçanga e um anel dourado: o acessório-assinatura.
+- **Personalidade:** calorosa, caprichosa, segura. "A trancista que acalma."
+- **Momentos (estados):** oi (home), pensando (carregando a agenda), dormindo (dia sem vaga), avisando (sinal e regrinhas), comemorando (agendou), cuidando (pós-trança).
+
+## 5. Etapas
+1. Primeira versão "dot" com as tranças no padrão do emoji → aprovação do Erick.
+2. Acabamento final + expressões → Figma (seção nova).
+3. Página interativa com os 6 estados (código, sem software externo).
+4. Validação com a Maiara e 5 clientes (troca a pesquisa sintética por real).
