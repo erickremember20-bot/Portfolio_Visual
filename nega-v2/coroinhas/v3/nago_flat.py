@@ -1,4 +1,4 @@
-"""Nagô, flat mascot (Dec 2026). Variant 2 ("com sorriso") redrawn as a flat 2D brand character.
+"""Maya (Nega Nagô brand character), flat mascot (Dec 2026). Variant 2 ("com sorriso") redrawn as a flat 2D brand character.
 
 Construction: the body is a gumdrop of revolution. Hair (cap, centre part, cornrows that become loose braids),
 face, arms and feet live on that surface in simple 3D and are projected flat, so the turnaround

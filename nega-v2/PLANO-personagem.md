@@ -21,7 +21,7 @@
 Duolingo (o personagem reage dentro do fluxo e vira a voz das notificações), Headspace (formas macias e simples que acalmam), os dots da referência (pelúcia + acessório = personalidade). O ponto em comum: **forma simples, um material, um gesto por momento**. É o que dá peso especial à personagem sem poluir a interface.
 
 ## 4. A personagem
-- **Nome de trabalho:** Nagô (a primeira Coroinha).
+- **Nome:** Maya (escolhido pelo Erick, dez 2026; antes, nome de trabalho "Nagô"). A primeira Coroinha.
 - **Forma:** gota de pelúcia terracota (#D3602A), sentada no chão, sem pés: um "dot" da Nega Nagô.
 - **Rosto:** dois olhos de botão pretos e brilhantes; boca e bochechas só quando a emoção pede.
 - **Cabelo (a identidade):** risca no meio, fileiras grossas contornando a cabeça que descem como tranças soltas dos dois lados, gomos grandes no padrão do emoji. Uma miçanga e um anel dourado: o acessório-assinatura.
@@ -54,4 +54,5 @@ deles: levamos só o método (cor chapada, poucas formas, um rosto que muda e um
 - **8 estados:** neutra, oi, pensando, avisando, comemorando, cuidando, ops (erro) e dormindo.
 - **Camada de campanha:** as miçangas são o espaço da campanha (trocam de cor), mais um acessório e um objeto na mão.
   Feitas: Copa do Mundo, Carnaval, Natal. Próximas possíveis: São João, Dia das Mães, Consciência Negra (a definir com a Maiara).
-- Folha: `coroinhas/v3/folha-nago-flat.jpg`.
+- Aprovada por Erick (dez 2026: "Muito bom"), com o nome **Maya**.
+- Folha: `coroinhas/v3/folha-maya.jpg`.

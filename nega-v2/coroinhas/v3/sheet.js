@@ -17,8 +17,8 @@ figcaption span{font-size:13px;color:#8A6650;line-height:1.4}
 .scale div{font-size:13px;color:#8A6650;text-align:center}
 .note{font-size:15px;color:#7A5440;line-height:1.5;max-width:900px;margin:-6px 0 20px}
 </style></head><body><div class="wrap">
-<h1>Nagô · a personagem da Nega Nagô</h1>
-<p class="lead">2D flat, cor chapada, sem simular volume. A Nagô aparece no fluxo de agendamento para dar retorno à cliente: cumprimenta, espera junto, avisa, comemora e cuida. E veste as campanhas da marca.</p>
+<h1>Maya · a personagem da Nega Nagô</h1>
+<p class="lead">2D flat, cor chapada, sem simular volume. A Maya aparece no fluxo de agendamento para dar retorno à cliente: cumprimenta, espera junto, avisa, comemora e cuida. E veste as campanhas da marca.</p>
 <h2>Turnaround</h2>
 <div class="row">${cell('turn-0','Frente')}${cell('turn-35','3/4')}${cell('turn-90','Perfil')}${cell('turn-180','Costas')}</div>
 <h2>Expressões e onde aparecem</h2>
