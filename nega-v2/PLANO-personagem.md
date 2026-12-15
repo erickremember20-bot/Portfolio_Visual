@@ -42,8 +42,13 @@ deles: levamos só o método (cor chapada, poucas formas, um rosto que muda e um
   Por isso o turnaround (frente, 3/4, perfil, costas) é coerente. Gerador: `coroinhas/v3/nago_flat.py`
   (um `<g id>` por parte: rig, back, body, hair-cap, face, arms-under, braids, beads, headwear, arms, held).
 - **Flat de verdade:** sem degradê, sem filtro, sem desfoque. No máximo 3 tons por material (feltro, sombra, braço/pé).
-- **Tranças:** risca no meio, fileiras que saem da risca e contornam a cabeça; 3 tranças soltas por lado na frente,
-  as de trás caem pelas costas. Gomos em folha alternada, com uma luz chapada em cada um.
+- **Tranças (revisão dez 2026, "parecia capacete/peruca"):** as tranças ficam **na** cabeça, não em cima dela.
+  Risca no meio e 5 fileiras grossas por lado, que saem da risca e descem em diagonal até a linha do cabelo
+  (as da frente contornam o rosto, as de trás vão para a nuca), com o couro cabeludo (#B24A1C) aparecendo entre elas.
+  A parte deitada é recortada pelo contorno da própria cabeça, então a silhueta é a cabeça e não um volume por cima.
+  Depois cada fileira cai como trança solta (as da frente pelos ombros, as de trás pelas costas, comprimentos diferentes).
+  As duas mechinhas da frente ficaram (Erick: "dá um charme"). Desenho da trança: borda escura, gomos alternados com
+  vinco em V e uma luz chapada por gomo.
 - **Braços curtos de pelúcia:** aparecem só como mãozinhas no colo quando ela está parada (as tranças caem por cima
   do ombro) e saem pela lateral nos gestos. Alcance curto de propósito: nada de braços compridos.
 - **8 estados:** neutra, oi, pensando, avisando, comemorando, cuidando, ops (erro) e dormindo.

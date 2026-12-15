@@ -16,7 +16,7 @@ BODY = 'M200,78 C292,78 346,160 348,262 C350,338 296,372 200,372 C104,372 50,338
 # flat palette (3 tones per material at most)
 PAL = dict(
     felt='#D3602A', shade='#BF5222', limb='#B4471A', foot='#8E3714',
-    hair='#24120B', lobe='#4A2A1C', lobe_li='#6B402B', part='#9A4420',
+    hair='#2A140C', lobe='#5C3423', lobe_li='#85543C', part='#9A4420', scalp='#B24A1C',
     eye='#1D0E08', mouth='#5B1B0C', tongue='#EE7F6C', blush='#E9765B',
     gold='#E9B33B', gold_li='#F8D978', gold_dk='#B98019',
     wood='#9C5E36', wood_li='#C08458', ground='#3B1A0C',
@@ -141,101 +141,131 @@ def normals(S):
     return N
 
 def braid2d(pts, ws, parity=0, tip=False, pal=PAL):
-    """flat 3-strand plait: dark base + alternating lobes (lobe + small light) along the path."""
+    """flat 3-strand plait: a band with a scalloped outline (dark rim) and alternating V creases, one flat light per lobe."""
     if len(pts) < 2:
         return ''
     S, W = resample(pts, ws, 1.5)
     for _ in range(6):
         S = [S[0]] + [((S[i-1][0] + 2*S[i][0] + S[i+1][0]) / 4, (S[i-1][1] + 2*S[i][1] + S[i+1][1]) / 4) for i in range(1, len(S) - 1)] + [S[-1]]
     N = normals(S)
-    left = [(x + nx * w / 2, y + ny * w / 2) for (x, y), (_, _, nx, ny), w in zip(S, N, W)]
-    right = [(x - nx * w / 2, y - ny * w / 2) for (x, y), (_, _, nx, ny), w in zip(S, N, W)]
-    o = [f'<path d="{poly(left + right[::-1])}" fill="{pal["hair"]}"/>',
-         f'<circle cx="{f(S[0][0])}" cy="{f(S[0][1])}" r="{f(W[0]/2)}" fill="{pal["hair"]}"/>']
+    # lobe stations along the braid
+    st, acc, nxt = [], 0.0, 0.0
+    for i in range(len(S)):
+        if i:
+            acc += math.dist(S[i], S[i - 1])
+        if acc >= nxt:
+            st.append(i)
+            nxt = acc + W[i] * 0.46
+    rim, body, marks = [], [], []
+    def band(scale):
+        L = [(x + n[2] * w * scale / 2, y + n[3] * w * scale / 2) for (x, y), n, w in zip(S, N, W)]
+        Rr = [(x - n[2] * w * scale / 2, y - n[3] * w * scale / 2) for (x, y), n, w in zip(S, N, W)]
+        return L, Rr
+    L, Rr = band(1.0)
+    rim.append(f'<path d="{poly(L + Rr[::-1])}" fill="{pal["hair"]}" stroke="{pal["hair"]}" stroke-width="3.5" stroke-linejoin="round"/>')
+    for e in (0, -1):
+        rim.append(f'<circle cx="{f(S[e][0])}" cy="{f(S[e][1])}" r="{f(W[e]/2 + 1.75)}" fill="{pal["hair"]}"/>')
+    L2, R2 = band(0.82)
+    body.append(f'<path d="{poly(L2 + R2[::-1])}" fill="{pal["lobe"]}"/>')
+    body.append(f'<circle cx="{f(S[0][0])}" cy="{f(S[0][1])}" r="{f(W[0]*0.41)}" fill="{pal["lobe"]}"/>')
     if not tip:
-        o.append(f'<circle cx="{f(S[-1][0])}" cy="{f(S[-1][1])}" r="{f(W[-1]/2)}" fill="{pal["hair"]}"/>')
+        body.append(f'<circle cx="{f(S[-1][0])}" cy="{f(S[-1][1])}" r="{f(W[-1]*0.41)}" fill="{pal["lobe"]}"/>')
+    k = parity
+    for j, i in enumerate(st):
+        w = W[i]
+        x, y = S[i]
+        tx, ty, nx, ny = N[i]
+        sd = 1 if k % 2 == 0 else -1
+        k += 1
+        # scallop: the lobe bulges out on its side
+        bx, by = x + nx * sd * w * 0.36, y + ny * sd * w * 0.36
+        rim.append(f'<circle cx="{f(bx)}" cy="{f(by)}" r="{f(w*0.2 + 1.75)}" fill="{pal["hair"]}"/>')
+        body.append(f'<circle cx="{f(bx)}" cy="{f(by)}" r="{f(w*0.2)}" fill="{pal["lobe"]}"/>')
+        # crease: from this side's edge, diagonally forward to the centre line
+        ax_, ay_ = x + nx * sd * w * 0.44 - tx * w * 0.1, y + ny * sd * w * 0.44 - ty * w * 0.1
+        cx_, cy_ = x - nx * sd * w * 0.06 + tx * w * 0.3, y - ny * sd * w * 0.06 + ty * w * 0.3
+        mx, my = (ax_ + cx_) / 2 + tx * w * 0.06, (ay_ + cy_) / 2 + ty * w * 0.06
+        marks.append(f'<path d="M{f(ax_)},{f(ay_)} Q{f(mx)},{f(my)} {f(cx_)},{f(cy_)}" fill="none" stroke="{pal["hair"]}" '
+                     f'stroke-width="{f(max(2.2, w*0.085))}" stroke-linecap="round"/>')
+        # flat light on the lobe, just behind the crease
+        hx0, hy0 = x + nx * sd * w * 0.3 - tx * w * 0.2, y + ny * sd * w * 0.3 - ty * w * 0.2
+        hx1, hy1 = x + nx * sd * w * 0.04 - tx * w * 0.02, y + ny * sd * w * 0.04 - ty * w * 0.02
+        marks.append(f'<path d="M{f(hx0)},{f(hy0)} L{f(hx1)},{f(hy1)}" stroke="{pal["lobe_li"]}" '
+                     f'stroke-width="{f(max(2.0, w*0.075))}" stroke-linecap="round"/>')
+    tipsvg = ''
     if tip:
         (x, y), (tx, ty, nx, ny), w = S[-1], N[-1], W[-1]
-        x, y = x - tx * w * 0.3, y - ty * w * 0.3
-        a1 = (x + nx * w * 0.42, y + ny * w * 0.42)
-        a2 = (x - nx * w * 0.42, y - ny * w * 0.42)
-        e = (x + tx * w * 0.85 + nx * w * 0.06, y + ty * w * 0.85 + ny * w * 0.06)
-        o.append(f'<path d="M{f(a1[0])},{f(a1[1])} C{f(a1[0] + tx*w*0.45)},{f(a1[1] + ty*w*0.45)} {f(e[0] + nx*w*0.12)},{f(e[1] + ny*w*0.12)} {f(e[0])},{f(e[1])} '
-                 f'C{f(e[0] - nx*w*0.2)},{f(e[1] - ny*w*0.2)} {f(a2[0] + tx*w*0.5)},{f(a2[1] + ty*w*0.5)} {f(a2[0])},{f(a2[1])}Z" fill="{pal["hair"]}"/>')
-    acc, nxt, k = 0.0, 0.0, parity
-    lobes = []
-    for i in range(1, len(S)):
-        acc += math.dist(S[i], S[i - 1])
-        if acc >= nxt:
-            w = W[i]
-            nxt = acc + w * 0.36
-            tx, ty, nx, ny = N[i]
-            sd = 1 if k % 2 == 0 else -1
-            k += 1
-            cx, cy = S[i][0] + nx * sd * w * 0.13, S[i][1] + ny * sd * w * 0.13
-            ang = math.degrees(math.atan2(ty, tx)) + sd * 42
-            lobes.append((cx, cy, ang, w, sd))
-    for cx, cy, ang, w, sd in lobes:
-        o.append(f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(w*0.47)}" ry="{f(w*0.25)}" '
-                 f'transform="rotate({f(ang)} {f(cx)} {f(cy)})" fill="{pal["lobe"]}"/>')
-        # light along the upper edge of each leaf
-        a = rad(ang)
-        hx, hy = cx + sin(a) * w * 0.1, cy - cos(a) * w * 0.1
-        o.append(f'<ellipse cx="{f(hx)}" cy="{f(hy)}" rx="{f(w*0.27)}" ry="{f(w*0.065)}" '
-                 f'transform="rotate({f(ang)} {f(hx)} {f(hy)})" fill="{pal["lobe_li"]}"/>')
-    return ''.join(o)
+        a1 = (x + nx * w * 0.4, y + ny * w * 0.4)
+        a2 = (x - nx * w * 0.4, y - ny * w * 0.4)
+        e = (x + tx * w * 0.8 + nx * w * 0.05, y + ty * w * 0.8 + ny * w * 0.05)
+        tipsvg = (f'<path d="M{f(a1[0])},{f(a1[1])} C{f(a1[0] + tx*w*0.4)},{f(a1[1] + ty*w*0.4)} {f(e[0] + nx*w*0.1)},{f(e[1] + ny*w*0.1)} {f(e[0])},{f(e[1])} '
+                  f'C{f(e[0] - nx*w*0.18)},{f(e[1] - ny*w*0.18)} {f(a2[0] + tx*w*0.45)},{f(a2[1] + ty*w*0.45)} {f(a2[0])},{f(a2[1])}Z" fill="{pal["hair"]}"/>')
+    return tipsvg + ''.join(rim) + ''.join(body) + ''.join(marks)
 
 
 # ------------------------------------------------------------------ hair model
 # rows per side: start on the part (signed polar angle: negative = front of the crown), end azimuth at the hairline,
 # whether the row falls as a loose braid, and its length.
-ROWS = [  # (part angle, end azimuth, hang to y, azimuth the loose braid drifts to)
-    (-53, 45, 350, 45),
-    (-31, 60, 344, 60),
-    (-8, 76, 338, 78),
-    (5, 96, 336, 102),
-    (22, 116, 334, 126),
-    (44, 136, 330, 146),
-    (72, 158, 326, 164),
-    (96, 176, 322, 178),
+# Cornrows (Memoji/emoji references from Erick): centre part; each row leaves the part and runs over the head to the
+# hairline (front rows hug the face, back rows go to the nape), lying ON the head: thick rows, the scalp showing in a
+# thin parting between them, the head's own outline as the silhouette. Then each row falls as a loose braid.
+ROWS = [  # (start on the part: signed polar angle, negative = front; end azimuth at the hairline; hang to y; drift azimuth)
+    (-50, 46, 346, 70),
+    (-20, 76, 340, 96),
+    (12, 106, 330, 146),
+    (44, 136, 320, 158),
+    (78, 166, 312, 172),
 ]
-W_SCALP, W_HANG = 30.0, 33.0
+FRONT = (36, 42, 352)   # the loose braid in front of the face: hairline azimuth, hanging azimuth, length
+W_START, W_END, W_HANG, W_FRONT = 44.0, 32.0, 32.0, 30.0
 
-def row3d(part, end_al, side, hang_y, drift_al, flare=0.0, lift=6.0):
-    """3D polyline of one cornrow + its loose braid, with a width per point and a flag for the hanging part."""
+def hang_part(P, Wd, H, al_e, side, hang_y, drift_al, flare, lift, w0, w1):
+    y0 = P[-1][1]
+    if hang_y <= y0 + 10:
+        return
+    m = 24
+    for i in range(1, m + 1):
+        t = i / m
+        y = y0 + (hang_y - y0) * t
+        k2 = t * t * (3 - 2 * t)
+        al_t = al_e + (side * drift_al - al_e) * k2
+        ease = min(1, t * 4)
+        pt = surf(y, al_t, lift + (w1 / 2 + 1 - lift) * ease - 6 * k2 * (abs(drift_al - abs(al_e)) > 2), rmax)
+        if flare:
+            k = t * t
+            ox, oz = sin(rad(al_t)), cos(rad(al_t))
+            pt = (pt[0] + ox * 30 * flare * k, pt[1] - 26 * flare * k, pt[2] + oz * 30 * flare * k)
+        P.append(pt)
+        Wd.append(w0 + (w1 - w0) * min(1, t * 3))
+        H.append(True)
+
+def row3d(part, end_al, side, hang_y, drift_al, flare=0.0, lift=4.0):
+    """3D polyline of one cornrow (part -> hairline) + its loose braid; width per point; flag for the hanging part."""
     th0 = abs(part)
     m = unit(th0, 0 if part < 0 else 180)
-    d = math.radians(2.6)
-    u0 = tuple(cos(d) * a + sin(d) * b for a, b in zip(m, (side, 0, 0)))
+    half = (W_START / 2 + 4) / R                     # leave a thin centre part
+    u0 = tuple(cos(half) * a + sin(half) * b for a, b in zip(m, (side, 0, 0)))
     al_e = side * end_al
-    th_e = hairline(al_e) - 2
-    u1 = unit(th_e, al_e)
+    u1 = unit(hairline(al_e) - 4, al_e)
     P, Wd, H = [], [], []
-    n = 34
+    n = 40
     for i in range(n + 1):
         t = i / n
         th, al = dir2sph(slerp(u0, u1, t))
+        th = min(th, hairline(al) - 3)
         P.append(sph(th, al, lift))
-        Wd.append(W_SCALP * (0.82 + 0.18 * t))
+        Wd.append(W_START + (W_END - W_START) * t)
         H.append(False)
-    # loose braid: from the hairline straight down along the body, slightly off it
-    y0 = P[-1][1]
-    if hang_y > y0 + 10:
-        m = 22
-        for i in range(1, m + 1):
-            t = i / m
-            y = y0 + (hang_y - y0) * t
-            k2 = t * t * (3 - 2 * t)
-            al_t = al_e + (side * drift_al - al_e) * k2
-            ease = min(1, t * 4)
-            pt = surf(y, al_t, lift + (W_HANG / 2 + 1 - lift) * ease - 8 * k2 * (drift_al != end_al), rmax)
-            if flare:
-                k = t * t
-                ox, oz = sin(rad(al_t)), cos(rad(al_t))
-                pt = (pt[0] + ox * 30 * flare * k, pt[1] - 26 * flare * k, pt[2] + oz * 30 * flare * k)
-            P.append(pt)
-            Wd.append(W_SCALP + (W_HANG - W_SCALP) * min(1, t * 3))
-            H.append(True)
+    hang_part(P, Wd, H, al_e, side, hang_y, drift_al, flare, lift, W_END, W_HANG)
+    return P, Wd, H
+
+def front3d(side, flare=0.0):
+    """the loose braid in front of the face, coming out from under the first rows at the temple."""
+    al0, al1, hang_y = FRONT
+    al = side * al0
+    th = hairline(al) - 7
+    P, Wd, H = [sph(th, al, 8)], [W_FRONT * 0.7], [False]
+    hang_part(P, Wd, H, al, side, hang_y, al1, flare, 8, W_FRONT * 0.7, W_FRONT)
     return P, Wd, H
 
 
@@ -408,26 +438,28 @@ def character(**kw):
     # --- hair: cornrows + loose braids, split into runs in front of / behind the body
     braids = []
     for side in (-1, 1):
-        for i, (part, end_al, hang, drift) in enumerate(ROWS):
-            P, Wd, H = row3d(part, end_al, side, hang, drift, o['flare'])
-            Q = [v.p(p) for p in P]
-            braids.append((side, i, Q, Wd, H))
+        P, Wd, H = front3d(side, o['flare'])
+        braids.append((side, 0, [v.p(p) for p in P], Wd, H))
+        for i, (psi, u_end, hang, drift) in enumerate(ROWS):
+            P, Wd, H = row3d(psi, u_end, side, hang, drift, o['flare'])
+            braids.append((side, i + 1, [v.p(p) for p in P], Wd, H))
     runs = []
     for side, i, Q, Wd, H in braids:
-        cur, curw, curf = [], [], None
+        cur, curw, curf, zs = [], [], None, []
         for (X, Y, Z), w, h in zip(Q, Wd, H):
+            zs.append(Z)
             # foreshorten cornrows near the silhouette
             r_here = math.hypot(X - CX, Z) or 1
-            fz = 0.55 + 0.45 * max(0, Z / r_here) if not h else 1.0
-            fr = Z >= -2
+            fz = 0.72 + 0.28 * max(0, Z / r_here) ** 0.7 if not h else 1.0
+            fr = (Z >= -2, h)
             if curf is None or fr == curf:
                 cur.append((X, Y)); curw.append(w * fz)
             else:
                 cur.append((X, Y)); curw.append(w * fz)
-                runs.append((curf, side, i, cur, curw, sum(1 for _ in cur)))
-                cur, curw = [(X, Y)], [w * fz]
+                runs.append((curf, side, i, cur, curw, zs[:] or [0]))
+                cur, curw, zs = [(X, Y)], [w * fz], [Z]
             curf = fr
-        runs.append((curf, side, i, cur, curw, len(cur)))
+        runs.append((curf, side, i, cur, curw, zs[:] or [0]))
         # tip position for accessories
     tips = {(s, i): (Q[-1], Q[-8], H[-1]) for s, i, Q, Wd, H in braids}
 
@@ -440,14 +472,16 @@ def character(**kw):
         last_idx[(r[1], r[2])] = k
     def avgz(r):
         return 0
-    for k, (fr, side, i, pts, ws, _) in enumerate(runs):
-        svg = run_svg(fr, side, i, pts, ws, last_idx[(side, i)] == k)
-        if fr:
-            front_braids.append((i, svg))
-        else:
-            back.append((-i, svg))
+    hid = f'head{int(o["yaw"])}{abs(hash(str(o.get("outfit"))+str(o["flare"])))%9999}'
+    clip_def = (f'<clipPath id="{hid}"><path d="{BODY}" transform="translate(200 262) scale(1.035) translate(-200 -262)"/></clipPath>')
+    for k, ((front, hanging), side, i, pts, ws, zs) in enumerate([(r[0], *r[1:]) for r in runs]):
+        svg = run_svg(front, side, i, pts, ws, last_idx[(side, i)] == k)
+        if not hanging:
+            svg = f'<g clip-path="url(#{hid})">{svg}</g>'   # rows lie on the head: the head keeps its own outline
+        zm = sum(zs) / len(zs) + (1000 if i == 0 else 0) + (0 if hanging else -400)
+        (front_braids if front else back).append((zm, svg))
     back.sort(key=lambda t: t[0])
-    front_braids.sort(key=lambda t: -t[0])
+    front_braids.sort(key=lambda t: t[0])
 
     # --- accessories: the signature is one cuff + a bead on the front-left braid and a bead on the front-right one.
     # Campaigns change only their colours (and may add beads on the second braids): the bead is the campaign slot.
@@ -456,7 +490,7 @@ def character(**kw):
     if outfit and 'acc' in outfit:
         spec.update(outfit['acc'])
     for side in (-1, 1):
-        for i in (0, 1):
+        for i in (0, len(ROWS)):
             key = ('L' if side == -1 else 'R') + ('' if i == 0 else '1')
             if key not in spec or spec[key] is None:
                 continue
@@ -543,7 +577,7 @@ def character(**kw):
              f'C120,358 170,362 214,356 C290,346 336,312 360,250Z" fill="{pal["shade"]}"/>')
     body = [f'<path d="{BODY}" fill="{pal["felt"]}"/>', shade]
 
-    cap = f'<path d="{cap_path(v)}" fill="{pal["hair"]}"/>'
+    cap = f'<path d="{cap_path(v, 0.0)}" fill="{pal["scalp"]}"/>'
     # centre part: visible stretch of the meridian
     part = []
     for w in lin(-hairline(0) + 1, hairline(180) - 1, 90):
@@ -551,8 +585,7 @@ def character(**kw):
         X, Y, Z = v.p(sph(th, al, 1.5))
         if Z > 8:
             part.append((X, Y))
-    part_svg = (f'<path d="{line(part)}" fill="none" stroke="{pal["part"]}" stroke-width="2.6" stroke-linecap="round"/>'
-                if len(part) > 2 else '')
+    part_svg = ''  # the centre part is the scalp showing between the two first rows
 
     ex = o['extras']
     pre, post = [], []
@@ -573,7 +606,7 @@ def character(**kw):
            f'translate(200 372) scale({f(o["sx"])} {f(o["sy"])}) translate(-200 -372)">'
            f'<g id="back">{out_back}{"".join(s for _, s in feet)}{"".join(arms_back)}{"".join(s for _, s in back)}</g>'
            f'<g id="body">{"".join(body)}{out_body}</g>'
-           f'<g id="hair-cap">{cap}{part_svg}</g>'
+           f'<g id="hair-cap">{clip_def}{cap}{part_svg}</g>'
            f'<g id="face">{"".join(face)}</g>'
            f'<g id="arms-under">{"".join(arms_under)}</g>'
            f'<g id="braids">{"".join(s for _, s in front_braids)}<g id="beads">{"".join(acc)}</g></g>'

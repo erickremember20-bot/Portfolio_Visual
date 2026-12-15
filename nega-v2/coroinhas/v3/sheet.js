@@ -3,7 +3,7 @@ const { chromium } = require('playwright'); const fs=require('fs'); const path=r
 const [dir,out]=process.argv.slice(2);
 const svg=(n,w)=>fs.readFileSync(path.join(dir,n+'.svg'),'utf8').replace('<svg','<svg width="'+w+'" height="'+Math.round(w*470/480)+'"');
 const cell=(n,label,sub,w=250)=>`<figure><div class="art">${svg(n,w)}</div><figcaption><b>${label}</b>${sub?`<span>${sub}</span>`:''}</figcaption></figure>`;
-const chips=[['Feltro','#D3602A'],['Sombra','#BF5222'],['Braço','#B4471A'],['Pé','#8E3714'],['Cabelo','#24120B'],['Gomo','#4A2A1C'],['Luz do gomo','#6B402B'],['Risca','#9A4420'],['Ouro','#E9B33B'],['Madeira','#9C5E36'],['Olho','#1D0E08'],['Bochecha','#E9765B']];
+const chips=[['Feltro','#D3602A'],['Sombra','#BF5222'],['Braço','#B4471A'],['Pé','#8E3714'],['Cabelo','#2A140C'],['Gomo','#5C3423'],['Luz do gomo','#85543C'],['Couro','#B24A1C'],['Ouro','#E9B33B'],['Madeira','#9C5E36'],['Olho','#1D0E08'],['Bochecha','#E9765B']];
 const html=`<!doctype html><html><head><meta charset="utf-8"><style>
 body{margin:0;background:#FBF4EC;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#3A1D10;width:1440px}
 .wrap{padding:64px 72px 72px}
