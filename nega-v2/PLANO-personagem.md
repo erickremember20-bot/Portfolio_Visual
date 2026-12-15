@@ -33,3 +33,20 @@ Duolingo (o personagem reage dentro do fluxo e vira a voz das notificações), H
 2. Acabamento final + expressões → Figma (seção nova).
 3. Página interativa com os 6 estados (código, sem software externo).
 4. Validação com a Maiara e 5 clientes (troca a pesquisa sintética por real).
+
+## 6. Direção escolhida: 2D flat (dez 2026)
+Erick escolheu a variação 2 (com sorriso) e pediu o acabamento **flat**, no nível de um mascote de produto
+(referência de princípio: o Duolingo, que reage dentro do fluxo e veste campanhas). Não copiamos o personagem
+deles: levamos só o método (cor chapada, poucas formas, um rosto que muda e uma silhueta que nunca muda).
+- **Construção:** corpo de gota de revolução; tranças, rosto, braços e pés presos à superfície e projetados em 2D.
+  Por isso o turnaround (frente, 3/4, perfil, costas) é coerente. Gerador: `coroinhas/v3/nago_flat.py`
+  (um `<g id>` por parte: rig, back, body, hair-cap, face, arms-under, braids, beads, headwear, arms, held).
+- **Flat de verdade:** sem degradê, sem filtro, sem desfoque. No máximo 3 tons por material (feltro, sombra, braço/pé).
+- **Tranças:** risca no meio, fileiras que saem da risca e contornam a cabeça; 3 tranças soltas por lado na frente,
+  as de trás caem pelas costas. Gomos em folha alternada, com uma luz chapada em cada um.
+- **Braços curtos de pelúcia:** aparecem só como mãozinhas no colo quando ela está parada (as tranças caem por cima
+  do ombro) e saem pela lateral nos gestos. Alcance curto de propósito: nada de braços compridos.
+- **8 estados:** neutra, oi, pensando, avisando, comemorando, cuidando, ops (erro) e dormindo.
+- **Camada de campanha:** as miçangas são o espaço da campanha (trocam de cor), mais um acessório e um objeto na mão.
+  Feitas: Copa do Mundo, Carnaval, Natal. Próximas possíveis: São João, Dia das Mães, Consciência Negra (a definir com a Maiara).
+- Folha: `coroinhas/v3/folha-nago-flat.jpg`.
