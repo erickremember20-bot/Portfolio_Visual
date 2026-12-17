@@ -586,8 +586,62 @@ TOG_LETTER = {
 }
 
 
+# Tailored version for "Product Designer (AI & Innovation Focus)", Brazil, remote (via Jobgether; AI matching first).
+# Same facts as EN, keyword-aligned to the posting. Not published on the site.
+AIPD = copy.deepcopy(EN)
+AIPD.update({
+ 'title': 'Erick Teixeira — Resume (Product Designer, AI &amp; Innovation)',
+ 'role': 'Senior Product Designer · AI &amp; Innovation',
+ 'focus': 'AI-Powered Experiences · Product Discovery &amp; Delivery · UX Research &amp; Usability Testing · Design Systems · WCAG · AI Prototyping',
+ 'loc': 'São Paulo, Brazil · 100% Remote',
+ 'sum': ('Senior Product Designer with 13 years in digital design, the last 5 at Canaltech (Magalu Group), focused on AI-powered products '
+         'and innovation. I take products from discovery to delivery: qualitative and quantitative research, usability testing, user flows, '
+         'high-fidelity UI, design systems, and functional prototypes built with generative AI tools and agents (Claude Code, Figma MCP). '
+         'I design AI interactions for trust: visible cost before each AI call, clear processing states, and keys that never leave the user\'s '
+         'browser. Named <b>Professional of the Year in Innovation &amp; Technology (2026)</b> for AI tools and design systems adopted across '
+         'Design, Video, Marketing, Sales, and Journalism. Native Portuguese speaker, professional English.'),
+})
+_a = AIPD['jobs'][0]
+_a['role'] = 'Visual &amp; Product Designer (Growth &amp; AI)'
+_a['bullets'] = [
+ '<b>ThumbDrop (AI-Powered Internal Product):</b> Led discovery and 2 usability testing rounds (6 participants each), designed the flows, '
+ 'high-fidelity UI, and a 49-variable Figma design system, and delivered a functional front-end with the Gemini and PhotoRoom generative AI '
+ 'APIs. AI UX for trust and predictability: cost shown before each AI call, an AI processing state with progress, and API keys kept only in '
+ 'the user\'s browser. Recorded thumbnail production fell from a 30-min Photoshop average to <b>3&nbsp;min</b>.',
+ '<b>Agentic Design Workflow (Claude Code + Figma MCP):</b> Integrated the design system with an agentic workflow: codified team specs, '
+ 'tokens, quality rules, and review history into a reusable AI skill that rolls one key visual out into Meta, Google Display, Performance '
+ 'Max, and site takeovers inside Figma. <b>30 pieces in 11m&nbsp;09s</b> in a measured test (vs. 5–7.5&nbsp;h manually); JOVI Y21 Black Friday '
+ 'takeover in 27&nbsp;min, client-approved with zero revisions.',
+ '<b>CT em Campo (Canaltech × Netshoes):</b> Discovery to delivery in 15&nbsp;days: research-driven dedicated commercial page, 2-mode '
+ 'tokenized design system (WCAG AA contrast fixed at the token level, 3.84:1 → 4.55:1), AI-generated key visuals, and a functional '
+ 'prototype for Engineering. Data-informed result: average time on the campaign page <b>+63%</b> (from ~51s); visitors ready to buy reached '
+ 'the buy click <b>27% faster</b> (from&nbsp;42s); became the standard sponsorship model.',
+ EN['jobs'][0]['bullets'][0],
+ '<b>Generative AI for Creative Teams:</b> Designed the Higgsfield generative image and video workflow adopted by Design and Video '
+ '(complex image work from hours to ~30&nbsp;min); shipped the Black Friday AI campaign with virtual influencer <i>Lu do Magalu</i>.']
+_ap = AIPD['jobs'][1]
+_ap['bullets'] = [
+ '<b>Nega Nagô (%s, 2026), Discovery to Delivery:</b> Replaced a static price image sent by DM with a mobile-first booking product. '
+ 'Ran 2 usability testing rounds across 4 user profiles (grayscale wireframe, then high fidelity), simplified the journey from 6 steps to 3, '
+ 'built a 36-variant design system, and delivered it with AI agents (real availability from Google Calendar, Figma-to-code fidelity '
+ 'checked with Playwright). Measured after launch: monthly bookings <b>2.5×</b> (16&nbsp;→&nbsp;40/month; 95%% CI 1.37–4.78, p&nbsp;=&nbsp;0.002).' % NEGA,
+ '<b>erickteixeira.art (portfolio, 2026):</b> Bilingual (EN/PT) site built with AI agents: WCAG-minded accessible lightbox, reduced-motion '
+ 'support, GA4 custom events for behavior analysis, and automated QA with Playwright.',
+ EN['jobs'][1]['bullets'][2]]
+AIPD['skills'] = [
+ ('AI Product Design', 'Generative AI Features, AI UX (loading and processing states, error handling, cost and latency transparency, user '
+  'trust), Responsible AI, Prompt Engineering for Design and Prototyping'),
+ ('Research &amp; Discovery', 'Product Discovery &amp; Delivery, Qualitative &amp; Quantitative Research, Usability Testing, User Flows, '
+  'Information Architecture, Conversion Funnels, GA4 Custom Events, Data-Informed Decisions'),
+ ('AI Tools &amp; Agents', 'Claude, Claude Code, Gemini, Figma MCP, Reusable Agent Skills, Higgsfield, Seedance, Kling, Nano Banana'),
+ ('Figma &amp; Design Systems', 'Components, Auto Layout, Variables &amp; Modes, Libraries, Design Tokens, Design System Integrated with '
+  'Agentic Development, Functional Prototypes (HTML/CSS/JS)'),
+ ('Visual Design &amp; Accessibility', 'Web &amp; Mobile UI, Typography, Color, Hierarchy, Composition, WCAG AA, Motion'),
+ ('Collaboration', 'Product, Engineering, Marketing, Sales, Video, Journalism; Agile/Scrum; Documented Design Decisions; Developer Handoff')]
+
+
 if __name__ == '__main__':
-    for name, T in (('resume-en.html', EN), ('resume-pt.html', PT), ('resume-senior-designer.html', SD), ('resume-rga-en.html', RGA), ('resume-higgsfield-en.html', HIG), ('resume-toggl-en.html', TOG)):
+    for name, T in (('resume-en.html', EN), ('resume-pt.html', PT), ('resume-senior-designer.html', SD), ('resume-rga-en.html', RGA), ('resume-higgsfield-en.html', HIG), ('resume-toggl-en.html', TOG), ('resume-ai-product-en.html', AIPD)):
         open(os.path.join(HERE, name), 'w', encoding='utf-8').write(build(T))
         print('resume/' + name)
     open(os.path.join(HERE, 'cover-letter-rga-en.html'), 'w', encoding='utf-8').write(build_letter(LETTER))
