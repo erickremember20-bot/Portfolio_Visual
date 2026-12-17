@@ -502,11 +502,97 @@ HIG_LETTER = {
 }
 
 
+# Tailored version for Toggl "Senior Product Designer" (Tribe for individuals and freelancers, Toggl 2.0, remote UTC-4..UTC+8).
+# Same facts as EN, reordered toward solo product designer who ships with AI. Not published on the site.
+TOG = copy.deepcopy(EN)
+TOG.update({
+ 'title': 'Erick Teixeira — Resume (Senior Product Designer, Toggl)',
+ 'role': 'Senior Product Designer · AI-Native Product Builder',
+ 'focus': 'Problem to Release as a Solo Designer · Interaction Design · Research · Design Systems · Accessibility · AI Prototypes &amp; Shipped Changes',
+ 'loc': 'São Paulo, Brazil (UTC-3) · Remote',
+ 'sum': ('Senior Product Designer with 13 years in digital design, the last 5 at Canaltech (Magalu Group), often as the only designer on '
+         'the work: I define the problem, run the research, decide the interaction, and ship. I build working prototypes and production '
+         'changes with AI coding agents (Claude Code, Figma MCP) on top of a design system, write handoffs that engineers and their AI tools '
+         'build from, and stay with the work after release, measuring it with product data. Shipped products include an internal AI tool that '
+         'cut a 30-minute task to 3 minutes and a booking product that lifted monthly bookings 2.5×. Named <b>Professional of the Year in '
+         'Innovation &amp; Technology (2026)</b> for AI tools and design systems adopted across Design, Video, Marketing, Sales, and Journalism.'),
+})
+_t = TOG['jobs'][0]
+_t['role'] = 'Visual &amp; Product Designer (Growth &amp; AI)'
+_t['bullets'] = [
+ '<b>ThumbDrop (Internal AI Product, sole designer):</b> Defined the problem, ran discovery and 2 usability testing '
+ 'rounds (6 participants each), designed the flow and a 49-variable Figma design system, and shipped the front-end with AI agents, '
+ 'integrating the Gemini and PhotoRoom APIs. Designed the flow so the cost is shown before each AI call and API keys stay only in the user\'s '
+ 'browser. Recorded thumbnail production fell from a 30-min Photoshop average to <b>3&nbsp;min</b>; piloted across Canaltech and '
+ 'Canaltech Eletro, including BYD sponsored content.',
+ '<b>CT em Campo (Canaltech × Netshoes Sponsorship):</b> Replaced a cluttered shared portal template with a dedicated commercial surface in '
+ '15&nbsp;days: a 2-mode tokenized design system (WCAG AA contrast fixed at the token level, 3.84:1 → 4.55:1), motion, and a live coded '
+ 'landing-page prototype built with AI for the engineering team. Average time on the campaign page rose <b>+63%</b> (from ~51s); visitors '
+ 'who arrived ready to buy reached the buy click <b>27% faster</b> (from&nbsp;42s); it became Canaltech\'s standard sponsorship model.',
+ '<b>AI Workflows the Team Builds With:</b> Turned the team\'s specs, design-system tokens, quality rules, and review history into a '
+ 'reusable Claude Code skill that rolls one key visual out into every ad format inside Figma: <b>30 pieces in 11m&nbsp;09s</b> in a measured '
+ 'test (vs. 5–7.5&nbsp;h manually); validated on the JOVI Y21 Black Friday campaign (client-approved with zero revisions). Designed the '
+ 'Higgsfield generative AI workflow adopted by the Design and Video teams (hours to ~30&nbsp;min).',
+ EN['jobs'][0]['bullets'][0],
+ '<b>Brand Systems &amp; Motion:</b> Designed hand-drawn brand cores for <i>Podcast Canaltech</i> and <i>CT News</i> (launching early 2027), '
+ 'scaled into patterns, site takeovers, and native <i>Figma Motion</i> animations; directed visual storytelling passing <b>50M+ views</b> '
+ 'for Apple, Samsung, Huawei, and Motorola.']
+_tp = TOG['jobs'][1]
+_tp['bullets'] = [
+ '<b>Nega Nagô (%s, 2026), sole designer, problem to release:</b> Replaced a static price image sent by DM with a mobile-first booking '
+ 'product that ends in WhatsApp. Ran 2 usability testing rounds across 4 user profiles (grayscale wireframe, then high fidelity), cut the '
+ 'flow from 6 steps to 3, built a 36-variant design system, and shipped it with AI agents: availability from a PHP endpoint on the Google '
+ 'Calendar freeBusy API, Figma-to-code fidelity checked by Playwright (24/24 measurements), deployed on a custom domain. Measured after '
+ 'release: monthly bookings rose <b>2.5×</b> (16&nbsp;→&nbsp;40/month; 95%% CI 1.37–4.78, p&nbsp;=&nbsp;0.002).' % NEGA,
+ '<b>erickteixeira.art (portfolio, 2026):</b> Designed and shipped a bilingual (EN/PT) site with AI agents: keyboard-accessible lightbox '
+ '(focus trapped and returned), reduced-motion support, GA4 custom events to measure what visitors do, and Playwright QA at 5 screen widths.',
+ EN['jobs'][1]['bullets'][2]]
+TOG['skills'] = [
+ ('Product &amp; Research', 'Problem Definition, Product Discovery, Usability Testing, Qualitative Research, Product Data &amp; GA4 Custom '
+  'Events, Conversion Funnels, Measuring after Release'),
+ ('Interaction &amp; UI', 'Interaction Design, Flows, High-Fidelity UI, Responsive Web (desktop &amp; mobile), Prototyping, Motion'),
+ ('Design Systems &amp; Accessibility', 'Figma Components, Variants, Variables &amp; Modes, Design Tokens &amp; Token-to-CSS Mapping, '
+  'WCAG AA, Keyboard &amp; Focus Management, Reduced Motion'),
+ ('Building with AI', 'Claude Code, Figma MCP, Reusable Agent Skills, Prompt &amp; Context Writing, Working Prototypes, HTML/CSS/JavaScript '
+  'Changes Shipped to Production, Git/GitHub, API Integrations, Automated QA (Playwright)'),
+ ('Working Style', 'Solo designer with PMs and engineers, written async communication, Agile/Scrum, Developer Handoff')]
+
+TOG_LETTER = {
+ 'title': 'Erick Teixeira — Cover Letter (Toggl)',
+ 'date': 'December 17, 2026',
+ 'to': 'Toggl · Tribe for individuals and freelancers<br>Re: Senior Product Designer',
+ 'intro': 'Three examples of how I already work the way your posting describes:',
+ 'body': [
+  'Dear Toggl team,',
+  'Your posting describes a designer who defines the problem, makes the call on the experience, prototypes with AI on a design system, '
+  'ships small changes, and stays with the work after release. That is how I have worked at Canaltech (Magalu Group) and on my own '
+  'products, usually as the only designer.',
+  '__LIST__',
+  'I should be clear about one gap: my shipped work is responsive web and mobile web. I have not shipped a native iOS or Android app or a '
+  'browser extension yet. I would close that gap the way I closed others: by using Toggl on every platform, studying each platform\'s '
+  'conventions, and learning from the engineers who own them.',
+  'I am based in São Paulo (UTC-3), I work async in English, and I write my decisions down. My case studies, with the numbers and how '
+  'they were measured, are at <a href="https://erickteixeira.art">erickteixeira.art</a>. I would be glad to walk you through one.'],
+ 'list': [
+  '<b>Problem to release, measured.</b> For a braiding studio I replaced a static price image with a booking product. After two rounds of '
+  'usability testing the flow went from 6 steps to 3; I shipped it with AI agents and measured it after release: monthly bookings went '
+  'from 16 to 40 (95% CI 1.37–4.78).',
+  '<b>An interaction refined until it felt obvious.</b> In ThumbDrop, our internal AI thumbnail tool, I designed '
+  'each AI step so its cost is visible before the user commits to it, with API keys kept in the '
+  'user\'s own browser. A 30-minute Photoshop task now takes 3 minutes.',
+  '<b>Standards others build with.</b> I fixed WCAG AA contrast at the token level of a design system (3.84:1 to 4.55:1) so every screen '
+  'inherited it, and turned my team\'s specs and review history into a Claude Code skill that produced 30 ad pieces in 11 minutes in a '
+  'measured test. For this work I was named Professional of the Year in Innovation &amp; Technology 2026.'],
+}
+
+
 if __name__ == '__main__':
-    for name, T in (('resume-en.html', EN), ('resume-pt.html', PT), ('resume-senior-designer.html', SD), ('resume-rga-en.html', RGA), ('resume-higgsfield-en.html', HIG)):
+    for name, T in (('resume-en.html', EN), ('resume-pt.html', PT), ('resume-senior-designer.html', SD), ('resume-rga-en.html', RGA), ('resume-higgsfield-en.html', HIG), ('resume-toggl-en.html', TOG)):
         open(os.path.join(HERE, name), 'w', encoding='utf-8').write(build(T))
         print('resume/' + name)
     open(os.path.join(HERE, 'cover-letter-rga-en.html'), 'w', encoding='utf-8').write(build_letter(LETTER))
     print('resume/cover-letter-rga-en.html')
     open(os.path.join(HERE, 'cover-letter-higgsfield-en.html'), 'w', encoding='utf-8').write(build_letter(HIG_LETTER, HIG))
     print('resume/cover-letter-higgsfield-en.html')
+    open(os.path.join(HERE, 'cover-letter-toggl-en.html'), 'w', encoding='utf-8').write(build_letter(TOG_LETTER, TOG))
+    print('resume/cover-letter-toggl-en.html')
