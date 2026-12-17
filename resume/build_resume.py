@@ -396,26 +396,117 @@ LETTER = {
   'Technology 2026 by Canaltech and Magalu Group.'],
 }
 
-def build_letter(L):
-    h = ['<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Erick Teixeira — Cover Letter (R/GA)</title><style>%s</style></head><body>' % LETTER_CSS]
-    h.append('<header><h1>ERICK TEIXEIRA</h1><div class="role">%s</div>' % RGA['role'])
-    h.append('<div class="contact">%s</div>' % RGA['loc'])
+def build_letter(L, R=None):
+    R = R or RGA
+    h = ['<!doctype html><html lang="en"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>' % (L.get('title', 'Erick Teixeira — Cover Letter (R/GA)'), LETTER_CSS)]
+    h.append('<header><h1>ERICK TEIXEIRA</h1><div class="role">%s</div>' % R['role'])
+    h.append('<div class="contact">%s</div>' % R['loc'])
     h.append('<div class="contact"><a href="mailto:oerickteixeira@gmail.com">oerickteixeira@gmail.com</a> · '
              '<a href="https://erickteixeira.art">erickteixeira.art</a> · '
              '<a href="https://www.linkedin.com/in/erick-teixeira-031b3a213/">linkedin.com/in/erick-teixeira-031b3a213</a></div></header>')
     h.append('<div class="date">%s</div><div class="to">%s</div><div class="letter">' % (L['date'], L['to']))
     for para in L['body']:
         if para == '__LIST__':
-            h.append('<p>Three things I would bring on day one:</p><ul>' + ''.join('<li>%s</li>' % x for x in L['list']) + '</ul>')
+            h.append('<p>%s</p><ul>' % L.get('intro', 'Three things I would bring on day one:') + ''.join('<li>%s</li>' % x for x in L['list']) + '</ul>')
         else:
             h.append('<p>%s</p>' % para)
-    h.append('<p class="sign">Best regards,<br><b>Erick Teixeira</b></p></div></body></html>')
+    h.append('<p class="sign">%s</p></div></body></html>' % L.get('sign', 'Best regards,<br><b>Erick Teixeira</b>'))
     return ''.join(h)
 
 
+# Tailored version for a remote freelance "UI/UX Designer, AI-native (Higgsfield)" network role (LATAM/US).
+# Same facts as EN, reordered toward UI/UX + cinematic web + AI creative production. Not published on the site.
+HIG = copy.deepcopy(EN)
+HIG.update({
+ 'title': 'Erick Teixeira — Resume (UI/UX Designer, AI-Native Creative)',
+ 'role': 'Senior UI/UX &amp; Product Designer · AI-Native Creative (Higgsfield)',
+ 'focus': 'Websites &amp; Apps · Visual Direction from Open Briefs · Cinematic Web &amp; Motion · AI Image/Video (Higgsfield) · Figma &amp; Design Systems',
+ 'loc': 'São Paulo, Brazil (UTC-3 · US Eastern overlap) · Remote, freelance or contract',
+ 'sum': ('UI/UX and product designer with 13 years across websites, apps, brand identities, and campaigns, the last 5 at Canaltech '
+         '(Magalu Group). I take an open brief to a finished digital experience: visual direction, user journeys, high-fidelity Figma UI '
+         'for desktop and mobile, motion, imagery, and a working build. I use Higgsfield as part of the creative process, not as a shortcut: '
+         'I designed the Higgsfield generative image and video workflow adopted by Canaltech\'s Design and Video teams and shipped the Black '
+         'Friday AI campaign with virtual influencer <i>Lu do Magalu</i>. Named <b>Professional of the Year in Innovation &amp; Technology '
+         '(2026)</b>. My own portfolio is built as a cinematic web experience, and I design with implementation in mind: I take designs to '
+         'production with AI coding agents.'),
+})
+_h = HIG['jobs'][0]
+_h['role'] = 'Visual &amp; Product Designer (UI/UX, Brand &amp; AI)'
+_h['bullets'] = [
+ '<b>Generative AI Production with Higgsfield:</b> Designed the Higgsfield image and video workflow adopted by the Design and Video teams '
+ '(complex image manipulations from hours to ~30&nbsp;min); shipped the Black Friday AI campaign with <i>Lu do Magalu</i>, animated with '
+ 'Seedance in Higgsfield; use Higgsfield through MCP inside the design workflow. Directed visual storytelling passing <b>50M+ views</b> '
+ 'for <b>Apple, Samsung, Huawei, and Motorola</b>.',
+ '<b>CT em Campo (Canaltech × Netshoes Sponsorship):</b> From brief to launch in 15&nbsp;days: visual direction, brandbook, a 2-mode design '
+ 'system (WCAG AA contrast fixed at the token level), AI-generated key visuals rolled into 12 campaign pieces, motion, and a live coded '
+ 'landing-page prototype for Engineering. Average time on the campaign page rose <b>+63%</b> (from ~51s); visitors who arrived ready to buy '
+ 'reached the buy click <b>27% faster</b> (from&nbsp;42s).',
+ '<b>ThumbDrop (Internal AI Product, UX + UI):</b> Led discovery, 2 usability testing rounds (6 participants each), user journeys, '
+ 'high-fidelity UI, and a 49-variable Figma design system, then shipped the front-end with the Gemini and PhotoRoom APIs, cutting recorded '
+ 'thumbnail production from a 30-min Photoshop average to <b>3&nbsp;min</b>.',
+ '<b>Brand Identities &amp; Motion:</b> Designed hand-drawn brand cores for <i>Podcast Canaltech</i> and <i>CT News</i> (launching early '
+ '2027) and scaled them into patterns, social pieces, site takeovers, a presentation deck, and native <i>Figma Motion</i> animations.',
+ '<b>Ads at Scale with AI (Claude Code + Figma MCP):</b> Built a reusable AI skill that rolls one key visual out into Meta, Google Display, '
+ 'Performance Max, and site takeovers inside Figma: <b>30 ad pieces in 11m&nbsp;09s</b> in a measured test (vs. 5–7.5&nbsp;h manually); '
+ 'JOVI Y21 Black Friday takeover in 27&nbsp;min, client-approved with zero revisions.',
+ EN['jobs'][0]['bullets'][0]]
+_hp = HIG['jobs'][1]
+_hp['bullets'] = [
+ '<b>Nega Nagô (%s, 2026):</b> Designed and shipped, end to end, a mobile-first booking website for a braiding studio, replacing a static '
+ 'price image sent by DM. 2 usability testing rounds across 4 user profiles (grayscale wireframe + high-fidelity), a 36-variant design '
+ 'system, live availability from Google Calendar, custom domain. Booking steps fell from 6 to 3 and monthly bookings rose <b>2.5×</b> '
+ '(16&nbsp;→&nbsp;40/month; 95%% CI 1.37–4.78, p&nbsp;=&nbsp;0.002).' % NEGA,
+ '<b>erickteixeira.art (portfolio, 2026):</b> A cinematic, bilingual (EN/PT) portfolio: case studies presented as a pinned film sequence '
+ 'with curtain transitions, a self-running "screening room" for AI and 3D work, case-study motion, accessible lightbox, and reduced-motion '
+ 'support; responsive from 360 to 1440&nbsp;px and built with AI agents.',
+ EN['jobs'][1]['bullets'][2]]
+HIG['skills'] = [
+ ('UI/UX &amp; Web', 'Websites, Web &amp; Mobile Apps, User Journeys, Wireframing, High-Fidelity UI, Responsive Design (desktop &amp; mobile), '
+  'Interactive Prototyping, Usability Testing, Information Architecture, WCAG AA Accessibility'),
+ ('Visual Direction', 'Typography, Grids &amp; Spacing, Color, Visual Hierarchy, Art Direction, Cinematic &amp; Editorial Layouts, '
+  'Visual Identity Systems, Brand Guidelines'),
+ ('AI Creative Tools', 'Higgsfield (image &amp; video, also via MCP), Seedance, Kling, Nano Banana, Claude Code &amp; Figma MCP, Prompt '
+  '&amp; Context Design'),
+ ('Figma &amp; Design Systems', 'Components, Variants, Variables &amp; Modes, Auto Layout, Figma Motion, Design Tokens, Developer Handoff'),
+ ('Motion &amp; 3D', 'Web Animation (CSS/JS), Figma Motion, After Effects, Premiere Pro, Blender, Unreal Engine 5'),
+ ('Implementation', 'HTML, CSS, JavaScript built with AI coding agents, API integrations, GA4, Deploy &amp; Custom Domains, Playwright QA'),
+ ('Working Style', 'Remote and async, brief to delivery, client presentations, iterating on feedback; Marketing, Sales, Video, '
+  'Journalism, and Engineering partners')]
+
+HIG_LETTER = {
+ 'title': 'Erick Teixeira — Cover Letter (UI/UX, AI-Native)',
+ 'date': 'December 17, 2026',
+ 'to': 'Re: UI/UX Designer, AI-Native Creative (Higgsfield) · Remote, LATAM/US',
+ 'intro': 'What I would bring to your clients:',
+ 'body': [
+  'Hello,',
+  'You are looking for designers who take an open brief to a distinctive website or app, and who use AI tools like Higgsfield as part of '
+  'the creative process rather than as a shortcut. That is how I work today at Canaltech (Magalu Group), and how I work for my own clients.',
+  '__LIST__',
+  'I care about the final judgment more than the tool: every AI asset I use is chosen, edited, and placed by me, and I explain why a design '
+  'works in terms of the client\'s goal. I work remotely and asynchronously, I am in UTC-3 (close to US Eastern), and I work in English and '
+  'Portuguese.',
+  'You can see the work, with the motion and the numbers behind it, at <a href="https://erickteixeira.art">erickteixeira.art</a>. I would be '
+  'glad to walk you through a project or start with a first brief.'],
+ 'list': [
+  '<b>UX and UI together.</b> For ThumbDrop and the Nega Nagô booking site (neganago.com) I ran discovery and two rounds of usability '
+  'testing, designed the journeys and the high-fidelity UI for desktop and mobile, and built a design system. Nega Nagô cut booking from 6 '
+  'steps to 3 and monthly bookings rose 2.5×.',
+  '<b>AI creative production with Higgsfield.</b> I designed the Higgsfield image and video workflow that Canaltech\'s Design and Video '
+  'teams adopted, taking complex image work from hours to about 30 minutes, and shipped the Black Friday AI campaign with the virtual '
+  'influencer Lu do Magalu, animated with Seedance in Higgsfield.',
+  '<b>Cinematic web, designed for implementation.</b> My portfolio presents each case as a pinned film sequence with curtain transitions '
+  'and a self-running screening room for AI and 3D work. I take designs to production with AI coding agents, so what I propose is '
+  'something that can actually be built.'],
+ 'sign': 'Best regards,<br><b>Erick Teixeira</b>',
+}
+
+
 if __name__ == '__main__':
-    for name, T in (('resume-en.html', EN), ('resume-pt.html', PT), ('resume-senior-designer.html', SD), ('resume-rga-en.html', RGA)):
+    for name, T in (('resume-en.html', EN), ('resume-pt.html', PT), ('resume-senior-designer.html', SD), ('resume-rga-en.html', RGA), ('resume-higgsfield-en.html', HIG)):
         open(os.path.join(HERE, name), 'w', encoding='utf-8').write(build(T))
         print('resume/' + name)
     open(os.path.join(HERE, 'cover-letter-rga-en.html'), 'w', encoding='utf-8').write(build_letter(LETTER))
     print('resume/cover-letter-rga-en.html')
+    open(os.path.join(HERE, 'cover-letter-higgsfield-en.html'), 'w', encoding='utf-8').write(build_letter(HIG_LETTER, HIG))
+    print('resume/cover-letter-higgsfield-en.html')
