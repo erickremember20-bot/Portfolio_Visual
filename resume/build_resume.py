@@ -292,8 +292,130 @@ SD['skills'] = [
  ('Front-End &amp; Delivery', 'HTML5, CSS3, JavaScript, API Integrations, GA4, Deploy &amp; Custom Domains, Automated QA (Playwright), Developer Handoff'),
  ('Collaboration', 'Product, Engineering, Marketing, Sales, Video, and Journalism teams; Agile/Scrum, DesignOps')]
 
+# Tailored version for R/GA "Designer, AI Systems" (Design Engineer, AI Enabled Design Studio, Brazil, hybrid).
+# Same facts as EN, reordered toward brand systems as AI context. Not published on the site.
+RGA = copy.deepcopy(EN)
+RGA.update({
+ 'title': 'Erick Teixeira — Resume (Design Engineer, AI Systems)',
+ 'role': 'Senior Product Designer · Design Engineer for AI Brand Systems',
+ 'focus': 'Brand Design Systems as AI Context · Claude Code &amp; Figma MCP · HTML/CSS/JS Production Formats · Batch Rollout · Motion · Brand QA',
+ 'loc': 'São Paulo, Brazil · Open to hybrid work and client workshops',
+ 'sum': ('Designer who builds with AI coding agents: 13 years across brand systems, campaigns, websites, and digital products, the last 5 on the '
+         'in-house brand and growth team of Canaltech (Magalu Group). I turn a brand\'s design system, Figma libraries, and review history '
+         'into context that AI tools follow (tokens, components, layout and copy rules, annotated examples), then run real briefs through it '
+         'and check the output against what the creative team approves. Named <b>Professional of the Year in Innovation &amp; Technology '
+         '(2026)</b> for this work, adopted across Design, Video, Marketing, Sales, and Journalism. I use Claude Code, agent skills, and MCP '
+         '(Figma, Higgsfield) daily, and ship working results: HTML/CSS/JS front-ends, API integrations, motion, and automated QA with '
+         'Playwright. I see AI as a creative partner: I also teach AI workflows to designers.'),
+})
+_r = RGA['jobs'][0]
+_r['role'] = 'Visual &amp; Product Designer (Brand Systems, Growth &amp; AI)'
+_r['bullets'] = [
+ '<b>Brand System as AI Context (Claude Code + Figma MCP):</b> Codified the team\'s design specs, design-system tokens, quality rules, and '
+ 'review history into a reusable agent skill that rolls one approved key visual out into Meta, Google Display, Performance Max, and site '
+ 'takeovers directly inside Figma, as live, editable layers. Measured scale test: <b>30 ad pieces in 11m&nbsp;09s</b> (vs. 5–7.5&nbsp;h '
+ 'manually); validated on the JOVI Y21 Black Friday smartphone campaign (full takeover in 27&nbsp;min, client-approved with zero revisions).',
+ '<b>Award &amp; Team Adoption:</b> Named <i>Professional of the Year in Innovation &amp; Technology (Dec 2026)</i> and <i>Highlight of the '
+ 'Month (Sep 2026)</i> for AI tools and design systems that sped up delivery across Design, Marketing, Sales, Video, Journalism, and Engineering.',
+ '<b>CT em Campo (Canaltech × Netshoes Sponsorship):</b> Delivered in 15&nbsp;days a brandbook, a 2-mode tokenized design system (WCAG AA '
+ 'contrast fixed at the token level), AI-generated key visuals rolled into 12 campaign pieces, motion, and a live coded landing-page '
+ 'prototype built from Figma via MCP for Engineering. Average time on the campaign page rose <b>+63%</b> (from ~51s); visitors who arrived '
+ 'ready to buy reached the buy click <b>27% faster</b> (from&nbsp;42s); it became Canaltech\'s standard sponsorship model.',
+ '<b>ThumbDrop (Internal AI Product):</b> Led discovery, 2 usability testing rounds (6 participants each), and a 49-variable Figma design '
+ 'system, then shipped the HTML/CSS/JS front-end with the Gemini and PhotoRoom APIs (cost shown before each call, API keys kept only in '
+ 'the user\'s browser), cutting recorded thumbnail production from a 30-min Photoshop average to <b>3&nbsp;min</b>.',
+ '<b>Brand Identities &amp; Motion via MCP:</b> Designed hand-drawn brand cores for <i>Podcast Canaltech</i> and <i>CT News</i> (launching '
+ 'early 2027) and scaled them into patterns, social pieces, site takeovers, a launch deck, and native <i>Figma Motion</i> animations built '
+ 'through Claude and MCP; documented what works and what fails in Figma Motion for reuse by the team.',
+ '<b>Generative AI Pipeline &amp; Global Brand Campaigns:</b> Designed the Higgsfield generative AI workflow adopted by the Design and Video '
+ 'teams (complex image manipulations from hours to ~30&nbsp;min) and shipped the Black Friday AI campaign with virtual influencer '
+ '<i>Lu do Magalu</i>. Directed visual storytelling passing <b>50M+ views</b> for <b>Apple, Samsung, Huawei, and Motorola</b>.']
+_p = RGA['jobs'][1]
+_p['bullets'] = [
+ '<b>Nega Nagô (%s, 2026):</b> Designed and shipped, end to end, a mobile booking product built from Figma via MCP, with Figma-to-code '
+ 'fidelity checked by Playwright (<b>24/24 measurements</b> matching). Availability comes from a PHP endpoint querying the Google Calendar '
+ 'freeBusy API; deployed on Hostinger with a custom domain. 2 usability testing rounds, a 36-variant design system; booking steps fell '
+ 'from 6 to 3 and monthly bookings rose <b>2.5×</b> (16&nbsp;→&nbsp;40/month; 95%% CI 1.37–4.78, p&nbsp;=&nbsp;0.002).' % NEGA,
+ '<b>erickteixeira.art (portfolio, 2026):</b> Bilingual (EN/PT) site generated from Figma snapshots by Python build scripts and rendered '
+ 'case-study motion, all built with AI coding agents; GA4 custom events, hreflang sitemap, accessible lightbox, reduced-motion support, '
+ 'and Playwright QA at 5 screen widths.',
+ EN['jobs'][1]['bullets'][2]]
+RGA['skills'] = [
+ ('AI Systems for Brand Work', 'Claude Code, Reusable Agent Skills, MCP (Figma &amp; Higgsfield), Prompt &amp; Context Design, Brand Rules '
+  '&amp; Annotated Examples as AI Context, Reviewing AI Output against Brand Standards, Generative Image &amp; Video (Higgsfield, Seedance, '
+  'Kling, Nano Banana)'),
+ ('Figma', 'Components, Variants, Variables &amp; Multi-Brand Modes, Auto Layout, Figma MCP &amp; Plugin API (scripted via agents), Figma Motion'),
+ ('Design Systems &amp; Tokens', 'Design Tokens &amp; Token-to-CSS Mapping, Component Libraries, WCAG AA Accessibility, Visual Identity '
+  'Systems, Brand Guidelines, Documentation inside the Figma file'),
+ ('Code &amp; Automation (built with AI agents)', 'HTML5, CSS3, JavaScript, PHP endpoints, REST APIs (Google Calendar, Gemini, PhotoRoom), '
+  'Python and Node build/render scripts, Automated QA (Playwright), GA4, Git/GitHub, Deploy &amp; Custom Domains'),
+ ('Formats', 'Paid Social (Meta), Google Display &amp; Performance Max, Site Takeovers, Landing Pages, Presentation Decks, Motion '
+  '(After Effects, Premiere Pro, code-rendered video), 3D (Blender, Unreal Engine 5)'),
+ ('Collaboration', 'In-house brand team; Marketing, Sales, Video, Journalism, Engineering; developer handoff; teaching AI workflows')]
+RGA['langs'] = '<b>Portuguese:</b> Native · <b>English:</b> Professional Working Proficiency'
+
+LETTER_CSS = CSS + """
+body{font-size:10pt;line-height:1.5}
+.date{margin-top:20px;color:#444444}
+.to{margin-top:14px}
+.letter p{margin-top:9px}
+.letter ul{margin-top:6px;padding-left:15px}
+.letter li{margin:4px 0}
+.sign{margin-top:16px}
+"""
+
+LETTER = {
+ 'date': 'December 17, 2026',
+ 'to': 'R/GA · AI Enabled Design Studio<br>Re: Designer, AI Systems (Design Engineer)',
+ 'body': [
+  'Dear Hiring Team,',
+  'Your posting describes the work I do today at Canaltech (Magalu Group): turning a brand\'s design system '
+  'into something AI tools can use well, then checking the results against what the creative team would approve. I would like to bring '
+  'that work to the AI Enabled Design Studio.',
+  '__LIST__',
+  'I am a designer who builds with AI agents. I use Claude Code and MCP every day and I can show what I shipped with them, and I can say '
+  'plainly where they fail: in Figma Motion, for example, I keep a written list of what the API ignores and how we work around it, so the '
+  'next person does not lose a day. I see AI as a partner for creative people, not a replacement; in 2026 I taught AI workflows to '
+  'designers at <i>Visão de Cria</i>, a social impact project in Belo Horizonte.',
+  'To be clear about the gaps: I have not shipped CRM email or Lottie in production yet, and my code is written with AI agents, which I '
+  'review, test, and measure, rather than by hand. Both email and Lottie are formats I would expect to learn quickly on top of the HTML/CSS '
+  'and motion work above.',
+  'I live in São Paulo and I am glad to work hybrid and run workshops with client teams. Portuguese is my native language and I work in '
+  'English. My case studies, with the motion and the numbers behind them, are at <a href="https://erickteixeira.art">erickteixeira.art</a>. '
+  'I would be glad to walk you through one of them.'],
+ 'list': [
+  '<b>Brand rules as AI context.</b> I turned our team\'s specs, design-system tokens, quality rules, and review history into a reusable '
+  'Claude Code skill that rolls one approved key visual out into Meta, Google Display, Performance Max, and site takeovers inside Figma, '
+  'as editable layers. A measured test produced 30 ad pieces in 11 min 9 s (5 to 7.5 hours by hand); on the JOVI Black Friday campaign the '
+  'full site takeover took 27 minutes and was approved by the client with zero revisions.',
+  '<b>Working code from Figma.</b> I build through Figma MCP and verify with Playwright. The Nega Nagô booking site (neganago.com) matched '
+  'its Figma file on 24 of 24 measurements and lifted monthly bookings 2.5×; for the Canaltech × Netshoes sponsorship I delivered a live '
+  'coded landing-page prototype to the engineering team, and the campaign page held visitors 63% longer.',
+  '<b>Systems with craft.</b> I hand-draw brand cores (Podcast Canaltech, CT News) and scale them into patterns, social, takeovers, decks, '
+  'and motion. For this work I was named Professional of the Year in Innovation &amp; '
+  'Technology 2026 by Canaltech and Magalu Group.'],
+}
+
+def build_letter(L):
+    h = ['<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Erick Teixeira — Cover Letter (R/GA)</title><style>%s</style></head><body>' % LETTER_CSS]
+    h.append('<header><h1>ERICK TEIXEIRA</h1><div class="role">%s</div>' % RGA['role'])
+    h.append('<div class="contact">%s</div>' % RGA['loc'])
+    h.append('<div class="contact"><a href="mailto:oerickteixeira@gmail.com">oerickteixeira@gmail.com</a> · '
+             '<a href="https://erickteixeira.art">erickteixeira.art</a> · '
+             '<a href="https://www.linkedin.com/in/erick-teixeira-031b3a213/">linkedin.com/in/erick-teixeira-031b3a213</a></div></header>')
+    h.append('<div class="date">%s</div><div class="to">%s</div><div class="letter">' % (L['date'], L['to']))
+    for para in L['body']:
+        if para == '__LIST__':
+            h.append('<p>Three things I would bring on day one:</p><ul>' + ''.join('<li>%s</li>' % x for x in L['list']) + '</ul>')
+        else:
+            h.append('<p>%s</p>' % para)
+    h.append('<p class="sign">Best regards,<br><b>Erick Teixeira</b></p></div></body></html>')
+    return ''.join(h)
+
 
 if __name__ == '__main__':
-    for name, T in (('resume-en.html', EN), ('resume-pt.html', PT), ('resume-senior-designer.html', SD)):
+    for name, T in (('resume-en.html', EN), ('resume-pt.html', PT), ('resume-senior-designer.html', SD), ('resume-rga-en.html', RGA)):
         open(os.path.join(HERE, name), 'w', encoding='utf-8').write(build(T))
         print('resume/' + name)
+    open(os.path.join(HERE, 'cover-letter-rga-en.html'), 'w', encoding='utf-8').write(build_letter(LETTER))
+    print('resume/cover-letter-rga-en.html')
