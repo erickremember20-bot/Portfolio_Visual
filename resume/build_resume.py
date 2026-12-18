@@ -640,8 +640,50 @@ AIPD['skills'] = [
  ('Collaboration', 'Product, Engineering, Marketing, Sales, Video, Journalism; Agile/Scrum; Documented Design Decisions; Developer Handoff')]
 
 
+# Tailored version for "Senior Production Designer" (Julius 2 Grow, LATAM remote, US team, paid media/social/print/decks).
+# Same facts as SD/EN, reordered toward production at scale. Not published on the site.
+PROD = copy.deepcopy(SD)
+PROD.update({
+ 'title': 'Erick Teixeira — Resume (Senior Production Designer)',
+ 'role': 'Senior Production Designer · Paid Media, Social, Decks &amp; Brand Systems',
+ 'focus': 'Concept Adaptation across Formats · Figma Design Systems · Files to Spec · Motion &amp; Video · AI-Accelerated Production',
+ 'loc': 'São Paulo, Brazil (UTC-3) · 100% Remote · Available for U.S. business hours',
+ 'sum': ('Senior designer with 13 years of production and visual design, the last 5 at Canaltech (Magalu Group), Brazil\'s leading tech media '
+         'platform, producing client-facing campaigns for brands such as Apple, Samsung, '
+         'Motorola, Huawei, JOVI, and Netshoes. I take one approved concept across every format it needs (paid social, Google Display, '
+         'Performance Max, site takeovers, presentation decks, motion) with strong typography, color, and layout, and prepare every file '
+         'to spec. I keep Figma design systems clean and editable, and I use AI to speed up production without lowering the craft: '
+         '<b>30 ad pieces in 11m&nbsp;09s</b> in a measured test. Named <b>Professional of the Year in Innovation &amp; Technology (2026)</b>.'),
+})
+_q = PROD['jobs'][0]
+_q['role'] = 'Visual &amp; Product Designer (Campaigns, Brand &amp; Production)'
+_q['bullets'] = [
+ '<b>Paid Media Production at Scale:</b> Adapted key visuals into Meta (feed, stories, reels), Google Display, Performance Max, and site '
+ 'takeovers (desktop 768×250 top, 140×350 side panels, 426×100 mobile) for brand clients, with live, editable layers, design-system '
+ 'tokens, safe areas, and export specs per format. Turned the team\'s specs and review history into a reusable AI skill: <b>30 pieces in '
+ '11m&nbsp;09s</b> in a measured test (vs. 5–7.5&nbsp;h manually); JOVI Y21 Black Friday takeover in 27&nbsp;min, client-approved with zero revisions.',
+ '<b>Client Campaigns &amp; Feedback Rounds:</b> Directed visual storytelling passing <b>50M+ views</b> for <b>Apple, Samsung, Huawei, and '
+ 'Motorola</b>; iterate takeovers and social pieces with sales and client feedback while keeping the approved creative direction.',
+ '<b>CT em Campo (Canaltech × Netshoes Sponsorship):</b> Concept to launch in 15&nbsp;days: brandbook, a 2-mode design system, AI-generated '
+ 'key visuals adapted into 12 campaign pieces, motion, and the campaign page. Average time on the page rose <b>+63%</b> (from ~51s).',
+ '<b>Brand Identities, Decks &amp; Motion:</b> Designed hand-drawn brand cores for <i>Podcast Canaltech</i> and <i>CT News</i> (launching '
+ 'early 2027) and scaled them into patterns, social pieces, takeovers, a launch presentation deck exported to PDF, and native motion pieces '
+ 'in Figma Motion.',
+ '<b>Generative AI Production:</b> Designed the Higgsfield image and video workflow adopted by the Design and Video teams (complex image '
+ 'manipulations from hours to ~30&nbsp;min); shipped the Black Friday AI campaign with virtual influencer <i>Lu do Magalu</i>.',
+ EN['jobs'][0]['bullets'][0]]
+PROD['skills'] = [
+ ('Production', 'Concept Adaptation across Formats &amp; Sizes, Paid Social (Meta), Google Display &amp; Performance Max, Site Takeovers, '
+  'Presentation &amp; Launch Decks, Files to Spec (sizes, safe areas, export formats and scales, file weight)'),
+ ('Visual Design', 'Typography, Color, Layout &amp; Grids, Visual Balance, Hierarchy, Art Direction, Visual Identity Systems, Brand Guidelines'),
+ ('Figma', 'Design Systems, Components, Variants, Variables &amp; Modes, Auto Layout, Libraries, Figma Motion'),
+ ('Adobe &amp; Video', 'Photoshop, After Effects, Premiere Pro; 3D in Blender and Unreal Engine 5'),
+ ('AI for Production', 'Claude Code &amp; Figma MCP (batch format rollout), Higgsfield, Seedance, Kling, Nano Banana'),
+ ('Collaboration', 'Client-facing work with Sales, Marketing, Video, and Journalism teams; remote and async; feedback rounds')]
+
+
 if __name__ == '__main__':
-    for name, T in (('resume-en.html', EN), ('resume-pt.html', PT), ('resume-senior-designer.html', SD), ('resume-rga-en.html', RGA), ('resume-higgsfield-en.html', HIG), ('resume-toggl-en.html', TOG), ('resume-ai-product-en.html', AIPD)):
+    for name, T in (('resume-en.html', EN), ('resume-pt.html', PT), ('resume-senior-designer.html', SD), ('resume-rga-en.html', RGA), ('resume-higgsfield-en.html', HIG), ('resume-toggl-en.html', TOG), ('resume-ai-product-en.html', AIPD), ('resume-production-en.html', PROD)):
         open(os.path.join(HERE, name), 'w', encoding='utf-8').write(build(T))
         print('resume/' + name)
     open(os.path.join(HERE, 'cover-letter-rga-en.html'), 'w', encoding='utf-8').write(build_letter(LETTER))
